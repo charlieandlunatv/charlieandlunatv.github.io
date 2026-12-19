@@ -80,8 +80,8 @@
         if (!r || !r.ok) return fail(r && r.error);
         document.getElementById('app').innerHTML =
           '<div class="done"><div class="big">\ud83c\udf89</div><h1>Got it!</h1>' +
-          '<div class="step"><b>Last step:</b> follow <b>@charlie.and.luna.tv</b> and reply <b>DONE</b> in our DMs. ' +
-          'Only followers get featured. Then ' + String(r.pet).replace(/[<>&]/g, '') + ' lights up the map and appears in our Stories with you tagged.</div></div>';
+          '<div class="step">We\'re checking your photo now. ' +
+          'Soon ' + String(r.pet).replace(/[<>&]/g, '') + ' lights up the map and appears in our Stories with you tagged \ud83d\udc3e</div></div>';
       })
       .catch(function () { fail('Connection problem, please try again.'); });
     return false;
