@@ -73,6 +73,15 @@
     document.getElementById('drop').textContent = 'Loading photo\u2026';
     img.src = url;
   }
+  // codice personale: FNV-1a sul base64 della foto (lo ricalcola strumenti/codice.py dalla foto ricevuta)
+  function codeOf(b64, pet) {
+    var h = 0x811c9dc5, A = '23456789ABCDEFGHJKLMNPQRSTUVWXYZ', s = '';
+    for (var i = 0; i < b64.length; i++) { h ^= b64.charCodeAt(i); h = Math.imul(h, 0x01000193) >>> 0; }
+    for (var k = 0; k < 4; k++) { s += A[h & 31]; h >>>= 5; }
+    var p = pet.normalize ? pet.normalize('NFD') : pet;
+    p = p.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 8) || 'PET';
+    return p + '-' + s;
+  }
   function send(e) {
     e.preventDefault();
     var err = document.getElementById('err'), btn = document.getElementById('btn');
@@ -91,10 +100,15 @@
       .then(function (r) { return r.json(); })
       .then(function (r) {
         if (!r || !r.ok) return fail(r && r.error);
+        var code = codeOf(data.image.split(',')[1], String(r.pet));
         document.getElementById('app').innerHTML =
           '<div class="done"><div class="big">\ud83c\udf89</div><h1>Got it!</h1>' +
           '<div class="step">We\'re checking your photo now. ' +
-          'Soon ' + String(r.pet).replace(/[<>&]/g, '') + ' lights up the map and appears in our Stories with you tagged \ud83d\udc3e</div></div>';
+          'Soon ' + String(r.pet).replace(/[<>&]/g, '') + ' lights up the map \ud83c\udf0d</div>' +
+          '<div class="step"><b>Want to be tagged in our Story?</b><br>Comment this code under any of our reels:' +
+          '<div style="font-size:30px;font-weight:800;letter-spacing:2px;margin:12px 0;user-select:all">' + code + '</div>' +
+          'It\'s how we know it\'s really you, so we never tag the wrong person \ud83d\udc3e<br>' +
+          '<small>Screenshot this page so you don\'t lose your code.</small></div></div>';
       })
       .catch(function () { fail('Connection problem, please try again. If it keeps failing, open this page in your browser (tap \u22ef then Open in browser).'); });
     return false;
