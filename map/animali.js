@@ -64,5 +64,16 @@ window.ANIMALI = [
     "photo": "assets/pets/yomum5832-cat-sparkle.jpg",
     "timestamp": "2026-12-19T22:37:58Z",
     "permission_to_repost": true
+  },
+  {
+    "owner": "ab.is.faded",
+    "species": "dog",
+    "name": "Rex",
+    "city": "Chicago",
+    "state": "IL",
+    "country": "United States",
+    "photo": "assets/pets/ab.is.faded-dog-rex.jpg",
+    "timestamp": "2026-12-19T23:37:51Z",
+    "permission_to_repost": true
   }
 ];
