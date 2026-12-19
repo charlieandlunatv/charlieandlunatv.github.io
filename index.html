@@ -18,6 +18,7 @@
   .consent input { width:22px; height:22px; margin-top:1px; }
   button { margin-top:22px; width:100%; padding:15px; border:0; border-radius:999px; background:linear-gradient(90deg,#ffb454,#ff8a3d); color:#1b1206; font-weight:700; font-size:17px; }
   button:disabled { opacity:.6; }
+  .note { margin:6px 2px 0; font-size:13px; color:#ffcf8a; }
   .err { color:#ff8f8f; margin-top:12px; min-height:1em; }
   .done { text-align:center; padding-top:30px; }
   .done .big { font-size:44px; }
@@ -38,6 +39,7 @@
     <input type="text" id="place" maxlength="80" placeholder="City or state, e.g. Austin, Texas" required>
     <label for="owner">Your Instagram</label>
     <input type="text" id="owner" maxlength="31" placeholder="@yourname" autocapitalize="none" autocorrect="off" required>
+    <p class="note">⚠️ Double-check your username: it's how we tag you in our Story. If it's wrong, you won't get tagged.</p>
     <div class="consent"><input type="checkbox" id="consent" required><span>I'm OK with @charlie.and.luna.tv sharing this photo on the map and in their Stories, with credit to me.</span></div>
     <button id="btn" type="submit">Light it up ✨</button>
     <div class="err" id="err"></div>
