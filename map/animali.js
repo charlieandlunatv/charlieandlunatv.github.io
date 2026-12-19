@@ -31,5 +31,27 @@ window.ANIMALI = [
     "photo": "assets/pets/alexia.jamison.dance-dog.jpg",
     "timestamp": "2026-12-19T22:15:25Z",
     "permission_to_repost": true
+  },
+  {
+    "owner": "t0wwyu",
+    "species": "dog",
+    "name": "Vivi",
+    "city": "Słupsk",
+    "state": "PL",
+    "country": "Poland",
+    "photo": "assets/pets/t0wwyu-dog-vivi.jpg",
+    "timestamp": "2026-12-19T22:29:27Z",
+    "permission_to_repost": true
+  },
+  {
+    "owner": "iluvstrawberry",
+    "species": "dog",
+    "name": "Creed",
+    "city": "Wichita",
+    "state": "KS",
+    "country": "United States",
+    "photo": "assets/pets/iluvstrawberry-dog-creed.jpg",
+    "timestamp": "2026-12-19T22:29:27Z",
+    "permission_to_repost": true
   }
 ];
