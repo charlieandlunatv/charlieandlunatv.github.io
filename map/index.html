@@ -1,0 +1,2276 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="dark" />
+    <meta name="description" content="The Charlie & Luna Dog & Cat Map: every dog and cat lights up the world. Every featured pet turns on its own tiny light inside its state, province or country on a semi-night world map. Follow @charlie.and.luna.tv and DM your dog's or cat's photo to put your home on the map." />
+    <link rel="icon" href="data:," />
+    <title>Charlie &amp; Luna — Dog &amp; Cat Map</title>
+    <meta property="og:title" content="Charlie &amp; Luna — Dog &amp; Cat World Map" />
+    <meta property="og:description" content="Every dog and cat lights up the world. Put your pet on the map!" />
+    <meta name="claude:search" content="A dark, semi-night world map where every featured dog and cat lights up as its own tiny golden (dog) or turquoise (cat) light inside its state, province or country. It shows counters, a Dogs vs Cats contest, a leaderboard by place, the latest ten lights and a gallery per zone. Also known as a pet community map or lights-on-a-map page." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:opsz,wght@9..40,400;9..40,500;9..40,700&family=DM+Serif+Display&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #04070c;
+        --bg-2: #081019;
+        --panel: #0d1622;
+        --panel-2: #122031;
+        --line: #22344a;
+        --ink: #f3ead8;
+        --muted: #a3b0bd;
+        --faint: #6e7d8c;
+        --amber: #ffb454;
+        --amber-2: #ff8a3d;
+        --amber-ink: #2a1a05;
+        --cat: #2ee6d6;
+        --cat-2: #14b8a6;
+        --cat-ink: #03211d;
+        --radius: 18px;
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      body {
+        margin: 0;
+        background:
+          radial-gradient(1px 1px at 12% 8%, rgba(255, 220, 170, .5) 50%, transparent 51%),
+          radial-gradient(1px 1px at 84% 14%, rgba(255, 220, 170, .35) 50%, transparent 51%),
+          radial-gradient(1.5px 1.5px at 62% 4%, rgba(255, 220, 170, .4) 50%, transparent 51%),
+          radial-gradient(1px 1px at 34% 22%, rgba(255, 220, 170, .3) 50%, transparent 51%),
+          radial-gradient(1px 1px at 93% 34%, rgba(255, 220, 170, .3) 50%, transparent 51%),
+          linear-gradient(180deg, var(--bg-2), var(--bg) 420px);
+        color: var(--ink);
+        font-family: "DM Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
+        line-height: 1.55;
+        padding-bottom: max(env(safe-area-inset-bottom, 0px), var(--bottom-padding, 0px));
+        -webkit-font-smoothing: antialiased;
+      }
+      button, [role="button"], select, summary, input:not([type="checkbox"], [type="radio"]) { min-height: 2.25rem; }
+      .wrap { max-width: 1060px; margin: 0 auto; padding: 0 18px; }
+
+      /* ---------- Hero ---------- */
+      header.hero { padding: 44px 0 8px; text-align: center; }
+      .paw {
+        width: 52px; height: 52px; margin: 0 auto 14px;
+        display: grid; place-items: center;
+        border: 1px solid rgba(255, 180, 84, .35);
+        border-radius: 50%;
+        background: radial-gradient(circle at 50% 42%, rgba(255, 180, 84, .22), rgba(255, 180, 84, .04) 70%);
+        color: var(--amber);
+      }
+      .paw svg { width: 27px; height: 27px; fill: currentColor; }
+      .handle {
+        margin: 0 0 10px; font-size: .92rem; font-weight: 700;
+        letter-spacing: .14em; text-transform: uppercase; color: var(--amber);
+      }
+      h1 {
+        margin: 0; font-family: "DM Serif Display", Georgia, serif;
+        font-weight: 400; font-size: clamp(2.5rem, 8.5vw, 4.4rem);
+        line-height: 1.04; letter-spacing: .01em;
+      }
+      h1 .glow { color: var(--amber); text-shadow: 0 0 26px rgba(255, 150, 60, .45); }
+      .lede { max-width: 560px; margin: 16px auto 0; color: var(--muted); font-size: 1.06rem; }
+      .lede strong { color: var(--ink); }
+
+      /* ---------- Stats ---------- */
+      .stats {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px;
+        max-width: 640px; margin: 28px auto 0;
+      }
+      .stat {
+        background: var(--panel); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 16px 8px 13px; text-align: center;
+      }
+      .stat .num {
+        font-family: "DM Serif Display", Georgia, serif;
+        font-size: clamp(1.7rem, 6vw, 2.3rem); line-height: 1; color: var(--ink);
+      }
+      .stat .num .of { font-size: .55em; color: var(--faint); }
+      .stat .label {
+        margin-top: 6px; font-size: .74rem; font-weight: 700;
+        letter-spacing: .11em; text-transform: uppercase; color: var(--muted);
+      }
+      .species-counts {
+        display: flex; flex-wrap: wrap; justify-content: center; gap: 8px 26px;
+        margin: 14px auto 0; color: var(--muted); font-size: .95rem;
+      }
+      .species-counts span { display: inline-flex; align-items: center; gap: 8px; }
+      .species-counts strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+      .hero-cta { margin: 22px 0 0; text-align: center; }
+      .hero-cta .cta { margin-top: 0; }
+
+      /* ---------- Map ---------- */
+      section { padding: 34px 0 0; }
+      .map-card {
+        background: var(--panel); border: 1px solid var(--line);
+        border-radius: 22px; overflow: hidden;
+      }
+      .map-head {
+        display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 14px;
+        padding: 18px 20px 14px;
+      }
+      .map-head h2 { margin: 0; font-size: 1.28rem; font-weight: 700; }
+      .map-head p { margin: 0; color: var(--muted); font-size: .94rem; }
+      .map-stage { position: relative; background: #04070c; }
+      #map { height: min(80vh, 740px); min-height: 420px; background: #04070c; }
+      /* Semi-night world: the basemap is pulled down into deep
+         blue-black dusk (ocean darkest, land barely moonlit) so the
+         tiny golden and turquoise pet lights carry the brightness
+         of the scene. */
+      #map .maplibregl-canvas {
+        filter: brightness(.62) contrast(1.18) saturate(.62) hue-rotate(-6deg);
+      }
+      .map-stage::after {
+        content: ""; position: absolute; inset: 0; z-index: 1;
+        pointer-events: none;
+        background:
+          radial-gradient(120% 90% at 50% 42%, transparent 52%, rgba(2, 5, 10, .55) 100%),
+          linear-gradient(180deg, rgba(10, 22, 40, .28), transparent 26%, transparent 78%, rgba(2, 5, 10, .4));
+      }
+      .map-stage .maplibregl-ctrl { z-index: 2; }
+      /* Pet lights burn above the dusk vignette. */
+      #map .maplibregl-marker { z-index: 2; }
+      .map-fallback {
+        display: none; padding: 34px 22px; text-align: center; color: var(--muted);
+      }
+      .map-fallback.show { display: block; }
+      .legend {
+        display: flex; flex-wrap: wrap; gap: 8px 22px;
+        padding: 14px 20px; border-top: 1px solid var(--line);
+        font-size: .88rem; color: var(--muted);
+      }
+      .legend span { display: inline-flex; align-items: center; gap: 8px; }
+      .dot { width: 11px; height: 11px; border-radius: 50%; flex: none; }
+      .dot.waiting { border: 2px solid #5d6d7d; background: rgba(93, 109, 125, .25); }
+      .dot.dog {
+        background: var(--amber);
+        box-shadow: 0 0 8px 2px rgba(255, 160, 70, .8);
+      }
+      .dot.cat {
+        background: var(--cat);
+        box-shadow: 0 0 8px 2px rgba(46, 230, 214, .8);
+      }
+      .dot.ambassador-dog, .dot.ambassador-cat {
+        width: 10px; height: 10px;
+      }
+      .dot.ambassador-dog {
+        background: #fff0d2; border: 1.5px solid var(--amber);
+        box-shadow: 0 0 7px 2px rgba(255, 170, 80, .85);
+      }
+      .dot.ambassador-cat {
+        background: #e6fffa; border: 1.5px solid var(--cat);
+        box-shadow: 0 0 7px 2px rgba(46, 230, 214, .85);
+      }
+      /* Legend sample: many tiny separate lights, like the map. */
+      .tiny-lights { width: 52px; height: 20px; flex: none; }
+      .tiny-lights .d { fill: #ffd9a0; }
+      .tiny-lights .c { fill: #7ef0e2; }
+
+      /* Map markers (rendered by the map control). A marker is only
+         a tap target: the pet lights themselves are tiny separate
+         points drawn inside each place (see dogLightsGeoJSON) —
+         there is no combined halo. Empty places show one small
+         hollow dot; lit places show just a small count badge so
+         nothing covers the little lights. */
+      .state-marker {
+        width: 36px; height: 36px; transform: translateY(18px);
+        display: grid; place-items: center; cursor: pointer; position: relative;
+      }
+      .state-marker .core {
+        width: 5px; height: 5px; border-radius: 50%;
+        border: 1.5px solid rgba(150, 168, 186, .8);
+        background: rgba(20, 29, 40, .8);
+      }
+      .state-marker.is-selected::after {
+        content: ""; position: absolute; left: 50%; top: 50%;
+        width: 24px; height: 24px; border-radius: 50%;
+        transform: translate(-50%, -50%);
+        border: 1.5px solid rgba(255, 240, 210, .9);
+        pointer-events: none;
+      }
+      .state-marker .count {
+        position: absolute; top: 0; right: 0; z-index: 2;
+        min-width: 16px; height: 16px; padding: 0 4px;
+        display: grid; place-items: center;
+        border-radius: 999px; background: var(--amber); color: var(--amber-ink);
+        font-size: .62rem; font-weight: 700; line-height: 1;
+      }
+
+      /* ---------- State detail ---------- */
+      .detail {
+        margin-top: 14px; background: var(--panel); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 20px;
+        display: flex; flex-wrap: wrap; gap: 8px 26px; align-items: center;
+      }
+      .detail .code {
+        font-family: "DM Serif Display", Georgia, serif; font-size: 2rem;
+        color: var(--amber); line-height: 1; min-width: 64px;
+      }
+      .detail h3 { margin: 0; font-size: 1.2rem; }
+      .detail p { margin: 3px 0 0; color: var(--muted); }
+      /* ---------- Place gallery: every featured pet ---------- */
+      .gallery {
+        flex-basis: 100%; margin-top: 14px;
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(212px, 1fr));
+        gap: 14px;
+      }
+      .gallery:empty { display: none; }
+      .dog-card {
+        background: var(--panel-2); border: 1px solid var(--line);
+        border-radius: 16px; overflow: hidden;
+        display: flex; flex-direction: column;
+      }
+      .dog-photo {
+        aspect-ratio: 4 / 5; background: #0d131b;
+        display: grid; place-items: center; color: rgba(255, 180, 84, .4);
+      }
+      .dog-photo { position: relative; }
+      .dog-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .dog-card.is-ambassador { border-color: rgba(255, 180, 84, .65); box-shadow: 0 0 18px rgba(255, 150, 60, .2); }
+      .dog-card.is-ambassador.is-cat { border-color: rgba(46, 230, 214, .65); box-shadow: 0 0 18px rgba(46, 230, 214, .2); }
+      .ambassador-badge {
+        position: absolute; left: 10px; bottom: 10px; z-index: 1; max-width: calc(100% - 20px);
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 5px 10px; border-radius: 999px;
+        background: linear-gradient(180deg, #ffd9a0, var(--amber));
+        color: var(--amber-ink); font-size: .7rem; font-weight: 700; line-height: 1.2;
+        letter-spacing: .02em;
+        box-shadow: 0 0 14px rgba(255, 165, 75, .7);
+      }
+      .ambassador-badge.is-cat {
+        background: linear-gradient(180deg, #a7f3ea, var(--cat));
+        color: var(--cat-ink);
+        box-shadow: 0 0 14px rgba(46, 230, 214, .7);
+      }
+      .species-pill {
+        display: inline-flex; align-items: center; gap: 6px;
+        padding: 3px 10px; border-radius: 999px;
+        font-size: .76rem; font-weight: 700; letter-spacing: .05em;
+        text-transform: uppercase; width: fit-content;
+      }
+      .species-pill.is-dog { color: var(--amber); border: 1px solid rgba(255, 180, 84, .55); background: rgba(255, 180, 84, .1); }
+      .species-pill.is-cat { color: var(--cat); border: 1px solid rgba(46, 230, 214, .55); background: rgba(46, 230, 214, .1); }
+      .species-pill i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 6px 1px currentColor; }
+      .ambassador-badge svg { width: 13px; height: 13px; fill: currentColor; }
+      .dog-photo svg { width: 54px; height: 54px; fill: currentColor; }
+      .dog-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
+      .dog-body h4 { margin: 0; font-size: 1.14rem; line-height: 1.2; }
+      .dog-meta { margin: 0; color: var(--muted); font-size: .92rem; }
+      .dog-weird { margin: 6px 0 0; color: var(--ink); font-size: .96rem; }
+      .dog-weird::before { content: "\201C"; color: var(--amber); }
+      .dog-weird::after { content: "\201D"; color: var(--amber); }
+      .dog-owner {
+        margin-top: auto; padding-top: 12px;
+        color: var(--amber); font-weight: 700; text-decoration: none;
+        display: inline-flex; align-items: center; gap: 7px; min-height: 2.25rem;
+      }
+      .dog-owner svg { width: 16px; height: 16px; fill: currentColor; flex: none; }
+      .dog-card.is-cat .dog-owner { color: var(--cat); }
+      .dog-owner:hover { text-decoration: underline; }
+      .dog-owner:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; border-radius: 6px; }
+      .gallery-empty {
+        grid-column: 1 / -1; text-align: center;
+        border: 1px dashed rgba(255, 180, 84, .4); border-radius: 16px;
+        padding: 34px 22px; color: var(--muted);
+      }
+      .gallery-empty svg { width: 42px; height: 42px; fill: rgba(255, 180, 84, .55); }
+      .gallery-empty .big {
+        display: block; margin: 10px 0 6px;
+        font-family: "DM Serif Display", Georgia, serif;
+        font-size: 1.5rem; color: var(--ink); line-height: 1.2;
+      }
+      .gallery-empty p { margin: 0 auto; max-width: 440px; }
+      .gallery-empty a { color: var(--amber); font-weight: 700; }
+
+      /* ---------- Latest lights: last 10 profiles ---------- */
+      .board-latest {
+        display: grid; grid-template-columns: 1fr 1fr;
+        gap: 28px; align-items: start;
+      }
+      .latest-list { display: flex; flex-direction: column; gap: 10px; }
+      .latest-row {
+        display: flex; align-items: center; gap: 16px;
+        background: var(--panel); border: 1px solid var(--line);
+        border-radius: 16px; padding: 12px 16px 12px 12px;
+      }
+      .latest-row.is-dog { box-shadow: inset 3px 0 0 var(--amber); }
+      .latest-row.is-cat { box-shadow: inset 3px 0 0 var(--cat); }
+      .latest-photo {
+        width: 88px; height: 88px; flex: none; border-radius: 16px; overflow: hidden;
+        background: radial-gradient(circle at 50% 35%, rgba(255, 180, 84, .16), #0d131b 72%);
+        display: grid; place-items: center;
+        border: 1.5px solid rgba(255, 180, 84, .55);
+        box-shadow: 0 0 16px rgba(255, 150, 60, .22);
+        color: var(--amber);
+      }
+      .latest-row.is-cat .latest-photo {
+        background: radial-gradient(circle at 50% 35%, rgba(46, 230, 214, .16), #0d131b 72%);
+        border-color: rgba(46, 230, 214, .55);
+        box-shadow: 0 0 16px rgba(46, 230, 214, .22);
+        color: var(--cat);
+      }
+      .latest-photo a { display: block; width: 100%; height: 100%; }
+      .latest-photo a:focus-visible { outline: 2px solid var(--amber); outline-offset: -2px; }
+      .latest-photo img { width: 100%; height: 100%; object-fit: cover; display: block; }
+      .latest-placeholder {
+        display: flex; flex-direction: column; align-items: center; justify-content: center;
+        gap: 2px; width: 100%; height: 100%; padding: 8px; text-align: center;
+      }
+      .latest-placeholder svg { width: 22px; height: 22px; fill: currentColor; opacity: .55; }
+      .latest-initial {
+        font-family: "DM Serif Display", Georgia, serif;
+        font-size: 2rem; line-height: 1; color: var(--ink);
+      }
+      .latest-placeholder-species {
+        font-size: .68rem; font-weight: 700; letter-spacing: .14em;
+        text-transform: uppercase; color: currentColor;
+      }
+      .latest-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 3px; }
+      .latest-owner {
+        font-size: 1.12rem; font-weight: 700; line-height: 1.25;
+        color: var(--amber); text-decoration: none;
+        display: inline-flex; align-items: center; gap: 7px; min-height: 2rem;
+        word-break: break-all;
+      }
+      .latest-row.is-cat .latest-owner { color: var(--cat); }
+      .latest-owner svg { width: 17px; height: 17px; fill: currentColor; flex: none; }
+      .latest-owner:hover { text-decoration: underline; }
+      .latest-owner:focus-visible, .latest-place:focus-visible {
+        outline: 2px solid var(--amber); outline-offset: 2px; border-radius: 6px;
+      }
+      .latest-pet { margin: 0; color: var(--ink); font-size: .98rem; }
+      .latest-meta { margin: 0; color: var(--muted); font-size: .9rem; }
+      .latest-side { display: flex; flex-direction: column; align-items: flex-end; gap: 8px; flex: none; }
+      .latest-place {
+        cursor: pointer; font: inherit; font-size: .88rem; font-weight: 700;
+        padding: 8px 13px; border-radius: 999px;
+        background: transparent; border: 1px solid var(--line); color: var(--ink);
+      }
+      .latest-place:hover { border-color: var(--amber); }
+      .latest-empty {
+        border: 1px dashed rgba(255, 180, 84, .4); border-radius: 16px;
+        padding: 30px 22px; text-align: center; color: var(--muted);
+      }
+      .latest-empty .big {
+        display: block; margin-bottom: 6px;
+        font-family: "DM Serif Display", Georgia, serif;
+        font-size: 1.45rem; color: var(--ink); line-height: 1.2;
+      }
+      .latest-empty p { margin: 0 auto; max-width: 460px; }
+      .latest-empty a { color: var(--amber); font-weight: 700; }
+
+      /* ---------- Dogs vs Cats ---------- */
+      .versus {
+        background: var(--panel); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 20px;
+      }
+      .versus-head {
+        display: flex; flex-wrap: wrap; align-items: baseline;
+        justify-content: space-between; gap: 6px 16px; margin-bottom: 14px;
+      }
+      .versus-head h2 {
+        margin: 0; font-family: "DM Serif Display", Georgia, serif;
+        font-weight: 400; font-size: clamp(1.5rem, 5vw, 2rem);
+      }
+      .versus-head p { margin: 0; color: var(--muted); }
+      .versus-labels {
+        display: flex; justify-content: space-between; gap: 12px;
+        font-weight: 700; margin-bottom: 8px; font-variant-numeric: tabular-nums;
+      }
+      .versus-labels .dogs-side { color: var(--amber); }
+      .versus-labels .cats-side { color: var(--cat); text-align: right; }
+      .versus-bar {
+        display: flex; height: 16px; border-radius: 999px; overflow: hidden;
+        background: var(--panel-2);
+      }
+      .versus-bar .dogs-fill { background: linear-gradient(90deg, var(--amber-2), var(--amber)); }
+      .versus-bar .cats-fill { background: linear-gradient(90deg, var(--cat-2), var(--cat)); }
+      .versus-bar.is-empty .dogs-fill, .versus-bar.is-empty .cats-fill { opacity: .35; }
+      .versus-leader { margin: 12px 0 0; text-align: center; color: var(--muted); }
+      .versus-leader strong { color: var(--ink); }
+
+      /* ---------- How to join ---------- */
+      .join {
+        background: linear-gradient(160deg, #1b2431, #141c27 60%);
+        border: 1px solid rgba(255, 180, 84, .3);
+        border-radius: 22px; padding: 28px 22px; text-align: center;
+      }
+      .join h2 {
+        margin: 0; font-family: "DM Serif Display", Georgia, serif;
+        font-weight: 400; font-size: clamp(1.7rem, 5.5vw, 2.4rem);
+      }
+      .invite { max-width: 600px; margin: 12px auto 0; color: var(--muted); font-size: 1.02rem; }
+      .invite strong { color: var(--ink); }
+      .steps {
+        display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+        max-width: 820px; margin: 24px auto 0; text-align: left;
+      }
+      .step { background: rgba(10, 14, 19, .45); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px; }
+      .step .n {
+        width: 30px; height: 30px; border-radius: 50%;
+        display: grid; place-items: center; margin-bottom: 10px;
+        background: var(--amber); color: var(--amber-ink); font-weight: 700;
+      }
+      .step h3 { margin: 0 0 5px; font-size: 1.02rem; }
+      .step p { margin: 0; color: var(--muted); font-size: .93rem; }
+      .cta {
+        display: inline-flex; align-items: center; gap: 10px;
+        margin-top: 26px; padding: 14px 26px; min-height: 52px;
+        border-radius: 999px; text-decoration: none;
+        background: linear-gradient(180deg, var(--amber), var(--amber-2));
+        color: var(--amber-ink); font-weight: 700; font-size: 1.02rem;
+        box-shadow: 0 6px 30px rgba(255, 145, 55, .35);
+      }
+      .cta svg { width: 20px; height: 20px; fill: currentColor; }
+      .only-followers { margin: 14px 0 0; color: var(--amber); font-weight: 700; font-size: .95rem; }
+
+      /* ---------- Leaderboard + state grid ---------- */
+      .section-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 6px 16px; margin-bottom: 16px; }
+      .section-head h2 {
+        margin: 0; font-family: "DM Serif Display", Georgia, serif;
+        font-weight: 400; font-size: clamp(1.6rem, 5vw, 2.1rem);
+      }
+      .section-head p { margin: 0; color: var(--muted); }
+      .board {
+        background: var(--panel); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 8px 20px;
+      }
+      .board-empty { padding: 26px 6px; text-align: center; color: var(--muted); }
+      .board-empty .big {
+        font-family: "DM Serif Display", Georgia, serif; font-size: 1.45rem;
+        color: var(--ink); display: block; margin-bottom: 6px;
+      }
+      .board ol { margin: 0; padding: 0; list-style: none; }
+      .board li {
+        display: flex; align-items: center; gap: 14px;
+        padding: 13px 2px; border-top: 1px solid var(--line);
+      }
+      .board li:first-child { border-top: 0; }
+      .board .rank {
+        font-family: "DM Serif Display", Georgia, serif; font-size: 1.25rem;
+        color: var(--faint); width: 34px; flex: none;
+      }
+      .board li:first-child .rank { color: var(--amber); }
+      .board .sname { font-weight: 700; }
+      .board .bar { flex: 1; height: 7px; border-radius: 999px; background: var(--panel-2); overflow: hidden; }
+      .board .bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--amber-2), var(--amber)); }
+      .board .scount { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+      .search-row { margin: 22px 0 14px; }
+      .search-row label { display: block; font-weight: 700; margin-bottom: 8px; }
+      .search-row input {
+        width: 100%; max-width: 420px; padding: 12px 16px;
+        border-radius: 999px; border: 1px solid var(--line);
+        background: var(--panel); color: var(--ink); font: inherit; font-size: 1rem;
+      }
+      .search-row input::placeholder { color: var(--faint); }
+      .search-row input:focus-visible, .state-chip:focus-visible, .cta:focus-visible {
+        outline: 2px solid var(--amber); outline-offset: 2px;
+      }
+      .grid {
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(158px, 1fr));
+        gap: 10px; padding-bottom: 8px;
+      }
+      .state-chip {
+        display: flex; align-items: center; gap: 10px; text-align: left;
+        padding: 12px 14px; min-height: 52px; cursor: pointer;
+        background: var(--panel); border: 1px solid var(--line);
+        border-radius: 14px; color: var(--ink); font: inherit; min-width: 0;
+      }
+      .state-chip:hover { border-color: #3a4a5c; }
+      .state-chip.is-selected { border-color: var(--amber); background: var(--panel-2); }
+      .grid-group {
+        grid-column: 1 / -1; margin: 16px 0 0;
+        font-size: .82rem; font-weight: 700;
+        letter-spacing: .12em; text-transform: uppercase; color: var(--muted);
+      }
+      .grid-group:first-child { margin-top: 0; }
+      .state-chip .chip-code { font-weight: 700; color: var(--muted); min-width: 30px; flex: none; }
+      .state-chip.is-lit .chip-code { color: var(--amber); }
+      .state-chip .chip-name { flex: 1; min-width: 0; overflow-wrap: break-word; font-size: .94rem; line-height: 1.25; }
+      .state-chip .chip-count {
+        font-variant-numeric: tabular-nums; color: var(--faint); font-size: .9rem;
+      }
+      .state-chip.is-lit .chip-count { color: var(--amber); font-weight: 700; }
+      .state-chip.is-lit { box-shadow: 0 0 10px rgba(255, 150, 60, .3); }
+      .no-results { color: var(--muted); padding: 10px 2px 20px; display: none; }
+
+      /* ---------- Browse: region → country → state (three levels) ----------
+         Level 1: ONLY the 8 macro-regions, compact two-column grid.
+         Level 2: tapping a region (e.g. Europe) shows only its
+         countries. Level 3: tapping United States / Canada / Mexico
+         shows only its states/provinces; every other country opens
+         its gallery directly. No kilometre-long list at opening. */
+      .browse-head { margin: 26px 0 14px; }
+      .browse-head h3 {
+        margin: 0; font-family: "DM Serif Display", Georgia, serif;
+        font-weight: 400; font-size: clamp(1.35rem, 4.5vw, 1.7rem);
+      }
+      .browse-head p { margin: 4px 0 0; color: var(--muted); }
+      .browse-nav {
+        display: flex; flex-wrap: wrap; align-items: center; gap: 8px 12px;
+        margin: 0 0 14px;
+      }
+      .browse-nav[hidden] { display: none; }
+      .back-btn {
+        cursor: pointer; font: inherit; font-weight: 700; font-size: .92rem;
+        padding: 9px 16px; min-height: 44px; border-radius: 999px;
+        background: var(--panel-2); border: 1px solid var(--amber); color: var(--ink);
+      }
+      .back-btn:hover { border-color: var(--amber-2); }
+      .back-btn:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+      .crumb { color: var(--muted); font-size: .94rem; }
+      .crumb strong { color: var(--ink); }
+      .crumb .sep { color: var(--faint); margin: 0 4px; }
+      .region-grid {
+        display: grid; grid-template-columns: repeat(4, 1fr);
+        gap: 10px; padding-bottom: 8px;
+      }
+      .region-chip {
+        display: flex; flex-direction: column; align-items: flex-start; gap: 3px;
+        text-align: left; padding: 16px; min-height: 104px; cursor: pointer;
+        background: linear-gradient(160deg, var(--panel-2), var(--panel));
+        border: 1px solid var(--line); border-radius: 16px;
+        color: var(--ink); font: inherit;
+      }
+      .region-chip:hover { border-color: var(--amber); }
+      .region-chip:focus-visible { outline: 2px solid var(--amber); outline-offset: 2px; }
+      .region-chip.is-lit { box-shadow: 0 0 12px rgba(255, 150, 60, .3); border-color: rgba(255, 180, 84, .55); }
+      .region-top {
+        display: flex; align-items: flex-start; justify-content: space-between;
+        gap: 8px; width: 100%;
+      }
+      .region-name {
+        font-family: "DM Serif Display", Georgia, serif; font-weight: 400;
+        font-size: 1.22rem; line-height: 1.15;
+      }
+      .region-count {
+        flex: none; min-width: 28px; height: 28px; padding: 0 8px;
+        display: grid; place-items: center; border-radius: 999px;
+        background: var(--panel); border: 1px solid var(--line);
+        color: var(--muted); font-weight: 700; font-size: .9rem;
+        font-variant-numeric: tabular-nums;
+      }
+      .region-chip.is-lit .region-count { color: var(--amber-ink); background: var(--amber); border-color: var(--amber); }
+      .region-sub { color: var(--muted); font-size: .86rem; line-height: 1.35; }
+      .tap-hint {
+        margin-top: auto; padding-top: 8px;
+        display: inline-flex; align-items: center; gap: 5px;
+        color: var(--amber); font-size: .84rem; font-weight: 700;
+      }
+      .tap-hint .chev { font-size: .78rem; }
+      .country-grid {
+        display: grid; grid-template-columns: repeat(auto-fill, minmax(168px, 1fr));
+        gap: 8px; padding-bottom: 8px;
+      }
+      .country-chip {
+        display: flex; flex-direction: column; align-items: flex-start; gap: 2px;
+        text-align: left; padding: 12px 14px; min-height: 76px; cursor: pointer;
+        background: var(--panel); border: 1px solid var(--line);
+        border-radius: 14px; color: var(--ink); font: inherit;
+      }
+      .country-chip:hover { border-color: var(--amber); }
+      .country-chip.is-selected {
+        border-color: var(--amber); background: var(--panel-2);
+      }
+      .country-chip.is-lit { box-shadow: 0 0 10px rgba(255, 150, 60, .3); }
+      .country-chip:focus-visible {
+        outline: 2px solid var(--amber); outline-offset: 2px;
+      }
+      .country-top {
+        display: flex; align-items: flex-start; justify-content: space-between;
+        gap: 8px; width: 100%;
+      }
+      .country-name { display: block; font-weight: 700; font-size: .98rem; line-height: 1.25; overflow-wrap: break-word; }
+      .country-sub { display: block; color: var(--muted); font-size: .8rem; margin-top: 2px; }
+      .country-chip .chip-count {
+        flex: none; min-width: 26px; height: 26px; padding: 0 7px;
+        display: grid; place-items: center; border-radius: 999px;
+        background: var(--panel-2); border: 1px solid var(--line);
+        font-variant-numeric: tabular-nums; color: var(--muted);
+        font-size: .88rem; font-weight: 700;
+      }
+      .country-chip.is-lit .chip-count { color: var(--amber-ink); background: var(--amber); border-color: var(--amber); }
+      .country-chip .tap-hint { font-size: .8rem; }
+      .country-chip.is-single .tap-hint { color: var(--muted); }
+      .country-grid[hidden], .region-grid[hidden], .grid[hidden],
+      .browse-head[hidden] { display: none; }
+      .search-note { color: var(--muted); margin: 0 0 12px; display: none; }
+
+      footer {
+        margin-top: 44px; padding: 26px 0 34px;
+        border-top: 1px solid var(--line); text-align: center; color: var(--faint);
+        font-size: .92rem;
+      }
+      footer a { color: var(--amber); text-decoration: none; font-weight: 700; padding: 6px 2px; }
+      footer p { margin: 4px 0; }
+
+      @media (max-width: 860px) {
+        .board-latest { grid-template-columns: 1fr; }
+      }
+      @media (max-width: 640px) {
+        header.hero { padding-top: 32px; }
+        .steps { grid-template-columns: 1fr; }
+        #map { height: 64vh; min-height: 420px; }
+        .grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .region-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+        .region-chip { padding: 13px 12px; min-height: 96px; }
+        .region-name { font-size: 1.08rem; }
+        .country-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+        .country-chip { padding: 11px 12px; min-height: 72px; }
+        .country-name { font-size: .92rem; }
+        .state-chip { gap: 7px; padding: 10px 11px; }
+        .state-chip .chip-code { min-width: 23px; font-size: .9rem; }
+        .state-chip .chip-name { font-size: .9rem; }
+        .latest-row { gap: 12px; padding: 10px 12px 10px 10px; flex-wrap: wrap; }
+        .latest-photo { width: 76px; height: 76px; border-radius: 14px; }
+        .latest-initial { font-size: 1.7rem; }
+        .latest-body { flex: 1 1 140px; }
+        .latest-side { flex-direction: row; align-items: center; margin-left: auto; }
+        .latest-owner { font-size: 1rem; }
+        .latest-place { padding: 7px 10px; font-size: .82rem; }
+        .gallery { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; }
+        .dog-body { padding: 12px 13px 14px; }
+        .detail .code { min-width: 0; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="wrap">
+      <header class="hero">
+        <div class="paw" aria-hidden="true">
+          <svg viewBox="0 0 24 24"><path d="M12 13.2c2.9 0 5.6 2.3 5.6 4.7 0 1.6-1.2 2.6-2.9 2.6-1 0-1.7-.4-2.7-.4s-1.7.4-2.7.4c-1.7 0-2.9-1-2.9-2.6 0-2.4 2.7-4.7 5.6-4.7ZM6.2 8.6c1 .3 1.5 1.6 1.2 2.9-.3 1.3-1.3 2.2-2.3 1.9-1-.3-1.5-1.6-1.2-2.9.3-1.3 1.3-2.2 2.3-1.9Zm11.6 0c1-.3 2 .6 2.3 1.9.3 1.3-.2 2.6-1.2 2.9-1 .3-2-.6-2.3-1.9-.3-1.3.2-2.6 1.2-2.9ZM9.4 3.9c1.1.2 1.8 1.5 1.6 3-.2 1.4-1.1 2.5-2.2 2.3-1.1-.2-1.8-1.5-1.6-3 .2-1.4 1.1-2.5 2.2-2.3Zm5.2 0c1.1-.2 2 .9 2.2 2.3.2 1.5-.5 2.8-1.6 3-1.1.2-2-.9-2.2-2.3-.2-1.5.5-2.8 1.6-3Z"/></svg>
+        </div>
+        <p class="handle">Charlie &amp; Luna · Dog &amp; Cat Map</p>
+        <h1>Every dog and cat<br />lights up the <span class="glow">world.</span></h1>
+        <p class="lede">
+          Every dog and cat featured by <strong>@charlie.and.luna.tv</strong> turns on
+          its own tiny light inside its home on this semi-night map of the whole
+          world — Alaska to Argentina, Tokyo to Cape Town, Sydney to Reykjavík.
+          <strong>Golden lights are dogs, turquoise lights are cats.</strong>
+          The first pet in a place becomes its <strong>ambassador</strong>, with a
+          slightly bigger light; every pet after that adds another tiny separate
+          light, until together they make the whole place shine like a city at
+          night. Right now the map is dark —
+          <strong>the first pet gets to switch it on.</strong>
+        </p>
+        <div class="stats" aria-label="Map totals">
+          <div class="stat">
+            <div class="num" id="stat-pets">0</div>
+            <div class="label">Pets on the map</div>
+          </div>
+          <div class="stat">
+            <div class="num"><span id="stat-lit">0</span><span class="of" id="stat-total"> / 292</span></div>
+            <div class="label">Places lit</div>
+          </div>
+          <div class="stat">
+            <div class="num" id="stat-waiting">292</div>
+            <div class="label">Still waiting</div>
+          </div>
+        </div>
+        <p class="species-counts" aria-label="Dogs and cats on the map">
+          <span><i class="dot dog" aria-hidden="true"></i><strong id="stat-dog-count">0</strong> dogs</span>
+          <span><i class="dot cat" aria-hidden="true"></i><strong id="stat-cat-count">0</strong> cats</span>
+        </p>
+        <p class="hero-cta">
+          <a class="cta" href="#join">Light up your city</a>
+        </p>
+      </header>
+
+      <section aria-labelledby="map-title">
+        <div class="map-card">
+          <div class="map-head">
+            <h2 id="map-title">The map</h2>
+            <p>The world at dusk: tap a state, province or country to open its gallery. Every pet is one tiny separate light inside its place — the more pets, the more lights fill it.</p>
+          </div>
+          <div class="map-stage">
+            <div id="map" role="application" aria-label="Interactive semi-night world map showing featured dogs as tiny golden lights and cats as tiny turquoise lights inside their state, province or country"></div>
+          </div>
+          <div class="map-fallback" id="map-fallback">
+            The interactive map could not load here — every place and its pet count
+            is listed below instead.
+          </div>
+          <div class="legend">
+            <span><i class="dot dog" aria-hidden="true"></i> Golden light = dog</span>
+            <span><i class="dot cat" aria-hidden="true"></i> Turquoise light = cat</span>
+            <span><i class="dot ambassador-dog" aria-hidden="true"></i><i class="dot ambassador-cat" aria-hidden="true"></i> Ambassador — first pet there, slightly bigger light</span>
+            <span>
+              <svg class="tiny-lights" viewBox="0 0 52 20" aria-hidden="true">
+                <circle class="d" cx="4" cy="6" r="1.7"/><circle class="c" cx="11" cy="13" r="1.7"/>
+                <circle class="d" cx="17" cy="4" r="1.7"/><circle class="d" cx="23" cy="11" r="2.4"/>
+                <circle class="c" cx="30" cy="5" r="1.7"/><circle class="d" cx="36" cy="14" r="1.7"/>
+                <circle class="c" cx="42" cy="8" r="1.7"/><circle class="d" cx="48" cy="15" r="1.7"/>
+              </svg>
+              One tiny light per pet — one dog light and one cat light per account. Together they light up the whole place
+            </span>
+            <span><i class="dot waiting" aria-hidden="true"></i> Waiting for its first pet</span>
+          </div>
+        </div>
+
+        <div class="detail" id="detail" aria-live="polite">
+          <div class="code" id="detail-code">—</div>
+          <div>
+            <h3 id="detail-name">Pick a state, province or country</h3>
+            <p id="detail-text">Tap any place on the map, or browse by region below, to see every dog and cat we&rsquo;ve featured in our Stories from there.</p>
+          </div>
+          <div class="gallery" id="detail-gallery"></div>
+        </div>
+      </section>
+
+      <section aria-labelledby="join-title" id="join">
+        <div class="join">
+          <h2 id="join-title">Light up your city</h2>
+          <p class="invite">
+            DM <strong>MAP</strong> to <strong>@charlie.and.luna.tv</strong>, send your dog&rsquo;s or
+            cat&rsquo;s <strong>photo, name &amp; where you live</strong>
+            and light up your home — golden for dogs, turquoise for cats.
+            <strong>One dog light and one cat light per account.</strong>
+          </p>
+          <div class="steps">
+            <div class="step">
+              <div class="n" aria-hidden="true">1</div>
+              <h3>Comment MAP</h3>
+              <p>Comment MAP under any @charlie.and.luna.tv video (or send MAP in a DM) and tap the button we send you.</p>
+            </div>
+            <div class="step">
+              <div class="n" aria-hidden="true">2</div>
+              <h3>Follow us</h3>
+              <p>Only followers get featured: follow @charlie.and.luna.tv and tap &ldquo;I&rsquo;m following&rdquo;.</p>
+            </div>
+            <div class="step">
+              <div class="n" aria-hidden="true">3</div>
+              <h3>Upload your pet</h3>
+              <p>Add a photo of your dog or cat, its name and your city or state. That&rsquo;s it: within about an hour it lights up the map and appears in our Stories with you tagged. First in your place? Your pet is the ambassador. One dog light and one cat light per account — sending the same pet again just updates its photo, it never adds another light.</p>
+            </div>
+          </div>
+          <a class="cta" href="https://www.instagram.com/charlie.and.luna.tv/" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1-3.2 0-3.6 0-4.8-.1-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2Zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4Zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9Z"/></svg>
+            Follow @charlie.and.luna.tv
+          </a>
+          <p class="only-followers">Only followers get featured. One dog light and one cat light per account.</p>
+        </div>
+      </section>
+
+      <section aria-labelledby="versus-title">
+        <div class="versus" id="versus"></div>
+      </section>
+
+      <section aria-labelledby="board-title">
+        <div class="board-latest">
+          <div>
+            <div class="section-head">
+              <h2 id="board-title">Leaderboard</h2>
+              <p>Which state, province or country has the most pets on the map?</p>
+            </div>
+            <div class="board" id="board"></div>
+          </div>
+          <div>
+            <div class="section-head">
+              <h2 id="latest-title">Latest lights</h2>
+              <p>The last 10 profiles to light up the map, newest first — with the photo of the dog or cat they published. Tap their @username to visit them on Instagram.</p>
+            </div>
+            <div id="latest"></div>
+          </div>
+        </div>
+
+        <div class="search-row">
+          <label for="state-search">Find your state, province or country</label>
+          <input id="state-search" type="search" placeholder="Search Texas, Ontario, Italy, Japan, Brazil…" autocomplete="off" />
+        </div>
+        <div class="browse-head" id="browse-head">
+          <h3 id="browse-title">Browse by region</h3>
+          <p id="browse-sub">Start with a part of the world — tap a region to see its countries.</p>
+        </div>
+        <div class="browse-nav" id="browse-nav" hidden>
+          <button type="button" class="back-btn" id="browse-back">← Back</button>
+          <span class="crumb" id="browse-crumb"></span>
+        </div>
+        <p class="search-note" id="search-note"></p>
+        <div class="region-grid" id="region-grid"></div>
+        <div class="country-grid" id="country-grid" hidden></div>
+        <div class="grid" id="zone-grid" hidden></div>
+        <div class="grid" id="search-results" hidden></div>
+        <p class="no-results" id="no-results">No place matches that search.</p>
+      </section>
+
+      <footer>
+        <p><a href="https://www.instagram.com/charlie.and.luna.tv/" target="_blank" rel="noopener">@charlie.and.luna.tv</a></p>
+        <p>Every dog and cat lights up the world — one tiny light per featured pet, golden for dogs and turquoise for cats. One dog light and one cat light per account. Be the ambassador who switches yours on.</p>
+      </footer>
+    </div>
+
+    <script src="vendor/d3.min.js"></script>
+    <script src="vendor/topojson-client.min.js"></script>
+    <script src="mappa.js"></script>
+    <script src="animali.js"></script>
+    <script>
+      "use strict";
+
+      /* ============================================================
+         DOGS — add each pet (dog OR cat) featured in the Stories
+         here, one entry per pet. Clicking a state/province/country
+         opens its gallery:
+           {
+             name: "Buddy",
+             species: "dog",                 // "dog" (golden light) or
+                                             // "cat" (turquoise light);
+                                             // defaults to "dog"
+             age: "3 years",
+             city: "Austin",
+             state: "TX",                    // state/province code
+             country: "United States",       // any country in the world;
+                                             // outside the US/Canada/Mexico
+                                             // the country alone is enough
+             lat: 30.267, lng: -97.743,      // OPTIONAL city coordinates:
+                                             // the pet's tiny light sits
+                                             // right there. Without them
+                                             // the light is scattered
+                                             // deterministically inside
+                                             // the place's borders.
+             weirdThing: "Sleeps upside down with his tongue out",
+             owner: "buddys.human",          // Instagram handle, no @ —
+                                             // REQUIRED: with species it
+                                             // forms the unique key (below)
+             photo: "assets/dogs/buddy.jpg", // the published pet photo:
+                                             // shown in the gallery AND as
+                                             // the Latest lights thumbnail
+                                             // (missing photo = placeholder
+                                             // with initial + species)
+             timestamp: "2026-12-19T12:00:00Z" // OPTIONAL, when featured:
+                                             // Latest lights sorts by it
+                                             // (newest first, top 10)
+           },
+         ORDER MATTERS: keep entries in the order pets were featured.
+         The first pet listed for a place is its AMBASSADOR (dog or
+         cat) — a slightly bigger light in its species colour and the
+         Ambassador badge in the gallery. Every other pet is ONE tiny
+         separate light inside the place: lights are never grouped
+         into one big halo, so a small state never gets a light
+         bigger than itself; hundreds of tiny lights together make
+         the whole place look lit, like cities at night. Each pet's
+         position is stable — adding new pets never moves old lights.
+         Only name + state are required (country defaults to the USA;
+         always set it for Canada/Mexico — codes like BC and NL exist
+         in two countries). Missing fields are simply left off the
+         card. Counts, lights, the leaderboard, the region browse,
+         the galleries and Latest lights (last 10 profiles, newest
+         first) all update from this list automatically — append a
+         genuinely new record and it enters at the top of Latest
+         lights, pushing the others down. No separate list to
+         maintain.
+
+         ANTI-DUPLICATE RULE — ONE DOG LIGHT AND ONE CAT LIGHT PER
+         ACCOUNT. The unique key of a record is the NORMALIZED owner
+         username (trimmed, leading @ stripped, lowercased) +
+         species ("dog" or "cat"). So one Instagram account can hold
+         at most two lights in total: one golden dog light and one
+         turquoise cat light. Reposting the same cat ten times must
+         never light ten lights, and sending a second, different cat
+         does not add a light either.
+
+         FOR THE AUTOMATION: upsert by that key, never blindly
+         append. If owner+species already exists, UPDATE that
+         existing record in place (photo, name, age, weirdThing)
+         and keep its original position in this list, its original
+         place/coordinates and its original timestamp — so its
+         light, its ambassador status (if it was first in its
+         place), the counters, the leaderboard and Latest lights
+         all stay exactly as they were; only the photo/details
+         refresh. Only a new owner+species key gets a new record
+         appended (and a new light). Always set owner: without it
+         a record cannot be deduplicated.
+
+         The page enforces the same rule defensively at render time
+         (see dedupePets below): even if a duplicate owner+species
+         record is appended here by mistake, it is merged into the
+         first occurrence before anything is counted or drawn, so
+         lights, counters, leaderboard, galleries and Latest
+         lights can never show the same account+species twice.
+         ============================================================ */
+      /* Records live in animali.json (the single source of truth the
+         automation edits). animali.js is generated from it by
+         strumenti/genera.py and defines window.ANIMALI. */
+      var DOGS = (window.ANIMALI || []).slice();
+
+      /* State label points (centroids of the published US state
+         boundaries), used to place each state's light. */
+      var STATES = [
+        { code: "AL", name: "Alabama", lat: 32.795, lng: -86.831 },
+        { code: "AK", name: "Alaska", lat: 64.579, lng: -152.729 },
+        { code: "AZ", name: "Arizona", lat: 34.292, lng: -111.66 },
+        { code: "AR", name: "Arkansas", lat: 34.904, lng: -92.444 },
+        { code: "CA", name: "California", lat: 37.249, lng: -119.603 },
+        { code: "CO", name: "Colorado", lat: 39.0, lng: -105.533 },
+        { code: "CT", name: "Connecticut", lat: 41.627, lng: -72.725 },
+        { code: "DE", name: "Delaware", lat: 38.995, lng: -75.505 },
+        { code: "DC", name: "District of Columbia", lat: 38.918, lng: -77.019 },
+        { code: "FL", name: "Florida", lat: 28.67, lng: -82.5 },
+        { code: "GA", name: "Georgia", lat: 32.66, lng: -83.458 },
+        { code: "HI", name: "Hawaii", lat: 19.612, lng: -155.51 },
+        { code: "ID", name: "Idaho", lat: 44.393, lng: -114.652 },
+        { code: "IL", name: "Illinois", lat: 40.125, lng: -89.153 },
+        { code: "IN", name: "Indiana", lat: 39.918, lng: -86.283 },
+        { code: "IA", name: "Iowa", lat: 42.088, lng: -93.495 },
+        { code: "KS", name: "Kansas", lat: 38.485, lng: -98.369 },
+        { code: "KY", name: "Kentucky", lat: 37.532, lng: -85.285 },
+        { code: "LA", name: "Louisiana", lat: 31.087, lng: -92.018 },
+        { code: "ME", name: "Maine", lat: 45.404, lng: -69.243 },
+        { code: "MD", name: "Maryland", lat: 39.068, lng: -76.804 },
+        { code: "MA", name: "Massachusetts", lat: 42.273, lng: -71.822 },
+        { code: "MI", name: "Michigan", lat: 44.875, lng: -85.74 },
+        { code: "MN", name: "Minnesota", lat: 46.344, lng: -94.198 },
+        { code: "MS", name: "Mississippi", lat: 32.765, lng: -89.671 },
+        { code: "MO", name: "Missouri", lat: 38.384, lng: -92.492 },
+        { code: "MT", name: "Montana", lat: 47.032, lng: -109.625 },
+        { code: "NE", name: "Nebraska", lat: 41.531, lng: -99.791 },
+        { code: "NV", name: "Nevada", lat: 39.356, lng: -116.652 },
+        { code: "NH", name: "New Hampshire", lat: 43.688, lng: -71.579 },
+        { code: "NJ", name: "New Jersey", lat: 40.199, lng: -74.666 },
+        { code: "NM", name: "New Mexico", lat: 34.422, lng: -106.111 },
+        { code: "NY", name: "New York", lat: 43.05, lng: -75.759 },
+        { code: "NC", name: "North Carolina", lat: 35.558, lng: -79.414 },
+        { code: "ND", name: "North Dakota", lat: 47.445, lng: -100.46 },
+        { code: "OH", name: "Ohio", lat: 40.419, lng: -82.71 },
+        { code: "OK", name: "Oklahoma", lat: 35.59, lng: -97.512 },
+        { code: "OR", name: "Oregon", lat: 43.941, lng: -120.545 },
+        { code: "PA", name: "Pennsylvania", lat: 40.9, lng: -77.842 },
+        { code: "RI", name: "Rhode Island", lat: 41.702, lng: -71.597 },
+        { code: "SC", name: "South Carolina", lat: 33.919, lng: -80.9 },
+        { code: "SD", name: "South Dakota", lat: 44.441, lng: -100.222 },
+        { code: "TN", name: "Tennessee", lat: 35.853, lng: -86.339 },
+        { code: "TX", name: "Texas", lat: 31.505, lng: -99.357 },
+        { code: "UT", name: "Utah", lat: 39.328, lng: -111.674 },
+        { code: "VT", name: "Vermont", lat: 44.076, lng: -72.666 },
+        { code: "VA", name: "Virginia", lat: 37.528, lng: -78.885 },
+        { code: "WA", name: "Washington", lat: 47.375, lng: -120.415 },
+        { code: "WV", name: "West Virginia", lat: 38.647, lng: -80.611 },
+        { code: "WI", name: "Wisconsin", lat: 44.646, lng: -89.737 },
+        { code: "WY", name: "Wyoming", lat: 43.0, lng: -107.54 }
+      ];
+      STATES.forEach(function (s) {
+        s.country = "United States"; s.level = "state"; s.group = "United States";
+      });
+
+      /* Canada — provinces and territories */
+      [
+        { code: "AB", name: "Alberta", lat: 55.0, lng: -115.0 },
+        { code: "BC", name: "British Columbia", lat: 54.0, lng: -125.0 },
+        { code: "MB", name: "Manitoba", lat: 55.0, lng: -98.0 },
+        { code: "NB", name: "New Brunswick", lat: 46.6, lng: -66.2 },
+        { code: "NL", name: "Newfoundland and Labrador", lat: 52.8, lng: -60.5 },
+        { code: "NT", name: "Northwest Territories", lat: 64.5, lng: -119.0 },
+        { code: "NS", name: "Nova Scotia", lat: 45.2, lng: -63.0 },
+        { code: "NU", name: "Nunavut", lat: 70.0, lng: -85.0 },
+        { code: "ON", name: "Ontario", lat: 50.0, lng: -86.0 },
+        { code: "PE", name: "Prince Edward Island", lat: 46.4, lng: -63.4 },
+        { code: "QC", name: "Quebec", lat: 53.0, lng: -72.0 },
+        { code: "SK", name: "Saskatchewan", lat: 52.5, lng: -106.0 },
+        { code: "YT", name: "Yukon", lat: 64.0, lng: -135.5 }
+      ].forEach(function (s) {
+        s.country = "Canada"; s.level = "province"; s.group = "Canada"; STATES.push(s);
+      });
+
+      /* Mexico — federal entities */
+      [
+        { code: "AGS", name: "Aguascalientes", lat: 21.9, lng: -102.3 },
+        { code: "BC", name: "Baja California", lat: 30.5, lng: -115.0 },
+        { code: "BCS", name: "Baja California Sur", lat: 26.0, lng: -112.0 },
+        { code: "CAM", name: "Campeche", lat: 19.0, lng: -90.5 },
+        { code: "CHIS", name: "Chiapas", lat: 16.5, lng: -92.5 },
+        { code: "CHIH", name: "Chihuahua", lat: 28.5, lng: -106.0 },
+        { code: "CDMX", name: "Mexico City", lat: 19.43, lng: -99.13 },
+        { code: "COAH", name: "Coahuila", lat: 27.0, lng: -102.0 },
+        { code: "COL", name: "Colima", lat: 19.2, lng: -103.9 },
+        { code: "DGO", name: "Durango", lat: 24.5, lng: -105.0 },
+        { code: "MEX", name: "State of Mexico", lat: 19.3, lng: -99.7 },
+        { code: "GTO", name: "Guanajuato", lat: 21.0, lng: -101.3 },
+        { code: "GRO", name: "Guerrero", lat: 17.6, lng: -100.0 },
+        { code: "HGO", name: "Hidalgo", lat: 20.5, lng: -98.9 },
+        { code: "JAL", name: "Jalisco", lat: 20.7, lng: -103.7 },
+        { code: "MICH", name: "Michoacán", lat: 19.2, lng: -101.9 },
+        { code: "MOR", name: "Morelos", lat: 18.8, lng: -99.0 },
+        { code: "NAY", name: "Nayarit", lat: 21.8, lng: -105.0 },
+        { code: "NL", name: "Nuevo León", lat: 25.5, lng: -99.9 },
+        { code: "OAX", name: "Oaxaca", lat: 17.0, lng: -96.5 },
+        { code: "PUE", name: "Puebla", lat: 19.0, lng: -98.0 },
+        { code: "QRO", name: "Querétaro", lat: 20.8, lng: -100.0 },
+        { code: "QROO", name: "Quintana Roo", lat: 19.5, lng: -88.0 },
+        { code: "SLP", name: "San Luis Potosí", lat: 22.5, lng: -100.5 },
+        { code: "SIN", name: "Sinaloa", lat: 24.8, lng: -107.5 },
+        { code: "SON", name: "Sonora", lat: 29.5, lng: -111.0 },
+        { code: "TAB", name: "Tabasco", lat: 18.0, lng: -92.6 },
+        { code: "TAMPS", name: "Tamaulipas", lat: 24.0, lng: -98.5 },
+        { code: "TLAX", name: "Tlaxcala", lat: 19.4, lng: -98.2 },
+        { code: "VER", name: "Veracruz", lat: 19.2, lng: -96.2 },
+        { code: "YUC", name: "Yucatán", lat: 20.7, lng: -89.0 },
+        { code: "ZAC", name: "Zacatecas", lat: 23.3, lng: -102.6 }
+      ].forEach(function (s) {
+        s.country = "Mexico"; s.level = "state"; s.group = "Mexico"; STATES.push(s);
+      });
+
+      /* Central America — one zone per country */
+      [
+        { code: "BZ", name: "Belize", lat: 17.19, lng: -88.69 },
+        { code: "CR", name: "Costa Rica", lat: 9.75, lng: -83.75 },
+        { code: "SV", name: "El Salvador", lat: 13.79, lng: -88.9 },
+        { code: "GT", name: "Guatemala", lat: 15.5, lng: -90.25 },
+        { code: "HN", name: "Honduras", lat: 15.2, lng: -86.24 },
+        { code: "NI", name: "Nicaragua", lat: 12.87, lng: -85.21 },
+        { code: "PA", name: "Panama", lat: 8.54, lng: -80.78 }
+      ].forEach(function (s) {
+        s.country = s.name; s.level = "country"; s.group = "Central America"; STATES.push(s);
+      });
+
+      /* South America — one zone per country */
+      [
+        { code: "AR", name: "Argentina", lat: -38.42, lng: -63.62 },
+        { code: "BO", name: "Bolivia", lat: -16.29, lng: -63.59 },
+        { code: "BR", name: "Brazil", lat: -14.24, lng: -51.93 },
+        { code: "CL", name: "Chile", lat: -35.68, lng: -71.54 },
+        { code: "CO", name: "Colombia", lat: 4.57, lng: -74.3 },
+        { code: "EC", name: "Ecuador", lat: -1.83, lng: -78.18 },
+        { code: "GF", name: "French Guiana", lat: 3.93, lng: -53.13 },
+        { code: "GY", name: "Guyana", lat: 4.86, lng: -58.93 },
+        { code: "PY", name: "Paraguay", lat: -23.44, lng: -58.44 },
+        { code: "PE", name: "Peru", lat: -9.19, lng: -75.02 },
+        { code: "SR", name: "Suriname", lat: 3.92, lng: -56.03 },
+        { code: "UY", name: "Uruguay", lat: -32.52, lng: -55.77 },
+        { code: "VE", name: "Venezuela", lat: 6.42, lng: -66.59 }
+      ].forEach(function (s) {
+        s.country = s.name; s.level = "country"; s.group = "South America"; STATES.push(s);
+      });
+
+
+      /* The rest of the world — one clickable zone per country, each
+         with its own gallery, ambassador and tiny pet lights. Rows
+         are [ISO code, name, lat, lng] at each country's centre. */
+      function addCountries(rows, group) {
+        rows.forEach(function (r) {
+          STATES.push({
+            code: r[0], name: r[1], lat: r[2], lng: r[3],
+            country: r[1], level: "country", group: group
+          });
+        });
+      }
+      var CARIBBEAN = [
+        ["AG", "Antigua and Barbuda", 17.06, -61.8], ["BS", "Bahamas", 24.18, -78.0], ["BB", "Barbados", 13.19, -59.54],
+        ["CU", "Cuba", 21.52, -77.78], ["DM", "Dominica", 15.41, -61.37], ["DO", "Dominican Republic", 18.74, -70.16],
+        ["GD", "Grenada", 12.12, -61.68], ["HT", "Haiti", 18.97, -72.29], ["JM", "Jamaica", 18.11, -77.3],
+        ["PR", "Puerto Rico", 18.22, -66.45], ["KN", "Saint Kitts and Nevis", 17.36, -62.78], ["LC", "Saint Lucia", 13.91, -60.98],
+        ["VC", "Saint Vincent and the Grenadines", 13.25, -61.2], ["TT", "Trinidad and Tobago", 10.69, -61.22]
+      ];
+      addCountries(CARIBBEAN, "Caribbean");
+      var EUROPE = [
+        ["AL", "Albania", 41.15, 20.17], ["AD", "Andorra", 42.55, 1.6], ["AT", "Austria", 47.52, 14.12],
+        ["BY", "Belarus", 53.71, 27.95], ["BE", "Belgium", 50.5, 4.47], ["BA", "Bosnia and Herzegovina", 43.92, 17.68],
+        ["BG", "Bulgaria", 42.73, 25.49], ["HR", "Croatia", 45.1, 15.2], ["CY", "Cyprus", 35.13, 33.43],
+        ["CZ", "Czechia", 49.82, 15.47], ["DK", "Denmark", 56.26, 9.5], ["EE", "Estonia", 58.6, 25.01],
+        ["FI", "Finland", 63.25, 25.92], ["FR", "France", 46.6, 2.5], ["DE", "Germany", 51.1, 10.42],
+        ["GL", "Greenland", 72.0, -40.0], ["GR", "Greece", 39.07, 21.82], ["HU", "Hungary", 47.16, 19.5],
+        ["IS", "Iceland", 65.0, -18.7], ["IE", "Ireland", 53.41, -8.24], ["IT", "Italy", 42.83, 12.83],
+        ["XK", "Kosovo", 42.6, 21.0], ["LV", "Latvia", 56.88, 24.6], ["LI", "Liechtenstein", 47.16, 9.55],
+        ["LT", "Lithuania", 55.87, 23.88], ["LU", "Luxembourg", 49.82, 6.13], ["MT", "Malta", 35.94, 14.38],
+        ["MD", "Moldova", 47.41, 28.37], ["MC", "Monaco", 43.74, 7.42], ["ME", "Montenegro", 42.71, 19.37],
+        ["NL", "Netherlands", 52.13, 5.29], ["MK", "North Macedonia", 41.61, 21.75], ["NO", "Norway", 64.57, 11.53],
+        ["PL", "Poland", 51.92, 19.15], ["PT", "Portugal", 39.56, -7.85], ["RO", "Romania", 45.94, 24.97],
+        ["RU", "Russia", 57.0, 55.0], ["SM", "San Marino", 43.94, 12.46], ["RS", "Serbia", 43.92, 20.93],
+        ["SK", "Slovakia", 48.67, 19.7], ["SI", "Slovenia", 46.15, 14.99], ["ES", "Spain", 40.24, -3.57],
+        ["SE", "Sweden", 62.2, 15.0], ["CH", "Switzerland", 46.82, 8.23], ["UA", "Ukraine", 48.38, 31.17],
+        ["GB", "United Kingdom", 54.63, -3.44], ["VA", "Vatican City", 41.9, 12.45]
+      ];
+      addCountries(EUROPE, "Europe");
+      var AFRICA = [
+        ["DZ", "Algeria", 28.03, 1.66], ["AO", "Angola", -12.5, 17.87], ["BJ", "Benin", 9.62, 2.63],
+        ["BW", "Botswana", -22.33, 24.68], ["BF", "Burkina Faso", 12.24, -1.68], ["BI", "Burundi", -3.37, 29.92],
+        ["CV", "Cabo Verde", 16.0, -24.0], ["CM", "Cameroon", 5.69, 12.35], ["CF", "Central African Republic", 6.61, 20.94],
+        ["TD", "Chad", 15.45, 18.73], ["KM", "Comoros", -11.88, 43.68], ["CG", "Congo", -0.23, 15.83],
+        ["CD", "DR Congo", -2.88, 23.66], ["CI", "Côte d’Ivoire", 7.63, -5.59], ["DJ", "Djibouti", 11.59, 42.59],
+        ["EG", "Egypt", 26.82, 30.8], ["GQ", "Equatorial Guinea", 1.65, 10.27], ["ER", "Eritrea", 15.18, 39.78],
+        ["SZ", "Eswatini", -26.52, 31.47], ["ET", "Ethiopia", 9.15, 40.49], ["GA", "Gabon", -0.8, 11.61],
+        ["GM", "Gambia", 13.44, -15.31], ["GH", "Ghana", 7.95, -1.21], ["GN", "Guinea", 9.95, -11.7],
+        ["GW", "Guinea-Bissau", 11.8, -15.18], ["KE", "Kenya", 0.52, 37.91], ["LS", "Lesotho", -29.61, 28.23],
+        ["LR", "Liberia", 6.43, -9.43], ["LY", "Libya", 26.34, 17.23], ["MG", "Madagascar", -18.77, 46.87],
+        ["MW", "Malawi", -13.25, 34.3], ["ML", "Mali", 17.57, -3.99], ["MR", "Mauritania", 21.01, -10.94],
+        ["MU", "Mauritius", -20.25, 57.55], ["MA", "Morocco", 31.79, -7.09], ["MZ", "Mozambique", -17.27, 35.53],
+        ["NA", "Namibia", -22.96, 18.49], ["NE", "Niger", 17.61, 8.08], ["NG", "Nigeria", 9.08, 8.68],
+        ["RW", "Rwanda", -1.94, 29.87], ["ST", "São Tomé and Príncipe", 0.19, 6.61], ["SN", "Senegal", 14.5, -14.45],
+        ["SC", "Seychelles", -4.68, 55.49], ["SL", "Sierra Leone", 8.46, -11.78], ["SO", "Somalia", 5.15, 46.2],
+        ["ZA", "South Africa", -28.48, 24.67], ["SS", "South Sudan", 7.87, 29.69], ["SD", "Sudan", 13.0, 30.0],
+        ["TZ", "Tanzania", -6.37, 34.89], ["TG", "Togo", 8.62, 0.82], ["TN", "Tunisia", 33.89, 9.56],
+        ["UG", "Uganda", 1.37, 32.29], ["ZM", "Zambia", -13.13, 27.85], ["ZW", "Zimbabwe", -19.02, 29.15]
+      ];
+      addCountries(AFRICA, "Africa");
+      var ASIA = [
+        ["AF", "Afghanistan", 33.94, 67.71], ["AM", "Armenia", 40.07, 44.95], ["AZ", "Azerbaijan", 40.14, 47.58],
+        ["BH", "Bahrain", 26.03, 50.55], ["BD", "Bangladesh", 23.68, 90.36], ["BT", "Bhutan", 27.51, 90.43],
+        ["BN", "Brunei", 4.54, 114.73], ["KH", "Cambodia", 12.57, 104.99], ["CN", "China", 35.86, 104.2],
+        ["GE", "Georgia", 42.32, 43.69], ["IN", "India", 21.13, 78.87], ["ID", "Indonesia", -2.22, 118.02],
+        ["IR", "Iran", 32.43, 53.69], ["IQ", "Iraq", 33.22, 43.68], ["IL", "Israel", 31.05, 34.85],
+        ["JP", "Japan", 36.2, 138.25], ["JO", "Jordan", 31.17, 36.35], ["KZ", "Kazakhstan", 48.02, 66.92],
+        ["KW", "Kuwait", 29.31, 47.48], ["KG", "Kyrgyzstan", 41.2, 74.77], ["LA", "Laos", 19.86, 102.5],
+        ["LB", "Lebanon", 33.85, 35.86], ["MY", "Malaysia", 4.21, 101.98], ["MV", "Maldives", 3.2, 73.22],
+        ["MN", "Mongolia", 46.86, 103.85], ["MM", "Myanmar", 21.92, 95.96], ["NP", "Nepal", 28.39, 84.09],
+        ["KP", "North Korea", 40.34, 127.51], ["OM", "Oman", 21.51, 55.92], ["PK", "Pakistan", 30.38, 69.35],
+        ["PS", "Palestine", 31.95, 35.3], ["PH", "Philippines", 12.88, 121.77], ["QA", "Qatar", 25.35, 51.18],
+        ["SA", "Saudi Arabia", 23.89, 45.08], ["SG", "Singapore", 1.35, 103.82], ["KR", "South Korea", 36.5, 127.87],
+        ["LK", "Sri Lanka", 7.87, 80.77], ["SY", "Syria", 34.8, 38.99], ["TW", "Taiwan", 23.7, 120.96],
+        ["TJ", "Tajikistan", 38.86, 71.28], ["TH", "Thailand", 15.87, 100.99], ["TL", "Timor-Leste", -8.87, 125.73],
+        ["TR", "Türkiye", 38.96, 35.24], ["TM", "Turkmenistan", 39.12, 59.39], ["AE", "United Arab Emirates", 24.23, 53.85],
+        ["UZ", "Uzbekistan", 41.38, 64.59], ["VN", "Vietnam", 14.06, 108.28], ["YE", "Yemen", 15.55, 47.57]
+      ];
+      addCountries(ASIA, "Asia");
+      var OCEANIA = [
+        ["AU", "Australia", -25.27, 133.78], ["FJ", "Fiji", -17.71, 178.07], ["KI", "Kiribati", 0.87, 173.0],
+        ["MH", "Marshall Islands", 7.13, 171.27], ["FM", "Micronesia", 6.92, 158.16], ["NR", "Nauru", -0.52, 166.93],
+        ["NZ", "New Zealand", -41.81, 172.79], ["PW", "Palau", 7.51, 134.58], ["PG", "Papua New Guinea", -6.31, 143.96],
+        ["WS", "Samoa", -13.76, -172.1], ["SB", "Solomon Islands", -9.65, 160.16], ["TO", "Tonga", -21.18, -175.2],
+        ["TV", "Tuvalu", -7.11, 177.65], ["VU", "Vanuatu", -15.38, 166.96]
+      ];
+      addCountries(OCEANIA, "Oceania");
+
+      function regionKey(s) { return s.country + "|" + s.code; }
+      function displayName(s) {
+        return s.level === "country" || s.country === "United States"
+          ? s.name
+          : s.name + ", " + s.country;
+      }
+      function normalizeCountry(c) {
+        c = String(c || "").trim().toLowerCase();
+        if (!c) return null;
+        if (c === "us" || c === "usa" || c === "united states" ||
+            c === "united states of america") return "United States";
+        if (c === "canada") return "Canada";
+        if (c === "mexico" || c === "méxico") return "Mexico";
+        if (c === "brasil") return "Brazil";
+        if (c === "perú") return "Peru";
+        if (c === "italia") return "Italy";
+        if (c === "españa" || c === "espana") return "Spain";
+        if (c === "deutschland") return "Germany";
+        if (c === "filipinas") return "Philippines";
+        if (c === "turkey" || c === "türkiye" || c === "turkiye") return "Türkiye";
+        if (c === "uk" || c === "england" || c === "great britain" ||
+            c === "united kingdom") return "United Kingdom";
+        if (c === "holland") return "Netherlands";
+        if (c === "czech republic") return "Czechia";
+        if (c === "ivory coast") return "Côte d’Ivoire";
+        if (c === "uae" || c === "emirates") return "United Arab Emirates";
+        if (c === "korea") return "South Korea";
+        if (c === "viet nam") return "Vietnam";
+        if (c === "drc" || c === "congo-kinshasa" ||
+            c === "democratic republic of the congo") return "DR Congo";
+        return c;
+      }
+
+      /* ---------- Anti-duplicate rule ----------
+         One dog light and one cat light per Instagram account.
+         Unique key = normalized owner username + species. A repeat
+         submission from the same account for the same species —
+         the same pet reposted, or a different pet of that species
+         — is merged into the FIRST record for that key: its photo
+         and details refresh, but it keeps its original slot in the
+         featured order, its original place and coordinates and its
+         original timestamp, so no new light appears, counters and
+         the leaderboard do not move, an ambassador stays the
+         ambassador, and Latest lights never lists the same
+         owner+species twice. The same account may still hold one
+         dog AND one cat. Records without an owner cannot be keyed
+         and are kept as they are. Everything downstream (lights,
+         counters, leaderboard, browse, galleries, Latest lights)
+         reads only this deduplicated list. */
+      /* Species: "cat" (also gatto/kitten) gets a turquoise light,
+         everything else is a dog with a golden light. */
+      function speciesOf(pet) {
+        return /cat|gatto|kitten/i.test(String(pet.species || "")) ? "cat" : "dog";
+      }
+      function normalizedOwner(pet) {
+        return String(pet.owner || "")
+          .trim()
+          .toLowerCase()
+          .replace(/^https?:\/\/(www\.)?instagram\.com\//, "")
+          .replace(/^@+/, "")
+          .split(/[/?#\s]/)[0];
+      }
+      function petKey(pet) {
+        var owner = normalizedOwner(pet);
+        return owner ? owner + "|" + speciesOf(pet) : null;
+      }
+      function dedupePets(pets) {
+        var byKey = {};
+        var result = [];
+        pets.forEach(function (pet) {
+          var key = petKey(pet);
+          var existing = key ? byKey[key] : null;
+          if (!existing) {
+            if (key) byKey[key] = pet;
+            result.push(pet);
+            return;
+          }
+          /* Repeat submission: refresh the display details only.
+             Empty fields never erase what is already there. */
+          ["name", "age", "weirdThing", "photo"].forEach(function (field) {
+            if (pet[field]) existing[field] = pet[field];
+          });
+          /* Fill gaps in the original record (e.g. it arrived
+             without a photo or coordinates), but never move the
+             light: place, coordinates and timestamp already set
+             stay exactly as first featured. */
+          ["city", "state", "country", "lat", "lng",
+           "timestamp", "featuredAt", "addedAt", "date"].forEach(function (field) {
+            var current = existing[field];
+            if ((current == null || current === "") && pet[field] != null && pet[field] !== "") {
+              existing[field] = pet[field];
+            }
+          });
+        });
+        return result;
+      }
+      DOGS = dedupePets(DOGS);
+
+      var byCode = {};
+      STATES.forEach(function (s) { s.dogs = []; byCode[regionKey(s)] = s; });
+      DOGS.forEach(function (dog, seq) {
+        var code = String(dog.state || "").trim().toUpperCase();
+        var country = normalizeCountry(dog.country);
+        var state = null;
+        if (country) {
+          state = byCode[country + "|" + code] ||
+            /* Country-level zone (most of the world): the country
+               alone identifies it, whatever state was written. */
+            STATES.filter(function (s) {
+              return s.level === "country" &&
+                s.country.toLowerCase() === String(country).toLowerCase();
+            })[0];
+        }
+        if (!state && code) {
+          state = byCode["United States|" + code] ||
+            STATES.filter(function (s) { return s.code === code; })[0] ||
+            STATES.filter(function (s) {
+              return s.level === "country" && s.name.toUpperCase() === code;
+            })[0];
+        }
+        if (state) {
+          dog._place = state;          /* for Latest lights */
+          dog._seq = seq;              /* featured order */
+          state.dogs.push(dog);
+        }
+      });
+      var totalDogs = STATES.reduce(function (n, s) { return n + s.dogs.length; }, 0);
+      /* DC gets a light and a gallery, but the headline total counts
+         every other zone: US states, Canadian provinces/territories,
+         Mexican states, and one zone per country across Central and
+         South America, the Caribbean, Europe, Africa, Asia and
+         Oceania — the whole world. */
+      var counted = STATES.filter(function (s) {
+        return !(s.country === "United States" && s.code === "DC");
+      });
+      var litStates = counted.filter(function (s) { return s.dogs.length > 0; }).length;
+
+      var totalCats = STATES.reduce(function (n, s) {
+        return n + s.dogs.filter(function (d) { return speciesOf(d) === "cat"; }).length;
+      }, 0);
+
+      document.getElementById("stat-pets").textContent = totalDogs;
+      document.getElementById("stat-dog-count").textContent = totalDogs - totalCats;
+      document.getElementById("stat-cat-count").textContent = totalCats;
+      document.getElementById("stat-lit").textContent = litStates;
+      document.getElementById("stat-total").textContent = " / " + counted.length;
+      document.getElementById("stat-waiting").textContent = counted.length - litStates;
+
+      function petWord(n) { return n === 1 ? "pet" : "pets"; }
+      function esc(text) {
+        return String(text == null ? "" : text).replace(/[&<>"']/g, function (c) {
+          return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c];
+        });
+      }
+
+      /* ---------- Leaderboard ---------- */
+      (function renderBoard() {
+        var board = document.getElementById("board");
+        var ranked = STATES.filter(function (s) { return s.dogs.length > 0; })
+          .sort(function (a, b) { return b.dogs.length - a.dogs.length || a.name.localeCompare(b.name); });
+        if (!ranked.length) {
+          board.innerHTML =
+            '<div class="board-empty"><span class="big">No place is lit yet.</span>' +
+            "Every state, province and country in the world is tied at zero — " +
+            "the first featured dog or cat takes the #1 spot and lights up its home. " +
+            "Could it be yours?</div>";
+          return;
+        }
+        var top = ranked[0].dogs.length;
+        board.innerHTML = "<ol>" + ranked.slice(0, 10).map(function (s, i) {
+          return "<li><span class=\"rank\">" + (i + 1) + "</span>" +
+            '<span class="sname">' + esc(displayName(s)) + "</span>" +
+            '<span class="bar" aria-hidden="true"><i style="width:' +
+              Math.max(6, Math.round(s.dogs.length / top * 100)) + '%"></i></span>' +
+            '<span class="scount">' + s.dogs.length + " " + petWord(s.dogs.length) + "</span></li>";
+        }).join("") + "</ol>";
+      })();
+
+      /* ---------- State gallery + selection ---------- */
+      var selectedIndex = null;
+      var mapHandle = null;
+      var zoneChipsByKey = {};   /* regionKey -> [chip elements] */
+      var countryChipByKey = {}; /* regionKey -> country chip element */
+      function registerZoneChip(place, chip) {
+        var key = regionKey(place);
+        zoneChipsByKey[key] = (zoneChipsByKey[key] || [])
+          .filter(function (el) { return el.isConnected; });
+        zoneChipsByKey[key].push(chip);
+      }
+
+      var PAW_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13.2c2.9 0 5.6 2.3 5.6 4.7 0 1.6-1.2 2.6-2.9 2.6-1 0-1.7-.4-2.7-.4s-1.7.4-2.7.4c-1.7 0-2.9-1-2.9-2.6 0-2.4 2.7-4.7 5.6-4.7ZM6.2 8.6c1 .3 1.5 1.6 1.2 2.9-.3 1.3-1.3 2.2-2.3 1.9-1-.3-1.5-1.6-1.2-2.9.3-1.3 1.3-2.2 2.3-1.9Zm11.6 0c1-.3 2 .6 2.3 1.9.3 1.3-.2 2.6-1.2 2.9-1 .3-2-.6-2.3-1.9-.3-1.3.2-2.6 1.2-1.9ZM9.4 3.9c1.1.2 1.8 1.5 1.6 3-.2 1.4-1.1 2.5-2.2 2.3-1.1-.2-1.8-1.5-1.6-3 .2-1.4 1.1-2.5 2.2-2.3Zm5.2 0c1.1-.2 2 .9 2.2 2.3.2 1.5-.5 2.8-1.6 3-1.1.2-2-.9-2.2-2.3-.2-1.5.5-2.8 1.6-3Z"/></svg>';
+      var IG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1-3.2 0-3.6 0-4.8-.1-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2Zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4Zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9Z"/></svg>';
+
+      function dogCard(dog, state, isAmbassador) {
+        var species = speciesOf(dog);
+        var handle = normalizedOwner(dog);
+        var meta = [dog.age, dog.city ? dog.city + ", " + state.code : null]
+          .filter(Boolean).join(" · ");
+        var photo = dog.photo
+          ? '<img src="' + esc(dog.photo) + '" alt="' + esc(dog.name) + " the " + species +
+            ", featured in our Stories from " + esc(state.name) +
+            '" loading="lazy" />'
+          : PAW_SVG;
+        return '<article class="dog-card is-' + species +
+          (isAmbassador ? " is-ambassador" : "") + '">' +
+          '<div class="dog-photo">' + photo +
+            (isAmbassador
+              ? '<span class="ambassador-badge is-' + species + '">' + PAW_SVG +
+                "Ambassador · first light in " + esc(state.name) + "</span>"
+              : "") +
+          "</div>" +
+          '<div class="dog-body">' +
+            "<h4>" + esc(dog.name) + "</h4>" +
+            '<span class="species-pill is-' + species + '"><i aria-hidden="true"></i>' +
+              (species === "cat" ? "Cat · turquoise light" : "Dog · golden light") + "</span>" +
+            (meta ? '<p class="dog-meta">' + esc(meta) + "</p>" : "") +
+            (dog.weirdThing ? '<p class="dog-weird">' + esc(dog.weirdThing) + "</p>" : "") +
+            (handle
+              ? '<a class="dog-owner" href="https://www.instagram.com/' +
+                encodeURIComponent(handle) + '/" target="_blank" rel="noopener">' +
+                IG_SVG + "@" + esc(handle) + "</a>"
+              : "") +
+          "</div></article>";
+      }
+
+      function selectState(index, scrollToDetail) {
+        selectedIndex = index;
+        STATES.forEach(function (s, i) {
+          (zoneChipsByKey[regionKey(s)] || []).forEach(function (chip) {
+            chip.classList.toggle("is-selected", i === index);
+          });
+        });
+        Object.keys(countryChipByKey).forEach(function (key) {
+          countryChipByKey[key].classList.remove("is-selected");
+        });
+        if (index !== null && STATES[index]) {
+          var selectedCountryChip = countryChipByKey[regionKey(STATES[index])];
+          if (selectedCountryChip) selectedCountryChip.classList.add("is-selected");
+        }
+        var codeEl = document.getElementById("detail-code");
+        var nameEl = document.getElementById("detail-name");
+        var textEl = document.getElementById("detail-text");
+        var galleryEl = document.getElementById("detail-gallery");
+        if (index === null || !STATES[index]) {
+          codeEl.textContent = "—";
+          nameEl.textContent = "Pick a state, province or country";
+          textEl.textContent = "Tap any place on the map, or browse by region below, " +
+            "to see every dog and cat we've featured in our Stories from there.";
+          galleryEl.innerHTML = "";
+          return;
+        }
+        var s = STATES[index];
+        codeEl.textContent = s.code;
+        nameEl.textContent = displayName(s);
+        if (s.dogs.length === 0) {
+          textEl.textContent = s.name + " is still dark — no light on the map yet.";
+          galleryEl.innerHTML =
+            '<div class="gallery-empty">' + PAW_SVG +
+            '<span class="big">No pets in ' + esc(s.name) + " yet — be its ambassador and light it up.</span>" +
+            "<p>Comment MAP under a video by <a href=\"https://www.instagram.com/charlie.and.luna.tv/\" " +
+            'target="_blank" rel="noopener">@charlie.and.luna.tv</a>, follow us and upload your dog&rsquo;s or ' +
+            "cat&rsquo;s photo, name and city or state. Your pet gets featured " +
+            "in our Stories and becomes the ambassador of " + esc(s.name) + " — its first light on the map.</p></div>";
+        } else {
+          textEl.textContent = s.dogs.length + " " + petWord(s.dogs.length) +
+            " featured in our Stories from " + s.name + " — " +
+            s.dogs[0].name + " the " + speciesOf(s.dogs[0]) +
+            " is the ambassador who lit it first" +
+            (s.dogs.length > 1
+              ? ", and every pet since has added its own tiny light across " + s.name + ":"
+              : ":");
+          galleryEl.innerHTML = s.dogs.map(function (dog, i) {
+            return dogCard(dog, s, i === 0);
+          }).join("");
+          /* A photo that fails to load falls back to the paw. */
+          galleryEl.querySelectorAll(".dog-photo img").forEach(function (img) {
+            function fallback() { img.parentNode.innerHTML = PAW_SVG; }
+            if (img.complete && img.naturalWidth === 0) fallback();
+            else img.addEventListener("error", fallback);
+          });
+        }
+        if (scrollToDetail) {
+          document.getElementById("detail").scrollIntoView({ block: "nearest", behavior: "smooth" });
+        }
+      }
+
+      /* ---------- Latest lights: last 10 profiles, automatic ----------
+         Derived from the same deduplicated DOGS records as the
+         lights, counters, leaderboard and galleries — no separate
+         manual list, and never the same owner+species twice (one
+         dog light and one cat light per account). Sorted
+         newest first by timestamp (timestamp / featuredAt / addedAt /
+         date) when present, otherwise by insertion order; the first
+         10 are shown, so each new pet enters at the top and pushes
+         the others down. */
+      (function renderLatest() {
+        var wrap = document.getElementById("latest");
+        function addedTime(pet) {
+          var raw = pet.timestamp || pet.featuredAt || pet.addedAt || pet.date;
+          var time = raw ? Date.parse(raw) : NaN;
+          return isNaN(time) ? null : time;
+        }
+        var latest = DOGS.filter(function (d) { return d._place; })
+          .sort(function (a, b) {
+            var ta = addedTime(a), tb = addedTime(b);
+            if (ta !== null && tb !== null && ta !== tb) return tb - ta;
+            if (ta !== null && tb === null) return -1;
+            if (ta === null && tb !== null) return 1;
+            return b._seq - a._seq;
+          })
+          .slice(0, 10);
+        if (!latest.length) {
+          wrap.innerHTML =
+            '<div class="latest-empty">' +
+            '<span class="big">No lights yet — yours could be the first.</span>' +
+            "<p>Comment MAP under a video by <a href=\"https://www.instagram.com/charlie.and.luna.tv/\" " +
+            'target="_blank" rel="noopener">@charlie.and.luna.tv</a>, follow us and upload your dog&rsquo;s or ' +
+            "cat&rsquo;s photo. The last 10 profiles to light up the map " +
+            "will be tagged right here, newest first, with the photo of the dog or cat " +
+            "they published.</p></div>";
+          return;
+        }
+        var list = document.createElement("div");
+        list.className = "latest-list";
+        latest.forEach(function (pet) {
+          var species = speciesOf(pet);
+          var place = pet._place;
+          var index = STATES.indexOf(place);
+          var handle = normalizedOwner(pet);
+          var row = document.createElement("article");
+          row.className = "latest-row is-" + species;
+          /* The published pet photo, as a clearly visible thumbnail.
+             No photo (or a broken one): an elegant placeholder with
+             the pet's initial and species — never an invented image. */
+          var initial = String(pet.name || "?").trim().charAt(0).toUpperCase() || "?";
+          var placeholder =
+            '<span class="latest-placeholder" role="img" aria-label="No photo yet for ' +
+            esc(pet.name) + " the " + species + '">' + PAW_SVG +
+            '<span class="latest-initial" aria-hidden="true">' + esc(initial) + "</span>" +
+            '<span class="latest-placeholder-species" aria-hidden="true">' +
+            (species === "cat" ? "Cat" : "Dog") + "</span></span>";
+          var photoInner = pet.photo
+            ? '<img src="' + esc(pet.photo) + '" alt="Photo of ' + esc(pet.name) +
+              " the " + species + '" loading="lazy" />'
+            : placeholder;
+          var photo = handle && pet.photo
+            ? '<a href="https://www.instagram.com/' + encodeURIComponent(handle) +
+              '/" target="_blank" rel="noopener" aria-label="@' + esc(handle) +
+              ' on Instagram — photo of ' + esc(pet.name) + " the " + species + '">' +
+              photoInner + "</a>"
+            : photoInner;
+          var where = [pet.city, displayName(place)].filter(Boolean).join(" · ");
+          row.innerHTML =
+            '<div class="latest-photo">' + photo + "</div>" +
+            '<div class="latest-body">' +
+              (handle
+                ? '<a class="latest-owner" href="https://www.instagram.com/' +
+                  encodeURIComponent(handle) + '/" target="_blank" rel="noopener" ' +
+                  'aria-label="@' + esc(handle) + ' on Instagram">' + IG_SVG +
+                  "@" + esc(handle) + "</a>"
+                : '<span class="latest-owner">' + esc(pet.name) + "</span>") +
+              '<p class="latest-pet">' + esc(pet.name) + " the " + species + "</p>" +
+              '<p class="latest-meta">' + esc(where) + "</p>" +
+            "</div>" +
+            '<div class="latest-side">' +
+              '<span class="species-pill is-' + species + '"><i aria-hidden="true"></i>' +
+                (species === "cat" ? "Cat" : "Dog") + "</span>" +
+              '<button type="button" class="latest-place">See ' + esc(place.name) + "</button>" +
+            "</div>";
+          row.querySelector(".latest-place").addEventListener("click", function () {
+            selectState(index, true);
+            if (mapHandle && mapHandle.selectPlace) mapHandle.selectPlace(index);
+          });
+          var img = row.querySelector(".latest-photo img");
+          if (img) {
+            img.addEventListener("error", function () {
+              row.querySelector(".latest-photo").innerHTML = placeholder;
+            });
+          }
+          list.appendChild(row);
+        });
+        wrap.appendChild(list);
+      })();
+
+      /* ---------- Dogs vs Cats ---------- */
+      (function renderVersus() {
+        var dogs = totalDogs - totalCats;
+        var cats = totalCats;
+        var total = dogs + cats;
+        var dogPct = total ? Math.round(dogs / total * 100) : 50;
+        var catPct = total ? 100 - dogPct : 50;
+        var leader = !total
+          ? "<strong>Tied 0–0.</strong> The first featured pet breaks the tie — golden dog or turquoise cat?"
+          : dogs === cats
+            ? "<strong>Dead tie at " + dogs + "–" + cats + ".</strong> The next pet takes the lead."
+            : dogs > cats
+              ? "<strong>Dogs lead by " + (dogs - cats) + ".</strong> Cats, your move."
+              : "<strong>Cats lead by " + (cats - dogs) + ".</strong> Dogs, your move.";
+        document.getElementById("versus").innerHTML =
+          '<div class="versus-head"><h2 id="versus-title">Dogs vs Cats</h2>' +
+          "<p>Golden lights against turquoise lights, all over the world.</p></div>" +
+          '<div class="versus-labels">' +
+            '<span class="dogs-side">Dogs · ' + dogs + (total ? " (" + dogPct + "%)" : "") + "</span>" +
+            '<span class="cats-side">Cats · ' + cats + (total ? " (" + catPct + "%)" : "") + "</span>" +
+          "</div>" +
+          '<div class="versus-bar' + (total ? "" : " is-empty") + '" role="img" ' +
+            'aria-label="Dogs ' + dogs + ", cats " + cats + '">' +
+            '<span class="dogs-fill" style="width:' + dogPct + '%"></span>' +
+            '<span class="cats-fill" style="width:' + catPct + '%"></span>' +
+          "</div>" +
+          '<p class="versus-leader">' + leader + "</p>";
+      })();
+
+      /* ---------- Browse: region → country → state + search ----------
+         Level 1 shows ONLY the 8 macro-regions. Tapping Europe shows
+         only European countries; tapping North America shows United
+         States / Canada / Mexico, and tapping one of those shows
+         only its states/provinces. Every other country is a single
+         zone and opens its gallery directly. Search jumps straight
+         to matching places from any level. */
+      (function renderBrowse() {
+        var regionGrid = document.getElementById("region-grid");
+        var countryGrid = document.getElementById("country-grid");
+        var zoneGrid = document.getElementById("zone-grid");
+        var results = document.getElementById("search-results");
+        var browseHead = document.getElementById("browse-head");
+        var browseTitle = document.getElementById("browse-title");
+        var browseSub = document.getElementById("browse-sub");
+        var browseNav = document.getElementById("browse-nav");
+        var browseBack = document.getElementById("browse-back");
+        var browseCrumb = document.getElementById("browse-crumb");
+        var searchNote = document.getElementById("search-note");
+        var noResults = document.getElementById("no-results");
+
+        var COUNTRIES = [];
+        [
+          { name: "United States", sub: "50 states & DC", zoneWord: "states",
+            hint: "Tap to see states" },
+          { name: "Canada", sub: "13 provinces & territories",
+            zoneWord: "provinces & territories",
+            hint: "Tap to see provinces" },
+          { name: "Mexico", sub: "32 states", zoneWord: "states",
+            hint: "Tap to see states" }
+        ].forEach(function (c) {
+          c.group = "North America";
+          c.zones = STATES.filter(function (s) { return s.country === c.name; });
+          COUNTRIES.push(c);
+        });
+        STATES.filter(function (s) { return s.level === "country"; })
+          .forEach(function (s) {
+            COUNTRIES.push({ name: s.name, group: s.group, zones: [s] });
+          });
+        COUNTRIES.forEach(function (c) {
+          c.total = c.zones.reduce(function (n, s) { return n + s.dogs.length; }, 0);
+        });
+
+        var REGION_ORDER = ["North America", "Central America", "Caribbean",
+          "South America", "Europe", "Africa", "Asia", "Oceania"];
+        var REGIONS = REGION_ORDER.map(function (name) {
+          var countries = COUNTRIES.filter(function (c) { return c.group === name; });
+          return {
+            name: name,
+            countries: countries,
+            total: countries.reduce(function (n, c) { return n + c.total; }, 0)
+          };
+        }).filter(function (r) { return r.countries.length; });
+
+        function makeZoneChip(s) {
+          var index = STATES.indexOf(s);
+          var chip = document.createElement("button");
+          chip.type = "button";
+          chip.className = "state-chip" + (s.dogs.length ? " is-lit" : "") +
+            (index === selectedIndex ? " is-selected" : "");
+          chip.setAttribute("aria-label",
+            displayName(s) + ": " + s.dogs.length + " " + petWord(s.dogs.length) +
+            ". Tap to see its dogs and cats.");
+          chip.innerHTML =
+            '<span class="chip-code">' + s.code + "</span>" +
+            '<span class="chip-name">' + esc(s.name) + "</span>" +
+            '<span class="chip-count">' + s.dogs.length + "</span>";
+          chip.addEventListener("click", function () {
+            selectState(index, true);
+            if (mapHandle && mapHandle.selectPlace) mapHandle.selectPlace(index);
+          });
+          registerZoneChip(s, chip);
+          return chip;
+        }
+
+        /* Navigation state: exactly one level visible at a time. */
+        var level = "regions";       /* regions | countries | zones */
+        var currentRegion = null;
+        var currentCountry = null;
+
+        function showLevel() {
+          regionGrid.hidden = level !== "regions";
+          countryGrid.hidden = level !== "countries";
+          zoneGrid.hidden = level !== "zones";
+          browseNav.hidden = level === "regions";
+          if (level === "regions") {
+            browseTitle.textContent = "Browse by region";
+            browseSub.textContent =
+              "Start with a part of the world — tap a region to see its countries.";
+            browseCrumb.innerHTML = "";
+          } else if (level === "countries") {
+            browseTitle.textContent = currentRegion.name;
+            browseSub.textContent = currentRegion.name === "North America"
+              ? "Tap United States, Canada or Mexico to see its states or provinces."
+              : "Tap a country to see its dogs and cats.";
+            browseBack.textContent = "← All regions";
+            browseCrumb.innerHTML = "All regions" +
+              '<span class="sep">›</span><strong>' +
+              esc(currentRegion.name) + "</strong>";
+          } else {
+            browseTitle.textContent = currentCountry.name;
+            browseSub.textContent =
+              "Tap a " + (currentCountry.name === "Canada" ? "province" : "state") +
+              " to see its dogs and cats.";
+            browseBack.textContent = "← " + currentRegion.name;
+            browseCrumb.innerHTML = "All regions" +
+              '<span class="sep">›</span>' + esc(currentRegion.name) +
+              '<span class="sep">›</span><strong>' +
+              esc(currentCountry.name) + "</strong>";
+          }
+        }
+
+        function renderRegions() {
+          regionGrid.innerHTML = "";
+          REGIONS.forEach(function (region) {
+            var chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "region-chip" + (region.total ? " is-lit" : "");
+            chip.setAttribute("aria-label",
+              region.name + ": " + region.countries.length + " countries, " +
+              region.total + " " + petWord(region.total) +
+              ". Tap to see countries.");
+            chip.innerHTML =
+              '<span class="region-top">' +
+                '<span class="region-name">' + esc(region.name) + "</span>" +
+                '<span class="region-count" title="' + region.total + " " +
+                  petWord(region.total) + '">' + region.total + "</span>" +
+              "</span>" +
+              '<span class="region-sub">' + region.countries.length +
+                (region.countries.length === 1 ? " country" : " countries") +
+                " · " + region.total + " " + petWord(region.total) + "</span>" +
+              '<span class="tap-hint">Tap to see countries' +
+                '<span class="chev" aria-hidden="true">›</span></span>';
+            chip.addEventListener("click", function () {
+              currentRegion = region;
+              currentCountry = null;
+              level = "countries";
+              renderCountries();
+              showLevel();
+            });
+            regionGrid.appendChild(chip);
+          });
+        }
+
+        function renderCountries() {
+          countryGrid.innerHTML = "";
+          var inRegion = currentRegion.countries.slice().sort(function (a, b) {
+            if (currentRegion.name === "North America") {
+              return COUNTRIES.indexOf(a) - COUNTRIES.indexOf(b);
+            }
+            return b.total - a.total || a.name.localeCompare(b.name);
+          });
+          inRegion.forEach(function (country) {
+            var expandable = country.zones.length > 1;
+            var chip = document.createElement("button");
+            chip.type = "button";
+            chip.className = "country-chip" + (country.total ? " is-lit" : "") +
+              (expandable ? " is-expandable" : " is-single") +
+              (!expandable && STATES.indexOf(country.zones[0]) === selectedIndex
+                ? " is-selected" : "");
+            chip.setAttribute("aria-label",
+              country.name + ": " + country.total + " " + petWord(country.total) +
+              (expandable
+                ? ". " + country.hint + "."
+                : ". Tap to see its dogs and cats."));
+            chip.innerHTML =
+              '<span class="country-top">' +
+                '<span class="country-name">' + esc(country.name) + "</span>" +
+                '<span class="chip-count">' + country.total + "</span>" +
+              "</span>" +
+              (country.sub
+                ? '<span class="country-sub">' + esc(country.sub) + "</span>" : "") +
+              '<span class="tap-hint">' +
+                (expandable ? esc(country.hint) : "Tap to see pets") +
+                '<span class="chev" aria-hidden="true">›</span></span>';
+            chip.addEventListener("click", function () {
+              if (expandable) {
+                currentCountry = country;
+                level = "zones";
+                renderZones();
+                showLevel();
+              } else {
+                var index = STATES.indexOf(country.zones[0]);
+                selectState(index, true);
+                if (mapHandle && mapHandle.selectPlace) mapHandle.selectPlace(index);
+              }
+            });
+            country.zones.forEach(function (s) {
+              countryChipByKey[regionKey(s)] = chip;
+            });
+            countryGrid.appendChild(chip);
+          });
+        }
+
+        function renderZones() {
+          zoneGrid.innerHTML = "";
+          currentCountry.zones.slice()
+            .sort(function (a, b) {
+              return b.dogs.length - a.dogs.length || a.name.localeCompare(b.name);
+            })
+            .forEach(function (s) { zoneGrid.appendChild(makeZoneChip(s)); });
+        }
+
+        browseBack.addEventListener("click", function () {
+          if (level === "zones") {
+            level = "countries";
+            currentCountry = null;
+            renderCountries();
+          } else if (level === "countries") {
+            level = "regions";
+            currentRegion = null;
+          }
+          showLevel();
+        });
+
+        renderRegions();
+        showLevel();
+
+        /* Search jumps straight to matching zones, from any level.
+           Clearing it returns to the level you were browsing. */
+        var search = document.getElementById("state-search");
+        function fold(text) {
+          return String(text).toLowerCase().normalize("NFD")
+            .replace(/[\u0300-\u036f]/g, "");
+        }
+        search.addEventListener("input", function () {
+          var q = fold(search.value.trim());
+          if (!q) {
+            browseHead.hidden = false;
+            results.hidden = true;
+            results.innerHTML = "";
+            searchNote.style.display = "none";
+            noResults.style.display = "none";
+            showLevel();
+            return;
+          }
+          var matches = STATES.filter(function (s) {
+            return fold(s.name).indexOf(q) !== -1 ||
+              fold(s.country).indexOf(q) !== -1 ||
+              fold(s.group).indexOf(q) !== -1 ||
+              s.code.toLowerCase() === q;
+          }).sort(function (a, b) {
+            return b.dogs.length - a.dogs.length || a.name.localeCompare(b.name);
+          });
+          regionGrid.hidden = true;
+          countryGrid.hidden = true;
+          zoneGrid.hidden = true;
+          browseNav.hidden = true;
+          browseHead.hidden = true;
+          results.hidden = false;
+          results.innerHTML = "";
+          matches.slice(0, 80).forEach(function (s) {
+            results.appendChild(makeZoneChip(s));
+          });
+          searchNote.textContent = matches.length > 80
+            ? "Showing 80 of " + matches.length + " matching places — keep typing to narrow it down."
+            : matches.length + (matches.length === 1 ? " place matches." : " places match.");
+          searchNote.style.display = matches.length ? "block" : "none";
+          noResults.style.display = matches.length ? "none" : "block";
+        });
+      })();
+
+      /* ---------- Map ---------- */
+      function showFallback() {
+        var el = document.getElementById("map");
+        if (el) el.style.display = "none";
+        document.getElementById("map-fallback").classList.add("show");
+      }
+
+      /* ============================================================
+         Tiny separate lights — one per pet, never grouped.
+         Dogs are golden, cats turquoise. The ambassador (first pet
+         in a place) is only slightly bigger, in its species colour.
+         There is NO heatmap and NO combined halo: a place with 300
+         pets shows 300 tiny separate lights scattered inside its
+         borders, so together it looks lit like cities at night,
+         while a small state can never get a light bigger than
+         itself. Positions are deterministic and stable per pet:
+         adding new pets never moves the lights already there.
+         ============================================================ */
+
+      /* Approximate half-extents (degrees lng/lat) used to scatter
+         lights inside a place when no boundary polygon is available
+         (Canadian provinces, Mexican states, and as a fallback if a
+         boundary fetch fails). Deliberately conservative, and the
+         scatter shrinks them further, so lights stay inside. */
+      var PLACE_RADII = {
+        "United States": {
+          AL: [1.5, 1.8], AK: [9, 4.5], AZ: [2.6, 2.4], AR: [2, 1.7],
+          CA: [2.2, 4.2], CO: [2.9, 2], CT: [.9, .55], DE: [.45, .75],
+          DC: [.12, .12], FL: [1.9, 1.9], GA: [2.2, 2.4], HI: [1.2, .7],
+          ID: [2.2, 3.4], IL: [1.7, 3.2], IN: [1.6, 2.2], IA: [2.7, 1.6],
+          KS: [3.2, 1.6], KY: [3.4, 1.2], LA: [2.4, 1.9], ME: [2, 2.2],
+          MD: [1.6, .9], MA: [1.4, .65], MI: [2.6, 2.2], MN: [3, 2.9],
+          MS: [1.5, 2.2], MO: [2.8, 2.2], MT: [4.6, 2.2], NE: [3.6, 1.7],
+          NV: [2.6, 3.6], NH: [1, 1.5], NJ: [.85, 1.6], NM: [2.8, 2.7],
+          NY: [3.4, 2.2], NC: [3.8, 1.3], ND: [3.4, 1.7], OH: [2.2, 2],
+          OK: [3.4, 1.7], OR: [3.4, 2.2], PA: [3, 1.6], RI: [.35, .45],
+          SC: [2, 1.6], SD: [3.6, 1.9], TN: [4, 1.1], TX: [5.2, 4.6],
+          UT: [2.6, 2.9], VT: [.85, 1.6], VA: [3, 1.7], WA: [3.2, 1.9],
+          WV: [2, 1.7], WI: [2.7, 2.5], WY: [3.2, 2.3]
+        },
+        "Canada": {
+          AB: [3.4, 4.6], BC: [4.6, 4.8], MB: [3.6, 5], NB: [1.9, 1.6],
+          NL: [4.2, 3.6], NT: [7.5, 4.6], NS: [2.2, 1.5], NU: [10, 5.5],
+          ON: [6.5, 5.2], PE: [.9, .35], QC: [7, 6], SK: [3.4, 5],
+          YT: [4.2, 3.6]
+        },
+        "Mexico": {
+          AGS: [.55, .5], BC: [2.2, 3.2], BCS: [1.4, 3], CAM: [1.8, 1.7],
+          CHIS: [2.4, 1.9], CHIH: [4, 3.2], CDMX: [.35, .3],
+          COAH: [3.4, 2.6], COL: [.55, .5], DGO: [2.6, 2.4],
+          MEX: [.9, .8], GTO: [1.1, .85], GRO: [2.4, 1.6], HGO: [1, .9],
+          JAL: [2, 1.7], MICH: [2.2, 1.5], MOR: [.6, .5], NAY: [1.2, 1.1],
+          NL: [1.9, 2.2], OAX: [2.8, 1.9], PUE: [1.3, 1.3], QRO: [.8, .9],
+          QROO: [1.4, 2.6], SLP: [2, 1.9], SIN: [1.7, 2.6], SON: [3.6, 3.2],
+          TAB: [1.5, .9], TAMPS: [2.2, 3], TLAX: [.45, .4], VER: [2, 3.4],
+          YUC: [1.7, 1.5], ZAC: [2.4, 2.2]
+        },
+        /* Country fallbacks, only used if the country boundary
+           fetch fails (normally real polygons are used). */
+        "_country": {
+          RU: [26, 9], BR: [11, 9], AU: [11, 8], CN: [13, 9], IN: [7.5, 7.5],
+          AR: [5.5, 11], DZ: [8, 7.5], CD: [8, 7], SA: [7, 6], ID: [11, 3.2],
+          SD: [6.5, 5.5], LY: [7, 5.5], IR: [7, 5.5], MN: [8, 4.5],
+          PE: [5, 6], TD: [6, 6], NE: [6, 4.5], AO: [5.5, 5.5], ML: [7, 6],
+          ZA: [7, 5], CO: [5, 5], ET: [5.5, 5], BO: [5, 5], MR: [6, 5],
+          EG: [5.5, 5.5], TZ: [5.5, 5], NG: [5, 4.5], VE: [5.5, 4],
+          PK: [5, 5.5], TR: [7, 3], CL: [.9, 10], IT: [2.2, 3.4],
+          JP: [4.5, 4.5], PH: [3.4, 5.5], NZ: [3, 5], NO: [5.5, 6],
+          SE: [4, 7], FI: [4, 6], GB: [3.2, 4.5], ES: [4.5, 3.2],
+          FR: [4.5, 4], DE: [4, 3.4], PL: [4.5, 3.4], UA: [6.5, 3.4],
+          TH: [4, 6], MM: [5, 6], VN: [3.4, 6], MY: [5, 3.4],
+          KR: [2.4, 2.6], IQ: [4, 4], AF: [5, 4], YE: [5, 3.4],
+          OM: [4.5, 3.4], KZ: [11, 6], UZ: [6, 3.4], TM: [6, 3.4],
+          SO: [5.5, 5.5], MG: [3.4, 7], MZ: [5, 6.5], ZM: [5.5, 4.5],
+          NA: [6, 5], BW: [5.5, 5], ZW: [4, 3.4], KE: [4.5, 4.5],
+          GH: [3, 3.4], CI: [3.4, 3.4], CM: [4, 4.5], SN: [3.4, 2.6],
+          GN: [4, 3], BF: [4, 3.4], SS: [4.5, 3.4], UG: [3.4, 3.4],
+          SY: [4, 3.4], MA: [4.5, 3.4], TN: [3, 3.4], GR: [3.4, 3],
+          RO: [4, 3], BG: [3.4, 2.4], HU: [3.4, 2], AT: [3.4, 2],
+          CZ: [3.4, 1.8], PT: [1.6, 3], IE: [2.6, 2.2], IS: [3.4, 2.2],
+          DK: [2.6, 2], NL: [2.2, 1.8], BE: [1.6, 1.2], CH: [2.2, 1.6],
+          HR: [3, 2.2], RS: [2.6, 2.6], BA: [2.2, 2], SK: [3, 1.4],
+          SI: [1.6, 1], LT: [2.6, 1.8], LV: [3, 1.8], EE: [2.6, 1.4],
+          BY: [4, 3], MD: [1.8, 2.2], AL: [1.2, 2], MK: [1.6, 1.2],
+          ME: [1.2, 1], XK: [1, 1], GF: [1.8, 1.6], GL: [9, 7],
+          CY: [1.1, .7], LB: [1, 1.2], IL: [1.2, 2], PS: [.7, 1],
+          QA: [.8, 1], KW: [1, .9], AE: [2.2, 1.6], JO: [2.4, 2.2],
+          GE: [2.6, 1.6], AM: [1.6, 1.4], AZ: [2.4, 2], BT: [1.6, 1],
+          NP: [4, 1.8], LK: [1.4, 2], BD: [2.6, 3], KH: [3, 2.6],
+          LA: [3.4, 4], BN: [.8, .6], TL: [1.4, .6], TW: [1.2, 1.8],
+          GT: [2, 1.8], HN: [2.6, 1.6], NI: [2.8, 2.2], CR: [1.8, 1.2],
+          PA: [3, 1.2], SV: [1.2, .7], BZ: [1, .9], EC: [3, 2.6],
+          GY: [2, 2.2], SR: [1.8, 1.6], PY: [3, 3], UY: [2.6, 2],
+          CU: [5.5, 1.6], DO: [1.8, 1.2], HT: [1.6, 1.1], JM: [1.1, .5],
+          BS: [2.6, 1.8], PR: [1, .45], VA: [.08, .08], MC: [.1, .08],
+          SM: [.12, .1], LI: [.12, .16], AD: [.22, .18], MT: [.18, .14],
+          SG: [.22, .14], BH: [.22, .3], MV: [.5, 1.6], ST: [.3, .3],
+          CV: [1, .7], MU: [.3, .25], SC: [.6, .5], KM: [.5, .4],
+          KI: [2.5, 1], MH: [1.6, 1], FM: [2.5, .8], NR: [.08, .08],
+          PW: [.4, .5], WS: [.6, .35], TO: [.7, .6], TV: [.4, .5],
+          VU: [1, 1.6], SB: [2, .8], FJ: [1.4, .8]
+        }
+      };
+      function placeRadii(place) {
+        var table = place.level === "country"
+          ? PLACE_RADII._country
+          : PLACE_RADII[place.country];
+        return (table && table[place.code]) || [1.8, 1.4];
+      }
+
+      function hashSeed(text) {
+        var h = 2166136261;
+        for (var i = 0; i < text.length; i++) {
+          h ^= text.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        return h >>> 0;
+      }
+      /* Halton low-discrepancy sequence: points fill an area evenly
+         and stay well separated, and point i never depends on how
+         many pets come after it — so lights never move. */
+      function halton(index, base) {
+        var result = 0, f = 1 / base, i = index;
+        while (i > 0) {
+          result += f * (i % base);
+          i = Math.floor(i / base);
+          f /= base;
+        }
+        return result;
+      }
+      /* Per-place flip/swap so every place has its own pattern. */
+      function scatterUV(place, i) {
+        var seed = hashSeed(regionKey(place));
+        var u = halton(i + 1, 2), v = halton(i + 1, 3);
+        if (seed & 4) { var t = u; u = v; v = t; }
+        if (seed & 1) u = 1 - u;
+        if (seed & 2) v = 1 - v;
+        return [u, v];
+      }
+
+      function ringArea(ring) {
+        var sum = 0;
+        for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+          sum += (ring[j][0] + ring[i][0]) * (ring[j][1] - ring[i][1]);
+        }
+        return Math.abs(sum / 2);
+      }
+      function pointInRing(x, y, ring) {
+        var inside = false;
+        for (var i = 0, j = ring.length - 1; i < ring.length; j = i++) {
+          var xi = ring[i][0], yi = ring[i][1];
+          var xj = ring[j][0], yj = ring[j][1];
+          if ((yi > y) !== (yj > y) &&
+              x < (xj - xi) * (y - yi) / (yj - yi) + xi) {
+            inside = !inside;
+          }
+        }
+        return inside;
+      }
+      function pointInComponent(x, y, comp) {
+        if (x < comp.minX || x > comp.maxX || y < comp.minY || y > comp.maxY) {
+          return false;
+        }
+        if (!pointInRing(x, y, comp.rings[0])) return false;
+        for (var h = 1; h < comp.rings.length; h++) {
+          if (pointInRing(x, y, comp.rings[h])) return false;
+        }
+        return true;
+      }
+      /* Prepare a boundary geometry for scattering: keep the main
+         land components (drop far-flung overseas territories so a
+         French pet does not land in French Guiana), weight them by
+         area so archipelagos like the Philippines and Indonesia
+         spread across their islands. */
+      function prepareGeometry(geometry) {
+        if (!geometry) return null;
+        var polys = geometry.type === "MultiPolygon"
+          ? geometry.coordinates
+          : [geometry.coordinates];
+        var comps = polys.map(function (rings) {
+          var outer = rings[0];
+          var minX = 180, maxX = -180, minY = 90, maxY = -90;
+          outer.forEach(function (pt) {
+            if (pt[0] < minX) minX = pt[0];
+            if (pt[0] > maxX) maxX = pt[0];
+            if (pt[1] < minY) minY = pt[1];
+            if (pt[1] > maxY) maxY = pt[1];
+          });
+          var area = ringArea(outer);
+          for (var h = 1; h < rings.length; h++) area -= ringArea(rings[h]);
+          return {
+            rings: rings, minX: minX, maxX: maxX, minY: minY, maxY: maxY,
+            cx: (minX + maxX) / 2, cy: (minY + maxY) / 2,
+            area: Math.max(0, area)
+          };
+        }).filter(function (c) { return c.area > 0; });
+        if (!comps.length) return null;
+        var largest = comps.reduce(function (a, b) {
+          return b.area > a.area ? b : a;
+        });
+        var totalArea = comps.reduce(function (n, c) { return n + c.area; }, 0);
+        comps = comps.filter(function (c) {
+          if (c === largest) return true;
+          var dx = Math.abs(c.cx - largest.cx);
+          if (dx > 180) dx = 360 - dx;
+          var dy = Math.abs(c.cy - largest.cy);
+          return c.area >= totalArea * 0.003 && dx <= 30 && dy <= 14;
+        });
+        var totalWeight = 0;
+        comps.forEach(function (c) {
+          c.weight = c.area *
+            Math.max(0.2, Math.cos(c.cy * Math.PI / 180));
+          totalWeight += c.weight;
+        });
+        return { comps: comps, totalWeight: totalWeight };
+      }
+
+      /* Where one pet's tiny light sits: its city coordinates when
+         known (with a whisper of deterministic jitter so pets from
+         the same city stay separate), otherwise scattered inside
+         the place's real borders, or inside its approximate area
+         when no polygon is available. */
+      function petLightPosition(place, pet, i, geometry) {
+        if (typeof pet.lat === "number" && typeof pet.lng === "number" &&
+            isFinite(pet.lat) && isFinite(pet.lng)) {
+          var seed = hashSeed(regionKey(place) + "|" +
+            (pet.owner || pet.name || "") + "|" + i);
+          var angle = (seed % 628) / 100;
+          var dist = 0.015 + ((seed >> 8) % 40) / 1000;
+          return [
+            pet.lng + dist * Math.cos(angle),
+            pet.lat + dist * Math.sin(angle) * 0.8
+          ];
+        }
+        if (geometry) {
+          var best = null, bestDist = Infinity;
+          /* The ambassador (i = 0) looks through more candidates
+             and takes the inside point nearest the heart of the
+             place; every other pet takes its first inside point. */
+          var maxAttempts = i === 0 ? 120 : 300;
+          for (var attempt = 0; attempt < maxAttempts; attempt++) {
+            var m = i + 1 + attempt * 9973;
+            var uv = scatterUV(place, m - 1);
+            var pick = halton(m, 5) * geometry.totalWeight;
+            var comp = geometry.comps[geometry.comps.length - 1];
+            for (var c = 0; c < geometry.comps.length; c++) {
+              pick -= geometry.comps[c].weight;
+              if (pick <= 0) { comp = geometry.comps[c]; break; }
+            }
+            var x = comp.minX + uv[0] * (comp.maxX - comp.minX);
+            var y = comp.minY + uv[1] * (comp.maxY - comp.minY);
+            if (!pointInComponent(x, y, comp)) continue;
+            if (i !== 0) return [x, y];
+            var dx = (x - place.lng) *
+              Math.max(0.3, Math.cos(place.lat * Math.PI / 180));
+            var dist = dx * dx + (y - place.lat) * (y - place.lat);
+            if (dist < bestDist) { bestDist = dist; best = [x, y]; }
+          }
+          return best || [place.lng, place.lat];
+        }
+        var radii = placeRadii(place);
+        var uv2 = scatterUV(place, i);
+        var r = Math.sqrt(uv2[0]) * 0.82 * (i === 0 ? 0.32 : 1);
+        var theta = uv2[1] * Math.PI * 2;
+        return [
+          place.lng + radii[0] * r * Math.cos(theta),
+          place.lat + radii[1] * r * Math.sin(theta)
+        ];
+      }
+
+      function petLightsGeoJSON(geometries) {
+        var features = [];
+        STATES.forEach(function (s) {
+          var geometry = geometries[regionKey(s)] || null;
+          s.dogs.forEach(function (pet, i) {
+            features.push({
+              type: "Feature",
+              properties: {
+                name: pet.name,
+                species: speciesOf(pet),
+                state: s.name,
+                ambassador: i === 0 ? 1 : 0
+              },
+              geometry: {
+                type: "Point",
+                coordinates: petLightPosition(s, pet, i, geometry)
+              }
+            });
+          });
+        });
+        return { type: "FeatureCollection", features: features };
+      }
+
+      function mountMap(usBoundaries, countryBoundaries, extraBoundaries) {
+        var container = document.getElementById("map");
+        var width = container.clientWidth || window.innerWidth;
+        /* Framed on the whole world at dusk. */
+        var zoom = width < 480 ? 0.9 : width < 820 ? 1.35 : 1.85;
+        var overlays = [];
+        var geometries = {};
+
+        if (usBoundaries && usBoundaries.features) {
+          usBoundaries.features.forEach(function (f) {
+            var s = byCode["United States|" + f.properties.postal_cod];
+            f.properties.dogCount = s ? s.dogs.length : 0;
+            f.properties.lit = s && s.dogs.length > 0 ? 1 : 0;
+            if (s && s.dogs.length) {
+              geometries[regionKey(s)] = prepareGeometry(f.geometry);
+            }
+          });
+          overlays.push({
+            id: "states",
+            data: usBoundaries,
+            layers: [
+              {
+                id: "states-fill",
+                type: "fill",
+                source: "states",
+                paint: {
+                  /* Only a whisper of fill so borders read at dusk.
+                     The brightness comes from the tiny lights
+                     themselves, never from shading the whole state. */
+                  "fill-color": ["case", ["==", ["get", "lit"], 1],
+                    "#ffb454", "#7d94ab"],
+                  "fill-opacity": ["case", ["==", ["get", "lit"], 1],
+                    0.09, 0.04]
+                }
+              },
+              {
+                id: "states-outline",
+                type: "line",
+                source: "states",
+                paint: { "line-color": "rgba(170, 195, 220, 0.5)", "line-width": 0.8 }
+              }
+            ]
+          });
+        }
+        if (countryBoundaries && countryBoundaries.features) {
+          countryBoundaries.features.forEach(function (f) {
+            var s = STATES.filter(function (place) {
+              return place.level === "country" &&
+                place.code === f.properties.iso_2 && place.dogs.length > 0;
+            })[0];
+            if (s) geometries[regionKey(s)] = prepareGeometry(f.geometry);
+          });
+        }
+
+        /* Canadian provinces and Mexican states: scatter their lights
+           inside the real borders too. */
+        if (extraBoundaries && extraBoundaries.features) {
+          extraBoundaries.features.forEach(function (f) {
+            var s = byCode[f.properties.country + "|" + f.properties.code];
+            if (s && s.dogs.length) geometries[regionKey(s)] = prepareGeometry(f.geometry);
+          });
+        }
+
+        /* One tiny point per pet. Golden for dogs, turquoise for
+           cats; the ambassador is only slightly bigger. Radii are
+           a couple of pixels at world zoom — far smaller than even
+           the smallest state — and grow gently as you zoom in. */
+        var isCat = ["==", ["get", "species"], "cat"];
+        var isAmbassador = ["==", ["get", "ambassador"], 1];
+        function radiusByZoom(ambassador, normal) {
+          return ["interpolate", ["linear"], ["zoom"],
+            0, ["case", isAmbassador, ambassador[0], normal[0]],
+            2, ["case", isAmbassador, ambassador[1], normal[1]],
+            4, ["case", isAmbassador, ambassador[2], normal[2]],
+            7, ["case", isAmbassador, ambassador[3], normal[3]]];
+        }
+        overlays.push({
+          id: "pet-lights",
+          data: petLightsGeoJSON(geometries),
+          layers: [
+            {
+              /* Each light's own small glow — a few pixels, never a
+                 shared halo over the whole place. */
+              id: "pet-lights-glow",
+              type: "circle",
+              source: "pet-lights",
+              paint: {
+                "circle-radius": radiusByZoom([3.6, 4.4, 5.6, 7.2],
+                                             [2.4, 3, 4.2, 5.6]),
+                "circle-color": ["case", isCat, "#14d8c4", "#ff9a3d"],
+                "circle-opacity": ["case", isAmbassador, 0.38, 0.3],
+                "circle-blur": 1
+              }
+            },
+            {
+              id: "pet-lights-core",
+              type: "circle",
+              source: "pet-lights",
+              paint: {
+                "circle-radius": radiusByZoom([1.9, 2.4, 3.2, 4.2],
+                                             [1.15, 1.45, 2, 2.7]),
+                "circle-color": ["case", isCat,
+                  ["case", isAmbassador, "#e6fffa", "#7ef0e2"],
+                  ["case", isAmbassador, "#fff3d6", "#ffd9a0"]],
+                "circle-opacity": 0.98,
+                "circle-stroke-width": ["case", isAmbassador, 1, 0],
+                "circle-stroke-color": ["case", isCat, "#2ee6d6", "#ffb454"]
+              }
+            }
+          ]
+        });
+
+        mapHandle = MapHelpers.mountMap(container, {
+          places: STATES,
+          center: { lat: 24, lng: 8 },
+          zoom: zoom,
+          baseStyle: "dark",
+          overlays: overlays,
+          tooltip: function (feature) {
+            var p = feature.properties || {};
+            if (p.name && typeof p.dogCount === "number") {
+              return p.dogCount === 0
+                ? p.name + " — no pets yet"
+                : p.name + " — " + p.dogCount + " " + petWord(p.dogCount);
+            }
+            if (p.name && p.state) {
+              var label = p.name + " the " + (p.species || "dog");
+              return p.ambassador
+                ? label + " · Ambassador of " + p.state
+                : label + " · " + p.state;
+            }
+            return "";
+          },
+          marker: function (place, index, selected) {
+            var count = place.dogs.length;
+            var lit = count > 0;
+            var title = displayName(place) + (lit
+              ? " — " + count + " " + petWord(count) +
+                ", ambassador " + place.dogs[0].name +
+                " the " + speciesOf(place.dogs[0])
+              : " — waiting for its ambassador");
+            return '<div class="state-marker' + (lit ? " is-lit" : "") +
+              (selected ? " is-selected" : "") + '"' +
+              ' title="' + esc(title) + '">' +
+              (lit
+                ? '<span class="count">' + count + "</span>"
+                : '<span class="core"></span>') +
+              "</div>";
+          },
+          onSelectPlace: function (index) { selectState(index, true); }
+        }, showFallback);
+      }
+
+      function fetchBoundaries(url) {
+        return fetch(url)
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .catch(function () { return null; });
+      }
+      if (window.MapHelpers && window.MapHelpers.loadBoundaries) {
+        /* Borders ship with the page (geo/mappa.json, Natural Earth):
+           no outside map service, so the map works wherever the page
+           is opened. */
+        MapHelpers.loadBoundaries("geo/mappa.json").then(function (b) {
+          if (!b) { showFallback(); return; }
+          mountMap(b.us, b.countries, b.extra);
+        });
+      } else {
+        showFallback();
+      }
+    </script>
+  </body>
+</html>
