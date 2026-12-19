@@ -53,5 +53,16 @@ window.ANIMALI = [
     "photo": "assets/pets/iluvstrawberry-dog-creed.jpg",
     "timestamp": "2026-12-19T22:29:27Z",
     "permission_to_repost": true
+  },
+  {
+    "owner": "yomum5832",
+    "species": "cat",
+    "name": "Sparkle Buddy Glitter Sparkles",
+    "city": "Papakura",
+    "state": "NZ",
+    "country": "New Zealand",
+    "photo": "assets/pets/yomum5832-cat-sparkle.jpg",
+    "timestamp": "2026-12-19T22:37:58Z",
+    "permission_to_repost": true
   }
 ];
