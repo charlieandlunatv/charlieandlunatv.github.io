@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Light up the map — Charlie &amp; Luna</title>
+<style>
+  body { margin:0; background:#070b12; color:#eef3fa; font:16px/1.45 system-ui,-apple-system,Segoe UI,sans-serif; }
+  .wrap { max-width:460px; margin:0 auto; padding:26px 18px 40px; }
+  h1 { font:700 28px/1.15 Georgia,serif; margin:0 0 6px; }
+  h1 span { color:#ffb454; }
+  p.lead { color:#b8c4d4; margin:0 0 20px; }
+  label { display:block; font-weight:600; margin:16px 0 6px; }
+  input[type=text] { width:100%; box-sizing:border-box; padding:13px 14px; border-radius:12px; border:1px solid #2a3548; background:#101826; color:#eef3fa; font-size:16px; }
+  .photo { border:1.5px dashed #3a4a63; border-radius:14px; padding:16px; text-align:center; color:#b8c4d4; cursor:pointer; }
+  .photo img { max-width:100%; max-height:260px; border-radius:10px; display:block; margin:0 auto; }
+  .consent { display:flex; gap:10px; align-items:flex-start; margin-top:18px; font-size:14px; color:#c8d2e0; }
+  .consent input { width:22px; height:22px; margin-top:1px; }
+  button { margin-top:22px; width:100%; padding:15px; border:0; border-radius:999px; background:linear-gradient(90deg,#ffb454,#ff8a3d); color:#1b1206; font-weight:700; font-size:17px; }
+  button:disabled { opacity:.6; }
+  .err { color:#ff8f8f; margin-top:12px; min-height:1em; }
+  .done { text-align:center; padding-top:30px; }
+  .done .big { font-size:44px; }
+  .step { background:#101826; border:1px solid #2a3548; border-radius:14px; padding:16px; margin-top:16px; text-align:left; }
+</style>
+</head>
+<body>
+<div class="wrap" id="app">
+  <h1>Light up <span>the map</span> 🐾</h1>
+  <p class="lead">Send us your dog or cat and they get their own tiny light on the Charlie &amp; Luna world map.</p>
+  <form id="f" onsubmit="return send(event)">
+    <label>Photo of your dog or cat</label>
+    <div class="photo" id="drop" onclick="document.getElementById('file').click()">Tap to choose a photo</div>
+    <input type="file" id="file" accept="image/*" hidden onchange="pick(this.files[0])">
+    <label for="pet">Pet's name</label>
+    <input type="text" id="pet" maxlength="40" placeholder="e.g. Luna" required>
+    <label for="place">Where do you live?</label>
+    <input type="text" id="place" maxlength="80" placeholder="City or state, e.g. Austin, Texas" required>
+    <label for="owner">Your Instagram</label>
+    <input type="text" id="owner" maxlength="31" placeholder="@yourname" autocapitalize="none" autocorrect="off" required>
+    <div class="consent"><input type="checkbox" id="consent" required><span>I'm OK with @charlie.and.luna.tv sharing this photo on the map and in their Stories, with credit to me.</span></div>
+    <button id="btn" type="submit">Light it up ✨</button>
+    <div class="err" id="err"></div>
+  </form>
+</div>
+<script>
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbztIJ8PhMvOo8ut8ixW7R8aKZmnHq8RQ7Zx2meDkEifA50JAYRX-uaCCmUQkSv0ghEzWA/exec";
+  var imageData = null;
+  function pick(file) {
+    if (!file) return;
+    var img = new Image(), url = URL.createObjectURL(file);
+    img.onload = function () {
+      var max = 1280, w = img.width, h = img.height, k = Math.min(1, max / Math.max(w, h));
+      var c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
+      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      imageData = c.toDataURL('image/jpeg', 0.85);
+      document.getElementById('drop').innerHTML = '<img src="' + imageData + '" alt="">';
+      URL.revokeObjectURL(url);
+    };
+    img.onerror = function () { document.getElementById('err').textContent = 'This file is not a photo we can read. Try a JPG or PNG.'; };
+    img.src = url;
+  }
+  function send(e) {
+    e.preventDefault();
+    var err = document.getElementById('err'), btn = document.getElementById('btn');
+    err.textContent = '';
+    if (!imageData) { err.textContent = 'Please add a photo.'; return false; }
+    btn.disabled = true; btn.textContent = 'Sending…';
+    var data = {
+      image: imageData,
+      pet: document.getElementById('pet').value,
+      place: document.getElementById('place').value,
+      owner: document.getElementById('owner').value,
+      consent: document.getElementById('consent').checked
+    };
+    function fail(msg) { err.textContent = msg || 'Something went wrong, please try again.'; btn.disabled = false; btn.textContent = 'Light it up \u2728'; }
+    fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
+      .then(function (r) { return r.json(); })
+      .then(function (r) {
+        if (!r || !r.ok) return fail(r && r.error);
+        document.getElementById('app').innerHTML =
+          '<div class="done"><div class="big">\ud83c\udf89</div><h1>Got it!</h1>' +
+          '<div class="step"><b>Last step:</b> follow <b>@charlie.and.luna.tv</b> and reply <b>DONE</b> in our DMs. ' +
+          'Only followers get featured. Then ' + String(r.pet).replace(/[<>&]/g, '') + ' lights up the map and appears in our Stories with you tagged.</div></div>';
+      })
+      .catch(function () { fail('Connection problem, please try again.'); });
+    return false;
+  }
+</script>
+</body>
+</html>
