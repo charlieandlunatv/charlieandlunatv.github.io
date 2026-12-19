@@ -1168,8 +1168,8 @@
       }
 
       /* ---------- Anti-duplicate rule ----------
-         One dog light and one cat light per Instagram account.
-         Unique key = normalized owner username + species. A repeat
+         One light per pet: unique key = normalized owner username
+         + species + pet name (one account can have two dogs). A repeat
          submission from the same account for the same species —
          the same pet reposted, or a different pet of that species
          — is merged into the FIRST record for that key: its photo
@@ -1198,7 +1198,9 @@
       }
       function petKey(pet) {
         var owner = normalizedOwner(pet);
-        return owner ? owner + "|" + speciesOf(pet) : null;
+        // anche il nome: la stessa persona può avere più animali (es. due cani), ognuno con la sua luce
+        var name = String(pet.name || "").trim().toLowerCase();
+        return owner ? owner + "|" + speciesOf(pet) + "|" + name : null;
       }
       function dedupePets(pets) {
         var byKey = {};
