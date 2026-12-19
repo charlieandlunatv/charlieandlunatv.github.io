@@ -51,15 +51,26 @@
   function pick(file) {
     if (!file) return;
     var img = new Image(), url = URL.createObjectURL(file);
-    img.onload = function () {
-      var max = 1280, w = img.width, h = img.height, k = Math.min(1, max / Math.max(w, h));
+    img.onload = function (bm) {
+      var src = (bm && bm.width) ? bm : img;
+      var max = 1280, w = src.width, h = src.height, k = Math.min(1, max / Math.max(w, h));
       var c = document.createElement('canvas'); c.width = Math.round(w * k); c.height = Math.round(h * k);
-      c.getContext('2d').drawImage(img, 0, 0, c.width, c.height);
+      c.getContext('2d').drawImage(src, 0, 0, c.width, c.height);
       imageData = c.toDataURL('image/jpeg', 0.85);
       document.getElementById('drop').innerHTML = '<img src="' + imageData + '" alt="">';
       URL.revokeObjectURL(url);
     };
-    img.onerror = function () { document.getElementById('err').textContent = 'This file is not a photo we can read. Try a JPG or PNG.'; };
+    img.onerror = function () {
+      // alcuni browser (es. dentro Instagram su Android) non leggono le foto HEIC: riprova con createImageBitmap
+      if (window.createImageBitmap) {
+        createImageBitmap(file).then(function (bm) { img.onload.call({ width: bm.width, height: bm.height }, bm); })
+          .catch(function () { document.getElementById('err').innerHTML = 'We can\'t read this photo here. Try a screenshot of it, or open this page in your browser (tap \u22ef then <b>Open in browser</b>).'; });
+      } else {
+        document.getElementById('err').innerHTML = 'We can\'t read this photo here. Try a screenshot of it, or open this page in your browser (tap \u22ef then <b>Open in browser</b>).';
+      }
+    };
+    document.getElementById('err').textContent = '';
+    document.getElementById('drop').textContent = 'Loading photo\u2026';
     img.src = url;
   }
   function send(e) {
@@ -85,7 +96,7 @@
           '<div class="step">We\'re checking your photo now. ' +
           'Soon ' + String(r.pet).replace(/[<>&]/g, '') + ' lights up the map and appears in our Stories with you tagged \ud83d\udc3e</div></div>';
       })
-      .catch(function () { fail('Connection problem, please try again.'); });
+      .catch(function () { fail('Connection problem, please try again. If it keeps failing, open this page in your browser (tap \u22ef then Open in browser).'); });
     return false;
   }
 </script>
