@@ -37,11 +37,8 @@
     <input type="text" id="pet" maxlength="40" placeholder="e.g. Luna" required>
     <label for="place">Where do you live?</label>
     <input type="text" id="place" maxlength="80" placeholder="City or state, e.g. Austin, Texas" required>
-    <label for="owner">Your Instagram</label>
-    <input type="text" id="owner" maxlength="31" placeholder="@yourname" autocapitalize="none" autocorrect="off" required>
-    <p class="note">⚠️ Double-check your username: it's how we tag you in our Story. If it's wrong, you won't get tagged.</p>
-    <div class="consent"><input type="checkbox" id="consent" required><span>I'm OK with @charlie.and.luna.tv sharing this photo on the map and in their Stories, with credit to me.</span></div>
     <button id="btn" type="submit">Light it up ✨</button>
+    <p class="note" style="color:#8a96a8;font-size:13px;text-align:center">By tapping Light it up, you're OK with us sharing this photo on our map and in our Stories.</p>
     <div class="err" id="err"></div>
   </form>
 </div>
@@ -105,8 +102,8 @@
       image: imageData,
       pet: document.getElementById('pet').value,
       place: document.getElementById('place').value,
-      owner: document.getElementById('owner').value,
-      consent: document.getElementById('consent').checked
+      owner: 'nouser', // lo username vero arriva dal commento con il codice
+      consent: true
     };
     function fail(msg) { err.textContent = msg || 'Something went wrong, please try again.'; btn.disabled = false; btn.textContent = 'Light it up \u2728'; }
     fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
