@@ -75,5 +75,16 @@ window.ANIMALI = [
     "photo": "assets/pets/ab.is.faded-dog-rex.jpg",
     "timestamp": "2026-12-19T23:37:51Z",
     "permission_to_repost": true
+  },
+  {
+    "owner": "demonathegr8",
+    "species": "cat",
+    "name": "Tiger",
+    "city": "Baldwin",
+    "state": "IL",
+    "country": "United States",
+    "photo": "assets/pets/demonathegr8-cat-tiger.jpg",
+    "timestamp": "2026-12-19T23:59:55Z",
+    "permission_to_repost": true
   }
 ];
