@@ -108,5 +108,16 @@ window.ANIMALI = [
     "photo": "assets/pets/snow-hw2t-dog-snow.jpg",
     "timestamp": "2026-12-20T04:04:33Z",
     "permission_to_repost": true
+  },
+  {
+    "owner": "ab.is.faded",
+    "species": "cat",
+    "name": "Mushu",
+    "city": "Portage",
+    "state": "IN",
+    "country": "United States",
+    "photo": "assets/pets/mushu-5fre-cat-mushu.jpg",
+    "timestamp": "2026-12-20T06:38:18Z",
+    "permission_to_repost": true
   }
 ];
