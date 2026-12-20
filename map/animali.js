@@ -97,5 +97,16 @@ window.ANIMALI = [
     "photo": "assets/pets/sky-bm98-cat-sky.jpg",
     "timestamp": "2026-12-20T00:18:36Z",
     "permission_to_repost": true
+  },
+  {
+    "owner": "",
+    "species": "dog",
+    "name": "Snow",
+    "city": "Manila",
+    "state": "",
+    "country": "Philippines",
+    "photo": "assets/pets/snow-hw2t-dog-snow.jpg",
+    "timestamp": "2026-12-20T04:04:33Z",
+    "permission_to_repost": true
   }
 ];
