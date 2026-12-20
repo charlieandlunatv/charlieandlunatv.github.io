@@ -82,6 +82,19 @@
     p = p.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 8) || 'PET';
     return p + '-' + s;
   }
+  function copyCode() {
+    var t = document.getElementById('code').textContent, b = document.getElementById('copy');
+    function ok() { b.textContent = 'Copied \u2713'; setTimeout(function () { b.textContent = 'Copy'; }, 2500); }
+    function old() {
+      var x = document.createElement('textarea'); x.value = t; x.setAttribute('readonly', '');
+      x.style.position = 'fixed'; x.style.opacity = '0'; document.body.appendChild(x);
+      x.select(); x.setSelectionRange(0, 99);
+      var r = false; try { r = document.execCommand('copy'); } catch (e) {}
+      document.body.removeChild(x);
+      if (r) ok(); else b.textContent = 'Hold the code to copy';
+    }
+    if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(t).then(ok, old); else old();
+  }
   function send(e) {
     e.preventDefault();
     var err = document.getElementById('err'), btn = document.getElementById('btn');
@@ -105,8 +118,11 @@
           '<div class="done"><div class="big">\ud83c\udf89</div><h1>Got it!</h1>' +
           '<div class="step">We\'re checking your photo now. ' +
           'Soon ' + String(r.pet).replace(/[<>&]/g, '') + ' lights up the map \ud83c\udf0d</div>' +
-          '<div class="step"><b>Want to be tagged in our Story?</b><br>Comment this code under any of our reels:' +
-          '<div style="font-size:30px;font-weight:800;letter-spacing:2px;margin:12px 0;user-select:all">' + code + '</div>' +
+          '<div class="step"><b>Want to be tagged in our Story?</b>' +
+          '<div style="display:flex;gap:10px;align-items:center;justify-content:center;margin:14px 0">' +
+          '<span id="code" style="font-size:28px;font-weight:800;letter-spacing:2px">' + code + '</span>' +
+          '<button type="button" id="copy" onclick="copyCode()" style="width:auto;margin:0;padding:10px 16px;font-size:16px">Copy</button></div>' +
+          '1. Tap <b>Copy</b><br>2. Go to any of our videos<br>3. <b>Paste</b> the code as a comment<br><br>' +
           'It\'s how we know it\'s really you, so we never tag the wrong person \ud83d\udc3e<br>' +
           '<small>Screenshot this page so you don\'t lose your code.</small></div></div>';
       })
