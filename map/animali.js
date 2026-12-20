@@ -86,5 +86,16 @@ window.ANIMALI = [
     "photo": "assets/pets/demonathegr8-cat-tiger.jpg",
     "timestamp": "2026-12-19T23:59:55Z",
     "permission_to_repost": true
+  },
+  {
+    "owner": "",
+    "species": "cat",
+    "name": "Sky",
+    "city": "",
+    "state": "CDMX",
+    "country": "Mexico",
+    "photo": "assets/pets/sky-bm98-cat-sky.jpg",
+    "timestamp": "2026-12-20T00:18:36Z",
+    "permission_to_repost": true
   }
 ];
