@@ -808,7 +808,10 @@
     <script src="vendor/d3.min.js"></script>
     <script src="vendor/topojson-client.min.js"></script>
     <script src="mappa.js"></script>
-    <script src="animali.js"></script>
+    <script>
+      /* animali.js cambia a ogni nuovo animale: lo carichiamo sempre fresco, senza la copia vecchia in cache */
+      document.write('<script src="animali.js?v=' + Date.now() + '"><\/script>');
+    </script>
     <script>
       "use strict";
 
