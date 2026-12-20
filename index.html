@@ -11,6 +11,8 @@
   h1 span { color:#ffb454; }
   p.lead { color:#b8c4d4; margin:0 0 20px; }
   label { display:block; font-weight:600; margin:16px 0 6px; }
+  select { width:100%; box-sizing:border-box; padding:13px 14px; border-radius:12px; border:1px solid #2a3548; background:#101826; color:#eef3fa; font-size:16px; appearance:none; -webkit-appearance:none; background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='14' height='9'%3E%3Cpath d='M1 1l6 6 6-6' stroke='%23ffb347' stroke-width='2' fill='none'/%3E%3C/svg%3E"); background-repeat:no-repeat; background-position:right 16px center; padding-right:40px; }
+  select:invalid { color:#7d8899; }
   input[type=text] { width:100%; box-sizing:border-box; padding:13px 14px; border-radius:12px; border:1px solid #2a3548; background:#101826; color:#eef3fa; font-size:16px; }
   .photo { border:1.5px dashed #3a4a63; border-radius:14px; padding:16px; text-align:center; color:#b8c4d4; cursor:pointer; }
   .photo img { max-width:100%; max-height:260px; border-radius:10px; display:block; margin:0 auto; }
@@ -35,8 +37,14 @@
     <input type="file" id="file" accept="image/*" hidden onchange="pick(this.files[0])">
     <label for="pet">Pet's name</label>
     <input type="text" id="pet" maxlength="40" placeholder="e.g. Luna" required>
-    <label for="place">Where do you live?</label>
-    <input type="text" id="place" maxlength="80" placeholder="City or state, e.g. Austin, Texas" required>
+    <label for="country">Country</label>
+    <select id="country" required onchange="pickCountry()"><option value="" disabled selected>Choose your country</option></select>
+    <div id="stateBox" hidden>
+      <label for="state" id="stateLabel">State</label>
+      <select id="state"><option value="" disabled selected>Choose your state</option></select>
+    </div>
+    <label for="city">City <span style="font-weight:400;color:#7d8899">(optional)</span></label>
+    <input type="text" id="city" maxlength="40" placeholder="e.g. Austin">
     <button id="btn" type="submit">Light it up ✨</button>
     <p class="note" style="color:#8a96a8;font-size:13px;text-align:center">By tapping Light it up, you're OK with us sharing this photo on our map and in our Stories.</p>
     <div class="err" id="err"></div>
@@ -79,6 +87,25 @@
     p = p.toUpperCase().replace(/[^A-Z]/g, '').slice(0, 8) || 'PET';
     return p + '-' + s;
   }
+  var COUNTRIES = ["Afghanistan", "Albania", "Algeria", "American Samoa", "Andorra", "Angola", "Anguilla", "Antarctica", "Antigua and Barb.", "Argentina", "Armenia", "Aruba", "Ashmore and Cartier Is.", "Australia", "Austria", "Azerbaijan", "Bahamas", "Bahrain", "Bangladesh", "Barbados", "Belarus", "Belgium", "Belize", "Benin", "Bermuda", "Bhutan", "Bolivia", "Bosnia and Herz.", "Botswana", "Br. Indian Ocean Ter.", "Brazil", "British Virgin Is.", "Brunei", "Bulgaria", "Burkina Faso", "Burundi", "Cabo Verde", "Cambodia", "Cameroon", "Canada", "Cayman Is.", "Central African Rep.", "Chad", "Chile", "China", "Colombia", "Comoros", "Congo", "Cook Is.", "Costa Rica", "Croatia", "Cuba", "Curaçao", "Cyprus", "Czechia", "Côte d'Ivoire", "Dem. Rep. Congo", "Denmark", "Djibouti", "Dominica", "Dominican Rep.", "Ecuador", "Egypt", "El Salvador", "Eq. Guinea", "Eritrea", "Estonia", "Ethiopia", "Faeroe Is.", "Falkland Is.", "Fiji", "Finland", "Fr. Polynesia", "Fr. S. Antarctic Lands", "France", "Gabon", "Gambia", "Georgia", "Germany", "Ghana", "Greece", "Greenland", "Grenada", "Guam", "Guatemala", "Guernsey", "Guinea", "Guinea-Bissau", "Guyana", "Haiti", "Heard I. and McDonald Is.", "Honduras", "Hong Kong", "Hungary", "Iceland", "India", "Indian Ocean Ter.", "Indonesia", "Iran", "Iraq", "Ireland", "Isle of Man", "Israel", "Italy", "Jamaica", "Japan", "Jersey", "Jordan", "Kazakhstan", "Kenya", "Kiribati", "Kosovo", "Kuwait", "Kyrgyzstan", "Laos", "Latvia", "Lebanon", "Lesotho", "Liberia", "Libya", "Liechtenstein", "Lithuania", "Luxembourg", "Macao", "Madagascar", "Malawi", "Malaysia", "Maldives", "Mali", "Malta", "Marshall Is.", "Mauritania", "Mauritius", "Mexico", "Micronesia", "Moldova", "Monaco", "Mongolia", "Montenegro", "Montserrat", "Morocco", "Mozambique", "Myanmar", "N. Cyprus", "N. Mariana Is.", "Namibia", "Nauru", "Nepal", "Netherlands", "New Caledonia", "New Zealand", "Nicaragua", "Niger", "Nigeria", "Niue", "Norfolk Island", "North Korea", "North Macedonia", "Norway", "Oman", "Pakistan", "Palau", "Palestine", "Panama", "Papua New Guinea", "Paraguay", "Peru", "Philippines", "Pitcairn Is.", "Poland", "Portugal", "Puerto Rico", "Qatar", "Romania", "Russia", "Rwanda", "S. Geo. and the Is.", "S. Sudan", "Saint Helena", "Saint Lucia", "Samoa", "San Marino", "Saudi Arabia", "Senegal", "Serbia", "Seychelles", "Siachen Glacier", "Sierra Leone", "Singapore", "Sint Maarten", "Slovakia", "Slovenia", "Solomon Is.", "Somalia", "Somaliland", "South Africa", "South Korea", "Spain", "Sri Lanka", "St-Barthélemy", "St-Martin", "St. Kitts and Nevis", "St. Pierre and Miquelon", "St. Vin. and Gren.", "Sudan", "Suriname", "Sweden", "Switzerland", "Syria", "São Tomé and Principe", "Taiwan", "Tajikistan", "Tanzania", "Thailand", "Timor-Leste", "Togo", "Tonga", "Trinidad and Tobago", "Tunisia", "Turkey", "Turkmenistan", "Turks and Caicos Is.", "Tuvalu", "U.S. Virgin Is.", "Uganda", "Ukraine", "United Arab Emirates", "United Kingdom", "United States of America", "Uruguay", "Uzbekistan", "Vanuatu", "Vatican", "Venezuela", "Vietnam", "W. Sahara", "Wallis and Futuna Is.", "Yemen", "Zambia", "Zimbabwe", "eSwatini", "Åland"];
+  var STATES = {"Canada": [["AB", "Alberta"], ["BC", "British Columbia"], ["MB", "Manitoba"], ["NB", "New Brunswick"], ["NL", "Newfoundland and Labrador"], ["NT", "Northwest Territories"], ["NS", "Nova Scotia"], ["NU", "Nunavut"], ["ON", "Ontario"], ["PE", "Prince Edward Island"], ["QC", "Quebec"], ["SK", "Saskatchewan"], ["YT", "Yukon"]], "Mexico": [["AGS", "Aguascalientes"], ["BC", "Baja California"], ["BCS", "Baja California Sur"], ["CAM", "Campeche"], ["CHIS", "Chiapas"], ["CHIH", "Chihuahua"], ["COAH", "Coahuila"], ["COL", "Colima"], ["DGO", "Durango"], ["GTO", "Guanajuato"], ["GRO", "Guerrero"], ["HGO", "Hidalgo"], ["JAL", "Jalisco"], ["CDMX", "Mexico City"], ["MICH", "Michoacán"], ["MOR", "Morelos"], ["NAY", "Nayarit"], ["NL", "Nuevo León"], ["OAX", "Oaxaca"], ["PUE", "Puebla"], ["QRO", "Querétaro"], ["QROO", "Quintana Roo"], ["SLP", "San Luis Potosí"], ["SIN", "Sinaloa"], ["SON", "Sonora"], ["MEX", "State of Mexico"], ["TAB", "Tabasco"], ["TAMPS", "Tamaulipas"], ["TLAX", "Tlaxcala"], ["VER", "Veracruz"], ["YUC", "Yucatán"], ["ZAC", "Zacatecas"]], "United States": [["AL", "Alabama"], ["AK", "Alaska"], ["AZ", "Arizona"], ["AR", "Arkansas"], ["CA", "California"], ["CO", "Colorado"], ["CT", "Connecticut"], ["DE", "Delaware"], ["DC", "District of Columbia"], ["FL", "Florida"], ["GA", "Georgia"], ["HI", "Hawaii"], ["ID", "Idaho"], ["IL", "Illinois"], ["IN", "Indiana"], ["IA", "Iowa"], ["KS", "Kansas"], ["KY", "Kentucky"], ["LA", "Louisiana"], ["ME", "Maine"], ["MD", "Maryland"], ["MA", "Massachusetts"], ["MI", "Michigan"], ["MN", "Minnesota"], ["MS", "Mississippi"], ["MO", "Missouri"], ["MT", "Montana"], ["NE", "Nebraska"], ["NV", "Nevada"], ["NH", "New Hampshire"], ["NJ", "New Jersey"], ["NM", "New Mexico"], ["NY", "New York"], ["NC", "North Carolina"], ["ND", "North Dakota"], ["OH", "Ohio"], ["OK", "Oklahoma"], ["OR", "Oregon"], ["PA", "Pennsylvania"], ["RI", "Rhode Island"], ["SC", "South Carolina"], ["SD", "South Dakota"], ["TN", "Tennessee"], ["TX", "Texas"], ["UT", "Utah"], ["VT", "Vermont"], ["VA", "Virginia"], ["WA", "Washington"], ["WV", "West Virginia"], ["WI", "Wisconsin"], ["WY", "Wyoming"]]};
+  (function () {
+    var sel = document.getElementById('country'), top = ['United States', 'Canada', 'Mexico', 'United Kingdom', 'Italy'];
+    function add(n) { var o = document.createElement('option'); o.value = o.textContent = n; sel.appendChild(o); }
+    top.forEach(add);
+    var sep = document.createElement('option'); sep.disabled = true; sep.textContent = '──────────'; sel.appendChild(sep);
+    COUNTRIES.forEach(function (n) { if (top.indexOf(n) < 0) add(n); });
+  })();
+  function pickCountry() {
+    var c = document.getElementById('country').value, box = document.getElementById('stateBox'), st = document.getElementById('state');
+    var list = STATES[c];
+    if (!list) { box.hidden = true; st.required = false; return; }
+    var word = c === 'Canada' ? 'province' : 'state';
+    document.getElementById('stateLabel').textContent = word.charAt(0).toUpperCase() + word.slice(1);
+    st.innerHTML = '<option value="" disabled selected>Choose your ' + word + '</option>';
+    list.forEach(function (x) { var o = document.createElement('option'); o.value = x[1]; o.textContent = x[1]; st.appendChild(o); });
+    box.hidden = false; st.required = true;
+  }
   function copyCode() {
     var t = document.getElementById('code').textContent, b = document.getElementById('copy');
     function ok() { b.textContent = 'Copied \u2713'; setTimeout(function () { b.textContent = 'Copy'; }, 2500); }
@@ -97,11 +124,12 @@
     var err = document.getElementById('err'), btn = document.getElementById('btn');
     err.textContent = '';
     if (!imageData) { err.textContent = 'Please add a photo.'; return false; }
+    if (!document.getElementById('pet').value.trim()) { err.textContent = "Please add your pet's name."; return false; }
     btn.disabled = true; btn.textContent = 'Sending…';
     var data = {
       image: imageData,
       pet: document.getElementById('pet').value,
-      place: document.getElementById('place').value,
+      place: [document.getElementById('city').value.trim(), STATES[document.getElementById('country').value] ? document.getElementById('state').value : '', document.getElementById('country').value].filter(Boolean).join(', '),
       owner: 'nouser', // lo username vero arriva dal commento con il codice
       consent: true
     };
