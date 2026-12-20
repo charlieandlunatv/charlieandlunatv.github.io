@@ -44,7 +44,7 @@ window.ANIMALI = [
     "permission_to_repost": true
   },
   {
-    "owner": "iluvstrawberry",
+    "owner": "iluvstrawberryyy",
     "species": "dog",
     "name": "Creed",
     "city": "Wichita",
