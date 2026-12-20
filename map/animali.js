@@ -99,7 +99,7 @@ window.ANIMALI = [
     "permission_to_repost": true
   },
   {
-    "owner": "",
+    "owner": "iamsnow_bear",
     "species": "dog",
     "name": "Snow",
     "city": "Manila",
