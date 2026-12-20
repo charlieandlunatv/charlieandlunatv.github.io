@@ -88,7 +88,7 @@ window.ANIMALI = [
     "permission_to_repost": true
   },
   {
-    "owner": "",
+    "owner": "kittcatkelly4",
     "species": "cat",
     "name": "Sky",
     "city": "",
