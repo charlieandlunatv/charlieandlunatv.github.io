@@ -132,7 +132,7 @@ window.ANIMALI = [
     "permission_to_repost": true
   },
   {
-    "owner": "",
+    "owner": "aster__bloom",
     "species": "dog",
     "name": "Astro",
     "city": "San Jose",
