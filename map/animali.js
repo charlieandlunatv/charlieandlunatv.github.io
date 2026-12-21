@@ -130,5 +130,16 @@ window.ANIMALI = [
     "photo": "assets/pets/gator-q2xe-cat-gator.jpg",
     "timestamp": "2026-12-21T18:40:00Z",
     "permission_to_repost": true
+  },
+  {
+    "owner": "",
+    "species": "dog",
+    "name": "Astro",
+    "city": "San Jose",
+    "state": "CA",
+    "country": "United States",
+    "photo": "assets/pets/astro-z7mj-dog-astro.jpg",
+    "timestamp": "2026-12-21T22:02:43Z",
+    "permission_to_repost": true
   }
 ];
