@@ -119,5 +119,16 @@ window.ANIMALI = [
     "photo": "assets/pets/mushu-5fre-cat-mushu.jpg",
     "timestamp": "2026-12-20T06:38:18Z",
     "permission_to_repost": true
+  },
+  {
+    "owner": "ryder_krueger",
+    "species": "cat",
+    "name": "Gator",
+    "city": "Iola",
+    "state": "WI",
+    "country": "United States",
+    "photo": "assets/pets/gator-q2xe-cat-gator.jpg",
+    "timestamp": "2026-12-21T18:40:00Z",
+    "permission_to_repost": true
   }
 ];
