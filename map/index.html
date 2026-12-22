@@ -255,6 +255,18 @@
       .species-pill.is-cat { color: var(--cat); border: 1px solid rgba(46, 230, 214, .55); background: rgba(46, 230, 214, .1); }
       .species-pill i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 6px 1px currentColor; }
       .ambassador-badge svg { width: 13px; height: 13px; fill: currentColor; }
+      .badge-stack {
+        position: absolute; left: 10px; bottom: 10px; z-index: 1; max-width: calc(100% - 20px);
+        display: flex; flex-direction: column; align-items: flex-start; gap: 5px;
+      }
+      .badge-stack .ambassador-badge { position: static; max-width: 100%; }
+      .title-badge {
+        display: inline-flex; align-items: center; gap: 5px;
+        padding: 5px 10px; border-radius: 999px; max-width: 100%;
+        font-size: .7rem; font-weight: 700; line-height: 1.2; letter-spacing: .02em;
+      }
+      .title-badge.founding { background: rgba(20, 22, 40, .82); color: #ffe7a8; border: 1px solid rgba(255, 215, 120, .7); }
+      .title-badge.original { background: linear-gradient(180deg, #fff6d0, #f3c64e); color: #4a3200; box-shadow: 0 0 12px rgba(255, 210, 90, .6); }
       .dog-photo svg { width: 54px; height: 54px; fill: currentColor; }
       .dog-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 4px; flex: 1; }
       .dog-body h4 { margin: 0; font-size: 1.14rem; line-height: 1.2; }
@@ -700,6 +712,7 @@
             <span><i class="dot dog" aria-hidden="true"></i> Golden light = dog</span>
             <span><i class="dot cat" aria-hidden="true"></i> Turquoise light = cat</span>
             <span><i class="dot ambassador-dog" aria-hidden="true"></i><i class="dot ambassador-cat" aria-hidden="true"></i> Ambassador — first pet there, slightly bigger light</span>
+            <span>👑 Ambassador = 1st in its place · ⭐ Founding Paw = 2nd–10th · 🌟 Original Ten = first 10 on the whole map (titles stack)</span>
             <span>
               <svg class="tiny-lights" viewBox="0 0 52 20" aria-hidden="true">
                 <circle class="d" cx="4" cy="6" r="1.7"/><circle class="c" cx="11" cy="13" r="1.7"/>
@@ -1332,7 +1345,26 @@
       var PAW_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 13.2c2.9 0 5.6 2.3 5.6 4.7 0 1.6-1.2 2.6-2.9 2.6-1 0-1.7-.4-2.7-.4s-1.7.4-2.7.4c-1.7 0-2.9-1-2.9-2.6 0-2.4 2.7-4.7 5.6-4.7ZM6.2 8.6c1 .3 1.5 1.6 1.2 2.9-.3 1.3-1.3 2.2-2.3 1.9-1-.3-1.5-1.6-1.2-2.9.3-1.3 1.3-2.2 2.3-1.9Zm11.6 0c1-.3 2 .6 2.3 1.9.3 1.3-.2 2.6-1.2 2.9-1 .3-2-.6-2.3-1.9-.3-1.3.2-2.6 1.2-1.9ZM9.4 3.9c1.1.2 1.8 1.5 1.6 3-.2 1.4-1.1 2.5-2.2 2.3-1.1-.2-1.8-1.5-1.6-3 .2-1.4 1.1-2.5 2.2-2.3Zm5.2 0c1.1-.2 2 .9 2.2 2.3.2 1.5-.5 2.8-1.6 3-1.1.2-2-.9-2.2-2.3-.2-1.5.5-2.8 1.6-3Z"/></svg>';
       var IG_SVG = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1-3.2 0-3.6 0-4.8-.1-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2Zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4Zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9Z"/></svg>';
 
-      function dogCard(dog, state, isAmbassador) {
+      /* Titles stack: Ambassador (1st in its place), Founding Paw
+         (2nd-10th in its place), Original Ten (first 10 pets on the
+         whole map). A pet can hold more than one. */
+      function badgeStack(dog, state, rank, species) {
+        var b = [];
+        if (rank === 0) {
+          b.push('<span class="ambassador-badge is-' + species + '">' +
+            "👑 Ambassador · first light in " + esc(state.name) + "</span>");
+        } else if (rank > 0 && rank < 10) {
+          b.push('<span class="title-badge founding">⭐ Founding Paw #' + (rank + 1) +
+            " of " + esc(state.name) + "</span>");
+        }
+        if (typeof dog._seq === "number" && dog._seq < 10) {
+          b.push('<span class="title-badge original">🌟 Original Ten #' + (dog._seq + 1) + "</span>");
+        }
+        return b.length ? '<div class="badge-stack">' + b.join("") + "</div>" : "";
+      }
+
+      function dogCard(dog, state, rank) {
+        var isAmbassador = rank === 0;
         var species = speciesOf(dog);
         var handle = normalizedOwner(dog);
         var meta = [dog.age, dog.city ? dog.city + ", " + state.code : null]
@@ -1345,10 +1377,7 @@
         return '<article class="dog-card is-' + species +
           (isAmbassador ? " is-ambassador" : "") + '">' +
           '<div class="dog-photo">' + photo +
-            (isAmbassador
-              ? '<span class="ambassador-badge is-' + species + '">' + PAW_SVG +
-                "Ambassador · first light in " + esc(state.name) + "</span>"
-              : "") +
+            badgeStack(dog, state, rank, species) +
           "</div>" +
           '<div class="dog-body">' +
             "<h4>" + esc(dog.name) + "</h4>" +
@@ -1411,7 +1440,7 @@
               ? ", and every pet since has added its own tiny light across " + s.name + ":"
               : ":");
           galleryEl.innerHTML = s.dogs.map(function (dog, i) {
-            return dogCard(dog, s, i === 0);
+            return dogCard(dog, s, i);
           }).join("");
           /* A photo that fails to load falls back to the paw. */
           galleryEl.querySelectorAll(".dog-photo img").forEach(function (img) {
