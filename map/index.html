@@ -1338,12 +1338,7 @@
         return SLUGS[k] || DOGS.filter(function (d) { return d !== pet && petSlug(d) === k.replace(/[^a-z0-9]/g, ""); })[0] || null;
       }
       function inviteLink(pet) { return "https://charlieandlunatv.github.io/?friend=" + encodeURIComponent(pet._slug); }
-      function copyInvite(btn, slug) {
-        var link = "https://charlieandlunatv.github.io/?friend=" + slug;
-        function ok() { btn.textContent = "Link copied ✓"; }
-        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(link).then(ok, function () { prompt("Copy your invite link:", link); });
-        else prompt("Copy your invite link:", link);
-      }
+      function copyInvite(btn, slug, name) { shareInvite(slug, name || ""); }
       (function renderPopular() {
         var el = document.getElementById("popular-board");
         if (!el) return;
@@ -1451,7 +1446,7 @@
                 encodeURIComponent(handle) + '/" target="_blank" rel="noopener">' +
                 IG_SVG + "@" + esc(handle) + "</a>"
               : "") +
-            '<button type="button" class="invite-btn" onclick="copyInvite(this, \'' + esc(dog._slug) + '\')">🔗 Copy ' + esc(dog.name) + "'s invite link</button>" +
+            '<button type="button" class="invite-btn" onclick="copyInvite(this, \'' + esc(dog._slug) + '\', \'' + esc(dog.name).replace(/'/g, "") + '\')">📤 Share ' + esc(dog.name) + "'s invite link</button>" +
           "</div></article>";
       }
 
@@ -2450,5 +2445,43 @@
       window.addEventListener("load", function () { setTimeout(start, 1200); });
     })();
     </script>
-  </body>
+  <!-- Condivisione del link di invito: menu nativo del telefono, altrimenti WhatsApp / Facebook / Messenger / Email / X / Copia -->
+<style>
+  .sh-bg { position: fixed; inset: 0; z-index: 10000; background: rgba(5,8,20,.7); display: flex; align-items: flex-end; justify-content: center; }
+  .sh-box { width: min(100%, 460px); background: #151a2e; color: #fff; border-radius: 20px 20px 0 0; padding: 18px 18px 26px; font-family: inherit; }
+  .sh-box h3 { margin: 0 0 4px; font-size: 1.1rem; } .sh-box p { margin: 0 0 14px; color: #aab2cc; font-size: .9rem; }
+  .sh-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .sh-grid a, .sh-grid button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 4px; border-radius: 14px;
+    background: #1f2640; color: #fff; text-decoration: none; border: 0; font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; }
+  .sh-grid span { font-size: 1.5rem; }
+  .sh-close { margin-top: 12px; width: 100%; background: none; border: 0; color: #9aa3bf; font: inherit; cursor: pointer; padding: 8px; }
+</style>
+<script>
+  function shareInvite(slug, name) {
+    var url = "https://charlieandlunatv.github.io/?friend=" + encodeURIComponent(slug);
+    var who = name ? name + " invited you" : "You're invited";
+    var text = who + " to the Charlie & Luna world map 🌍🐾 Add your dog or cat and light up your city!";
+    if (navigator.share) { navigator.share({ title: "Charlie & Luna map", text: text, url: url }).catch(function () {}); return; }
+    var e = encodeURIComponent, full = e(text + " " + url);
+    var bg = document.createElement("div"); bg.className = "sh-bg";
+    bg.innerHTML = '<div class="sh-box" role="dialog"><h3>Share ' + (name ? name.replace(/[<>&]/g, "") + "'s" : "your") + ' invite link 💛</h3>' +
+      '<p>Every friend who joins through it counts for Most popular!</p><div class="sh-grid">' +
+      '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + full + '"><span>💬</span>WhatsApp</a>' +
+      '<a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + e(url) + '"><span>📘</span>Facebook</a>' +
+      '<a target="_blank" rel="noopener" href="https://t.me/share/url?url=' + e(url) + '&text=' + e(text) + '"><span>✈️</span>Telegram</a>' +
+      '<a href="mailto:?subject=' + e(who + " to the Charlie & Luna map") + '&body=' + full + '"><span>✉️</span>Email</a>' +
+      '<a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=' + full + '"><span>𝕏</span>X</a>' +
+      '<button type="button" class="sh-copy"><span>🔗</span>Copy link</button>' +
+      '</div><button type="button" class="sh-close">Close</button></div>';
+    document.body.appendChild(bg);
+    bg.onclick = function (ev) { if (ev.target === bg) bg.remove(); };
+    bg.querySelector(".sh-close").onclick = function () { bg.remove(); };
+    bg.querySelector(".sh-copy").onclick = function () {
+      var b = this; function ok() { b.innerHTML = "<span>✅</span>Copied! Paste it in Instagram"; }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(ok, function () { prompt("Copy your invite link:", url); });
+      else prompt("Copy your invite link:", url);
+    };
+  }
+</script>
+</body>
 </html>

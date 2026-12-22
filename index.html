@@ -166,16 +166,56 @@
           '<div class="done"><div class="big">\ud83c\udf89</div><h1>Got it!</h1>' +
           '<div class="step">We\'re checking your photo now. ' +
           'Soon ' + String(r.pet).replace(/[<>&]/g, '') + ' lights up the map \ud83c\udf0d</div>' +
-          '<div class="step"><b>Want to be tagged in our Story?</b>' +
+          '<div class="step"><b>Last step! \ud83c\udf89 Paste your code under any of our videos</b> to light up the map and get your Story.' +
           '<div style="display:flex;gap:10px;align-items:center;justify-content:center;margin:14px 0">' +
           '<span id="code" style="font-size:28px;font-weight:800;letter-spacing:2px">' + code + '</span>' +
           '<button type="button" id="copy" onclick="copyCode()" style="width:auto;margin:0;padding:10px 16px;font-size:16px">Copy</button></div>' +
           '1. Tap <b>Copy</b><br>2. Go to any of our videos<br>3. <b>Paste</b> the code as a comment<br><br>' +
           'It\'s how we know it\'s really you, so we never tag the wrong person \ud83d\udc3e<br>' +
-          '<small>Screenshot this page so you don\'t lose your code.</small></div></div>';
+          '<small>Screenshot this page so you don\'t lose your code.</small></div>' +
+          '<div class="step"><b>Invite your friends \ud83d\udc9b</b><br>Share ' + String(r.pet).replace(/[<>&]/g, '') + '\'s link: every friend who joins counts for our <b>Most popular</b> ranking!' +
+          '<button type="button" style="margin-top:12px" onclick="shareInvite(\'' + String(r.pet).toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '') + '\', \'' + String(r.pet).replace(/[<>&'"\\]/g, '') + '\')">\ud83d\udce4 Share the invite link</button></div></div>';
       })
       .catch(function () { fail('Connection problem, please try again. If it keeps failing, open this page in your browser (tap \u22ef then Open in browser).'); });
     return false;
+  }
+</script>
+<!-- Condivisione del link di invito: menu nativo del telefono, altrimenti WhatsApp / Facebook / Messenger / Email / X / Copia -->
+<style>
+  .sh-bg { position: fixed; inset: 0; z-index: 10000; background: rgba(5,8,20,.7); display: flex; align-items: flex-end; justify-content: center; }
+  .sh-box { width: min(100%, 460px); background: #151a2e; color: #fff; border-radius: 20px 20px 0 0; padding: 18px 18px 26px; font-family: inherit; }
+  .sh-box h3 { margin: 0 0 4px; font-size: 1.1rem; } .sh-box p { margin: 0 0 14px; color: #aab2cc; font-size: .9rem; }
+  .sh-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; }
+  .sh-grid a, .sh-grid button { display: flex; flex-direction: column; align-items: center; gap: 4px; padding: 12px 4px; border-radius: 14px;
+    background: #1f2640; color: #fff; text-decoration: none; border: 0; font: inherit; font-size: .8rem; font-weight: 700; cursor: pointer; }
+  .sh-grid span { font-size: 1.5rem; }
+  .sh-close { margin-top: 12px; width: 100%; background: none; border: 0; color: #9aa3bf; font: inherit; cursor: pointer; padding: 8px; }
+</style>
+<script>
+  function shareInvite(slug, name) {
+    var url = "https://charlieandlunatv.github.io/?friend=" + encodeURIComponent(slug);
+    var who = name ? name + " invited you" : "You're invited";
+    var text = who + " to the Charlie & Luna world map 🌍🐾 Add your dog or cat and light up your city!";
+    if (navigator.share) { navigator.share({ title: "Charlie & Luna map", text: text, url: url }).catch(function () {}); return; }
+    var e = encodeURIComponent, full = e(text + " " + url);
+    var bg = document.createElement("div"); bg.className = "sh-bg";
+    bg.innerHTML = '<div class="sh-box" role="dialog"><h3>Share ' + (name ? name.replace(/[<>&]/g, "") + "'s" : "your") + ' invite link 💛</h3>' +
+      '<p>Every friend who joins through it counts for Most popular!</p><div class="sh-grid">' +
+      '<a target="_blank" rel="noopener" href="https://wa.me/?text=' + full + '"><span>💬</span>WhatsApp</a>' +
+      '<a target="_blank" rel="noopener" href="https://www.facebook.com/sharer/sharer.php?u=' + e(url) + '"><span>📘</span>Facebook</a>' +
+      '<a target="_blank" rel="noopener" href="https://t.me/share/url?url=' + e(url) + '&text=' + e(text) + '"><span>✈️</span>Telegram</a>' +
+      '<a href="mailto:?subject=' + e(who + " to the Charlie & Luna map") + '&body=' + full + '"><span>✉️</span>Email</a>' +
+      '<a target="_blank" rel="noopener" href="https://twitter.com/intent/tweet?text=' + full + '"><span>𝕏</span>X</a>' +
+      '<button type="button" class="sh-copy"><span>🔗</span>Copy link</button>' +
+      '</div><button type="button" class="sh-close">Close</button></div>';
+    document.body.appendChild(bg);
+    bg.onclick = function (ev) { if (ev.target === bg) bg.remove(); };
+    bg.querySelector(".sh-close").onclick = function () { bg.remove(); };
+    bg.querySelector(".sh-copy").onclick = function () {
+      var b = this; function ok() { b.innerHTML = "<span>✅</span>Copied! Paste it in Instagram"; }
+      if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(url).then(ok, function () { prompt("Copy your invite link:", url); });
+      else prompt("Copy your invite link:", url);
+    };
   }
 </script>
 </body>
