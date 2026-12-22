@@ -2306,5 +2306,86 @@
         showFallback();
       }
     </script>
+      <!-- Primo accesso guidato (tour): una volta sola per browser -->
+    <style>
+      .tour-hole { position: absolute; z-index: 9998; border-radius: 18px; pointer-events: none;
+        box-shadow: 0 0 0 9999px rgba(5, 8, 20, .78); outline: 2px solid rgba(255, 200, 110, .9);
+        transition: top .45s ease, left .45s ease, width .45s ease, height .45s ease; }
+      .tour-block { position: fixed; inset: 0; z-index: 9997; }
+      .tour-card { position: fixed; z-index: 9999; left: 50%; transform: translateX(-50%);
+        width: min(92vw, 420px); background: #151a2e; color: #fff; border: 1px solid rgba(255, 200, 110, .6);
+        border-radius: 18px; padding: 18px 20px 16px; box-shadow: 0 10px 40px rgba(0, 0, 0, .5);
+        font-family: inherit; }
+      .tour-card h3 { margin: 0 0 6px; font-size: 1.15rem; }
+      .tour-card p { margin: 0 0 14px; color: #d7dbea; font-size: .97rem; line-height: 1.45; }
+      .tour-row { display: flex; align-items: center; justify-content: space-between; gap: 10px; }
+      .tour-dots { display: flex; gap: 6px; }
+      .tour-dots i { width: 7px; height: 7px; border-radius: 50%; background: rgba(255, 255, 255, .25); }
+      .tour-dots i.on { background: #ffb454; }
+      .tour-skip { background: none; border: 0; color: #9aa3bf; font: inherit; font-size: .88rem; cursor: pointer; }
+      .tour-ok { background: linear-gradient(180deg, #ffd9a0, #ffb454); color: #3a2200; border: 0;
+        border-radius: 999px; padding: 10px 22px; font: inherit; font-weight: 800; cursor: pointer; }
+    </style>
+    <script>
+    (function () {
+      var KEY = "cl_tour_v1";
+      try { if (localStorage.getItem(KEY) || /[?&]notour/.test(location.search)) return; } catch (e) { return; }
+      var STEPS = [
+        { sel: ".map-stage", t: "🌍 Welcome to the family map!",
+          p: "Every tiny light is a real pet from our community: golden lights are dogs, turquoise lights are cats." },
+        { sel: "#latest", t: "🐾 Meet the family",
+          p: "These are the latest dogs and cats to join, with their titles: 👑 Ambassador, ⭐ Founding Paw and 🌟 Original Ten." },
+        { sel: "#board", t: "🏆 Every country is competing",
+          p: "Which state or country has the most pets? Add yours and help your home climb the leaderboard." },
+        { sel: "#join", t: "✨ How to join",
+          p: "1. Follow @charlie.and.luna.tv  2. Comment MAP under any of our videos  3. Upload your pet's photo. Your pet lights up here and appears in our Stories!" },
+        { sel: ".map-stage", t: "💡 Your light is waiting",
+          p: "Find your city on the map: if it's still dark, your pet can be its first light and become the Ambassador 👑" }
+      ];
+      var i = 0, hole, card, block;
+      function done() {
+        try { localStorage.setItem(KEY, "1"); } catch (e) {}
+        [hole, card, block].forEach(function (el) { el && el.remove(); });
+        document.documentElement.style.overflow = "";
+        window.scrollTo({ top: 0, behavior: "smooth" });
+      }
+      function place() {
+        var el = document.querySelector(STEPS[i].sel);
+        if (!el) { next(); return; }
+        window.scrollTo({ top: el.getBoundingClientRect().top + window.scrollY - 70, behavior: "smooth" });
+        setTimeout(function () {
+          var r = el.getBoundingClientRect(), pad = 8;
+          var vh = window.innerHeight, h = Math.min(r.height, vh * 0.5);
+          hole.style.top = (r.top + window.scrollY - pad) + "px";
+          hole.style.left = (r.left + window.scrollX - pad) + "px";
+          hole.style.width = (r.width + pad * 2) + "px";
+          hole.style.height = (h + pad * 2) + "px";
+          var below = r.top + h + 24 < vh - 190;
+          card.style.top = below ? (r.top + h + 24) + "px" : "auto";
+          card.style.bottom = below ? "auto" : "16px";
+        }, 550);
+        card.querySelector("h3").textContent = STEPS[i].t;
+        card.querySelector("p").textContent = STEPS[i].p;
+        card.querySelector(".tour-ok").textContent = i === STEPS.length - 1 ? "Let's go! 🐾" : "OK";
+        card.querySelectorAll(".tour-dots i").forEach(function (d, k) { d.className = k === i ? "on" : ""; });
+      }
+      function next() { i++; if (i >= STEPS.length) done(); else place(); }
+      function start() {
+        block = document.createElement("div"); block.className = "tour-block";
+        hole = document.createElement("div"); hole.className = "tour-hole";
+        card = document.createElement("div"); card.className = "tour-card";
+        card.setAttribute("role", "dialog"); card.setAttribute("aria-live", "polite");
+        card.innerHTML = "<h3></h3><p></p><div class='tour-row'><button class='tour-skip' type='button'>Skip</button>" +
+          "<span class='tour-dots'>" + STEPS.map(function () { return "<i></i>"; }).join("") + "</span>" +
+          "<button class='tour-ok' type='button'>OK</button></div>";
+        document.body.append(block, hole, card);
+        document.documentElement.style.overflow = "hidden";
+        card.querySelector(".tour-ok").onclick = next;
+        card.querySelector(".tour-skip").onclick = done;
+        place();
+      }
+      window.addEventListener("load", function () { setTimeout(start, 1200); });
+    })();
+    </script>
   </body>
 </html>
