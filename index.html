@@ -100,7 +100,7 @@
   function load(src) { return new Promise(function (ok, ko) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); }); }
   var name = String(pet.name).replace(/[<>&]/g, '');
   // 1. la foto dell'animale
-  setTimeout(function () { pic.style.opacity = 1; pic.style.transform = 'scale(1)'; say(name + ' invited you 💛<small>to the Charlie &amp; Luna world map</small>'); }, 200);
+  setTimeout(function () { pic.style.opacity = 1; pic.style.transform = 'scale(1)'; say(name + ' invited you 💛<small>Come join ' + name + ' on the map 🐾</small>'); }, 200);
   Promise.all([load('map/vendor/d3.min.js').then(function () { return load('map/vendor/topojson-client.min.js'); }),
                fetch('map/geo/mappa.json').then(function (r) { return r.json(); })])
     .then(function (res) {
