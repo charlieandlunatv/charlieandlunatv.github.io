@@ -257,6 +257,7 @@
       .then(function (r) {
         if (!r || !r.ok) return fail(r && r.error);
         var code = codeOf(data.image.split(',')[1], String(r.pet));
+        try { localStorage.setItem('cl_mine', JSON.stringify({ slug: String(r.pet).toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, ''), name: String(r.pet) })); } catch (e) {}
         document.getElementById('app').innerHTML =
           '<div class="done"><div class="big">\ud83c\udf89</div><h1>Got it!</h1>' +
           '<div class="step">We\'re checking your photo now. ' +

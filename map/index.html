@@ -470,6 +470,20 @@
       .board .bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--amber-2), var(--amber)); }
       .board .scount { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
       #popular { margin-bottom: 28px; }
+      .mybar { position: sticky; top: 0; z-index: 50; display: flex; align-items: center; gap: 10px; flex-wrap: wrap;
+        background: #1d1430; border: 1px solid rgba(232, 74, 139, .6); border-radius: 14px; padding: 10px 12px; margin: 0 0 14px; }
+      .mybar img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; }
+      .mybar b { color: #fff; } .mybar small { display: block; color: #ff9ccb; }
+      .mybar .grow { flex: 1; min-width: 140px; }
+      .mybar button, .findpet button { background: linear-gradient(180deg, #ffd9a0, #ffb454); color: #3a2200; border: 0; border-radius: 999px;
+        padding: 8px 14px; font: inherit; font-weight: 800; cursor: pointer; }
+      .findpet { margin: 0 0 18px; }
+      .findpet label { display: block; font-weight: 700; margin-bottom: 6px; }
+      .findpet input { width: 100%; box-sizing: border-box; padding: 11px 14px; border-radius: 12px; border: 1px solid var(--line);
+        background: var(--panel); color: var(--ink); font: inherit; }
+      .fp-row { display: flex; align-items: center; gap: 10px; padding: 8px 4px; border-bottom: 1px solid var(--line); }
+      .fp-row img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
+      .fp-row .grow { flex: 1; } .fp-row small { display: block; color: var(--muted); }
       #popular .shout { flex-basis: 100%; color: #ffd9a0; }
       #popular .togo { display: block; font-size: .75rem; color: #ff9ccb; text-align: right; }
       .title-badge.friend { background: rgba(232, 74, 139, .16); color: #ff9ccb; border: 1px solid rgba(232, 74, 139, .6); }
@@ -700,6 +714,12 @@
         </p>
       </header>
 
+      <div class="mybar" id="mybar" hidden></div>
+      <div class="findpet">
+        <label for="findpet-q">🔎 Find my pet</label>
+        <input id="findpet-q" type="search" placeholder="Your @username or your pet's name" autocomplete="off" />
+        <div id="findpet-res"></div>
+      </div>
       <section aria-labelledby="map-title">
         <div class="map-card">
           <div class="map-head">
@@ -1363,6 +1383,42 @@
             '<span class="scount">' + n + (n === 1 ? " friend" : " friends") +
               '<small class="togo">' + (n % 5 === 0 ? "🎬 shout-out earned!" : (5 - n % 5) + " to a shout-out") + "</small></span></li>";
         }).join("") + "</ol>";
+      })();
+
+      /* ---------- Il mio animale (barra fissa) + Find my pet ---------- */
+      function friendsOf(pet) { return DOGS.filter(function (d) { var i = inviterOf(d); return i === pet; }).length; }
+      function mineHtml(d, extra) {
+        var n = friendsOf(d), left = 5 - n % 5;
+        return (d.photo ? '<img src="' + esc(d.photo) + '" alt="">' : "") +
+          '<div class="grow"><b>' + esc(d.name) + "</b>" + (extra || "") +
+          "<small>" + n + (n === 1 ? " friend" : " friends") + " · " + left + " more for a shout-out in our videos 🎬</small></div>" +
+          '<button type="button" onclick="copyInvite(this, \'' + esc(d._slug) + '\', \'' + esc(d.name).replace(/'/g, "") + '\')">📤 Share</button>';
+      }
+      (function () {
+        var bar = document.getElementById("mybar"), mine = null;
+        try { mine = JSON.parse(localStorage.getItem("cl_mine") || "null"); } catch (e) {}
+        if (!bar || !mine) return;
+        var d = SLUGS[mine.slug] || DOGS.filter(function (x) { return petSlug(x) === mine.slug; })[0];
+        if (d) { bar.innerHTML = mineHtml(d, " · your pet 🐾"); bar.hidden = false; }
+        else if (mine.name) {
+          bar.innerHTML = '<div class="grow"><b>' + esc(mine.name) + '</b><small>We\'re checking your photo. Paste your code under any of our videos to light up the map!</small></div>' +
+            '<button type="button" onclick="copyInvite(this, \'' + esc(mine.slug) + '\', \'' + esc(mine.name).replace(/'/g, "") + '\')">📤 Share</button>';
+          bar.hidden = false;
+        }
+      })();
+      (function () {
+        var q = document.getElementById("findpet-q"), res = document.getElementById("findpet-res");
+        if (!q) return;
+        q.addEventListener("input", function () {
+          var t = q.value.trim().toLowerCase().replace(/^@/, "");
+          if (t.length < 2) { res.innerHTML = ""; return; }
+          var hits = DOGS.filter(function (d) {
+            return String(normalizedOwner(d) || "").toLowerCase().indexOf(t) === 0 || String(d.name || "").toLowerCase().indexOf(t) === 0;
+          }).slice(0, 6);
+          res.innerHTML = hits.length ? hits.map(function (d) {
+            return '<div class="fp-row">' + mineHtml(d, normalizedOwner(d) ? " · @" + esc(normalizedOwner(d)) : "") + "</div>";
+          }).join("") : '<div class="fp-row"><small>No pet found yet. Not on the map? Comment MAP under any of our videos 🐾</small></div>';
+        });
       })();
 
       /* ---------- Leaderboard ---------- */
