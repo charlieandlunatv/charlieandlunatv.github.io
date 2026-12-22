@@ -1570,12 +1570,7 @@
             ? '<img src="' + esc(pet.photo) + '" alt="Photo of ' + esc(pet.name) +
               " the " + species + '" loading="lazy" />'
             : placeholder;
-          var photo = handle && pet.photo
-            ? '<a href="https://www.instagram.com/' + encodeURIComponent(handle) +
-              '/" target="_blank" rel="noopener" aria-label="@' + esc(handle) +
-              ' on Instagram — photo of ' + esc(pet.name) + " the " + species + '">' +
-              photoInner + "</a>"
-            : photoInner;
+          var photo = photoInner; // la foto non apre più il profilo Instagram
           var where = [pet.city, displayName(place)].filter(Boolean).join(" · ");
           row.innerHTML =
             '<div class="latest-photo">' + photo + "</div>" +
