@@ -155,6 +155,9 @@
 <script>
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbztIJ8PhMvOo8ut8ixW7R8aKZmnHq8RQ7Zx2meDkEifA50JAYRX-uaCCmUQkSv0ghEzWA/exec";
   var imageData = null;
+  // Link per chi non ha Instagram: ?web=1 (niente codice da commentare, niente storia con tag)
+  var WEB = /[?&]web=1/.test(location.search);
+  try { if (WEB) localStorage.setItem('cl_web', '1'); else WEB = localStorage.getItem('cl_web') === '1'; } catch (e) {}
   // Invito di un amico: ?friend=<nome dell'animale> (resta salvato anche se la pagina si riapre)
   (function () {
     var f = (location.search.match(/[?&]friend=([^&]+)/) || [])[1];
@@ -258,6 +261,7 @@
     // chi arriva dal link di un amico: l'invito resta anche se il campo viene cancellato o cambiato
     var inv = window.FRIEND_SLUG || typed;
     if (inv) data.place += ' | invited by: ' + inv.slice(0, 40);
+    if (WEB) data.place += ' | via: web';
     fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
       .then(function (r) { return r.json(); })
       .then(function (r) {
@@ -269,13 +273,15 @@
           '<div class="done"><div class="big">\ud83c\udf89</div><h1>Got it!</h1>' +
           '<div class="step">We\'re checking your photo now. ' +
           'Soon ' + String(r.pet).replace(/[<>&]/g, '') + ' lights up the map \ud83c\udf0d</div>' +
+          (WEB ? '<div class="step"><b>That\'s it! \ud83c\udf89</b> Within about an hour ' + String(r.pet).replace(/[<>&]/g, '') + ' lights up our world map. Open it anytime: <b>charlieandlunatv.github.io/map</b> \ud83c\udf0d</div>' +
+          '<div style="display:none">' : '') +
           '<div class="step"><b>Last step! \ud83c\udf89 Paste your code under any of our videos</b> to light up the map and get your Story.' +
           '<div style="display:flex;gap:10px;align-items:center;justify-content:center;margin:14px 0">' +
           '<span id="code" style="font-size:28px;font-weight:800;letter-spacing:2px">' + code + '</span>' +
           '<button type="button" id="copy" onclick="copyCode()" style="width:auto;margin:0;padding:10px 16px;font-size:16px">Copy</button></div>' +
           '1. Tap <b>Copy</b><br>2. Go to any of our videos<br>3. <b>Paste</b> the code as a comment<br><br>' +
           'It\'s how we know it\'s really you, so we never tag the wrong person \ud83d\udc3e<br>' +
-          '<small>Screenshot this page so you don\'t lose your code.</small></div>' +
+          '<small>Screenshot this page so you don\'t lose your code.</small></div>' + (WEB ? '</div>' : '') +
           '<div class="step"><b>Invite your friends \ud83d\udc9b</b><br>Share ' + String(r.pet).replace(/[<>&]/g, '') + '\'s link: every friend who joins counts for our <b>Most popular</b> ranking!<br>\ud83c\udfac Every 5 friends = a shout-out in one of our videos!' +
           '<button type="button" style="margin-top:12px" onclick="shareInvite(\'' + mySlug + '\', \'' + String(r.pet).replace(/[<>&'"\\]/g, '') + '\')">\ud83d\udce4 Share the invite link</button></div></div>';
       })
