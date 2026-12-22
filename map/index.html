@@ -256,8 +256,7 @@
       .species-pill i { width: 7px; height: 7px; border-radius: 50%; background: currentColor; box-shadow: 0 0 6px 1px currentColor; }
       .ambassador-badge svg { width: 13px; height: 13px; fill: currentColor; }
       .badge-stack {
-        position: absolute; left: 10px; bottom: 10px; z-index: 1; max-width: calc(100% - 20px);
-        display: flex; flex-direction: column; align-items: flex-start; gap: 5px;
+        display: flex; flex-wrap: wrap; align-items: flex-start; gap: 5px; margin: 2px 0 4px;
       }
       .badge-stack .ambassador-badge { position: static; max-width: 100%; }
       .title-badge {
@@ -1377,10 +1376,10 @@
         return '<article class="dog-card is-' + species +
           (isAmbassador ? " is-ambassador" : "") + '">' +
           '<div class="dog-photo">' + photo +
-            badgeStack(dog, state, rank, species) +
           "</div>" +
           '<div class="dog-body">' +
             "<h4>" + esc(dog.name) + "</h4>" +
+            badgeStack(dog, state, rank, species) +
             '<span class="species-pill is-' + species + '"><i aria-hidden="true"></i>' +
               (species === "cat" ? "Cat · turquoise light" : "Dog · golden light") + "</span>" +
             (meta ? '<p class="dog-meta">' + esc(meta) + "</p>" : "") +
