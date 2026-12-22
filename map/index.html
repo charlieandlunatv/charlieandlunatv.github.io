@@ -1529,6 +1529,7 @@
                   "@" + esc(handle) + "</a>"
                 : '<span class="latest-owner">' + esc(pet.name) + "</span>") +
               '<p class="latest-pet">' + esc(pet.name) + " the " + species + "</p>" +
+              badgeStack(pet, place, place.dogs ? place.dogs.indexOf(pet) : -1, species) +
               '<p class="latest-meta">' + esc(where) + "</p>" +
             "</div>" +
             '<div class="latest-side">' +
