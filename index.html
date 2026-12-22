@@ -80,7 +80,9 @@
   if (!f) return;
   f = decodeURIComponent(f).toLowerCase();
   var sl = function (n) { return String(n || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, ''); };
-  var pet = (window.ANIMALI || []).filter(function (a) { return sl(a.name) === f.split('-')[0]; })[0];
+  var all = window.ANIMALI || [];
+  var pet = all.filter(function (a) { return a.invito === f; })[0];
+  if (!pet) { var same = all.filter(function (a) { return sl(a.name) === f; }); if (same.length === 1) pet = same[0]; }
   if (!pet || !pet.photo) return;
   var cat = pet.species === 'cat';
   var box = document.createElement('div'); box.id = 'intro';
@@ -159,7 +161,10 @@
     try { if (f) localStorage.setItem('cl_friend', decodeURIComponent(f)); f = f ? decodeURIComponent(f) : localStorage.getItem('cl_friend'); } catch (e) { f = f && decodeURIComponent(f); }
     if (!f) return;
     var sl = function (n) { return String(n || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, ''); };
-    var hit = (window.ANIMALI || []).filter(function (a) { return sl(a.name) === f.split('-')[0]; })[0];
+    var all = window.ANIMALI || [];
+    var hit = all.filter(function (a) { return a.invito === f.toLowerCase(); })[0];
+    if (!hit) { var same = all.filter(function (a) { return sl(a.name) === f.toLowerCase(); }); if (same.length === 1) hit = same[0]; }
+    if (hit && hit.invito) f = hit.invito;
     var nice = hit ? hit.name : f.charAt(0).toUpperCase() + f.slice(1);
     window.FRIEND_NICE = nice;
     document.getElementById('friend').value = nice;
@@ -258,7 +263,8 @@
       .then(function (r) {
         if (!r || !r.ok) return fail(r && r.error);
         var code = codeOf(data.image.split(',')[1], String(r.pet));
-        try { localStorage.setItem('cl_mine', JSON.stringify({ slug: String(r.pet).toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, ''), name: String(r.pet) })); } catch (e) {}
+        var mySlug = String(r.pet).toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '') + '-' + code.split('-')[1].toLowerCase();
+        try { localStorage.setItem('cl_mine', JSON.stringify({ slug: mySlug, name: String(r.pet) })); } catch (e) {}
         document.getElementById('app').innerHTML =
           '<div class="done"><div class="big">\ud83c\udf89</div><h1>Got it!</h1>' +
           '<div class="step">We\'re checking your photo now. ' +
@@ -271,7 +277,7 @@
           'It\'s how we know it\'s really you, so we never tag the wrong person \ud83d\udc3e<br>' +
           '<small>Screenshot this page so you don\'t lose your code.</small></div>' +
           '<div class="step"><b>Invite your friends \ud83d\udc9b</b><br>Share ' + String(r.pet).replace(/[<>&]/g, '') + '\'s link: every friend who joins counts for our <b>Most popular</b> ranking!<br>\ud83c\udfac Every 5 friends = a shout-out in one of our videos!' +
-          '<button type="button" style="margin-top:12px" onclick="shareInvite(\'' + String(r.pet).toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '') + '\', \'' + String(r.pet).replace(/[<>&'"\\]/g, '') + '\')">\ud83d\udce4 Share the invite link</button></div></div>';
+          '<button type="button" style="margin-top:12px" onclick="shareInvite(\'' + mySlug + '\', \'' + String(r.pet).replace(/[<>&'"\\]/g, '') + '\')">\ud83d\udce4 Share the invite link</button></div></div>';
       })
       .catch(function () { fail('Connection problem, please try again. If it keeps failing, open this page in your browser (tap \u22ef then Open in browser).'); });
     return false;

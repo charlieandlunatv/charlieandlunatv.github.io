@@ -1351,14 +1351,17 @@
         DOGS.forEach(function (d) { var b = petSlug(d); seen[b] = (seen[b] || 0) + 1; });
         DOGS.forEach(function (d) {
           var b = petSlug(d);
-          d._slug = seen[b] > 1 ? b + "-" + String(d.state || d.country || "").toLowerCase().replace(/[^a-z0-9]/g, "") : b;
+          // link unico: nome + 4 caratteri del codice personale (campo "invito"); i vecchi link col solo nome valgono se il nome è unico
+          d._slug = d.invito || (seen[b] > 1 ? b + "-" + String(d.state || d.country || "").toLowerCase().replace(/[^a-z0-9]/g, "") : b);
           SLUGS[d._slug] = d;
         });
+        DOGS.forEach(function (d) { var b = petSlug(d); if (seen[b] === 1 && !SLUGS[b]) SLUGS[b] = d; });
       })();
       function inviterOf(pet) {
         if (!pet.invitedBy) return null;
         var k = String(pet.invitedBy).toLowerCase();
-        return SLUGS[k] || DOGS.filter(function (d) { return d !== pet && petSlug(d) === k.replace(/[^a-z0-9]/g, ""); })[0] || null;
+        var hit = SLUGS[k] || SLUGS[k.replace(/[^a-z0-9-]/g, "")] || SLUGS[k.replace(/[^a-z0-9]/g, "")] || null;
+        return hit === pet ? null : hit;
       }
       function inviteLink(pet) { return "https://charlieandlunatv.github.io/?friend=" + encodeURIComponent(pet._slug); }
       function copyInvite(btn, slug, name) { shareInvite(slug, name || ""); }
