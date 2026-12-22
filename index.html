@@ -31,6 +31,7 @@
 <div class="wrap" id="app">
   <h1>Light up <span>the map</span> 🐾</h1>
   <p class="lead">Send us your dog or cat and they get their own tiny light on the Charlie &amp; Luna world map.</p>
+  <div id="friendBox" hidden style="background:rgba(232,74,139,.14);border:1px solid rgba(232,74,139,.6);color:#ffb3d6;border-radius:14px;padding:12px 14px;margin:0 0 14px;text-align:center;font-weight:700"></div>
   <form id="f" onsubmit="return send(event)">
     <label>Photo of your dog or cat</label>
     <div class="photo" id="drop" onclick="document.getElementById('file').click()">Tap to choose a photo</div>
@@ -45,14 +46,32 @@
     </div>
     <label for="city">City <span style="font-weight:400;color:#7d8899">(optional)</span></label>
     <input type="text" id="city" maxlength="40" placeholder="e.g. Austin">
+    <label for="friend">Who invited you? <span style="font-weight:400;color:#7d8899">(their pet's name, optional)</span></label>
+    <input type="text" id="friend" maxlength="40" placeholder="e.g. Kit Kat">
+    <p class="note" style="color:#8a96a8;font-size:13px;text-align:center;margin-top:-4px">Got more than one pet? Send this form once for each of them 🐾</p>
     <button id="btn" type="submit">Light it up ✨</button>
     <p class="note" style="color:#8a96a8;font-size:13px;text-align:center">By tapping Light it up, you're OK with us sharing this photo on our map, in our Stories and, sometimes, in our videos (we'll tag you).</p>
     <div class="err" id="err"></div>
   </form>
 </div>
+<script src="map/animali.js"></script>
 <script>
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbztIJ8PhMvOo8ut8ixW7R8aKZmnHq8RQ7Zx2meDkEifA50JAYRX-uaCCmUQkSv0ghEzWA/exec";
   var imageData = null;
+  // Invito di un amico: ?friend=<nome dell'animale> (resta salvato anche se la pagina si riapre)
+  (function () {
+    var f = (location.search.match(/[?&]friend=([^&]+)/) || [])[1];
+    try { if (f) localStorage.setItem('cl_friend', decodeURIComponent(f)); f = f ? decodeURIComponent(f) : localStorage.getItem('cl_friend'); } catch (e) { f = f && decodeURIComponent(f); }
+    if (!f) return;
+    var sl = function (n) { return String(n || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, ''); };
+    var hit = (window.ANIMALI || []).filter(function (a) { return sl(a.name) === f.split('-')[0]; })[0];
+    var nice = hit ? hit.name : f.charAt(0).toUpperCase() + f.slice(1);
+    window.FRIEND_NICE = nice;
+    document.getElementById('friend').value = nice;
+    var b = document.getElementById('friendBox'); b.hidden = false;
+    b.textContent = '\ud83d\udc9b ' + nice + ' invited you to the family! Add your pet below \ud83d\udc3e';
+    window.FRIEND_SLUG = f;
+  })();
   function pick(file) {
     if (!file) return;
     var img = new Image(), url = URL.createObjectURL(file);
@@ -134,6 +153,10 @@
       consent: true
     };
     function fail(msg) { err.textContent = msg || 'Something went wrong, please try again.'; btn.disabled = false; btn.textContent = 'Light it up \u2728'; }
+    // chi ha invitato viaggia nel campo place (l'Apps Script salva solo i campi noti): " | invited by: <slug o nome>"
+    var typed = document.getElementById('friend').value.trim();
+    var inv = (window.FRIEND_SLUG && typed === window.FRIEND_NICE) ? window.FRIEND_SLUG : typed;
+    if (inv) data.place += ' | invited by: ' + inv.slice(0, 40);
     fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
       .then(function (r) { return r.json(); })
       .then(function (r) {

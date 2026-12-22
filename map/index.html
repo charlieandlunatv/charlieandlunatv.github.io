@@ -469,6 +469,10 @@
       .board .bar { flex: 1; height: 7px; border-radius: 999px; background: var(--panel-2); overflow: hidden; }
       .board .bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--amber-2), var(--amber)); }
       .board .scount { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+      #popular { margin-bottom: 28px; }
+      .title-badge.friend { background: rgba(232, 74, 139, .16); color: #ff9ccb; border: 1px solid rgba(232, 74, 139, .6); }
+      .invite-btn { margin-top: 8px; align-self: flex-start; background: none; border: 1px dashed rgba(255, 200, 110, .6);
+        color: #ffd9a0; border-radius: 999px; padding: 5px 12px; font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; }
 
       .search-row { margin: 22px 0 14px; }
       .search-row label { display: block; font-weight: 700; margin-bottom: 8px; }
@@ -719,7 +723,7 @@
                 <circle class="c" cx="30" cy="5" r="1.7"/><circle class="d" cx="36" cy="14" r="1.7"/>
                 <circle class="c" cx="42" cy="8" r="1.7"/><circle class="d" cx="48" cy="15" r="1.7"/>
               </svg>
-              One tiny light per pet — one dog light and one cat light per account. Together they light up the whole place
+              One tiny light per pet — add as many of your pets as you like. Together they light up the whole place
             </span>
             <span><i class="dot waiting" aria-hidden="true"></i> Waiting for its first pet</span>
           </div>
@@ -735,6 +739,14 @@
         </div>
       </section>
 
+      <section aria-labelledby="popular-title" id="popular">
+        <div class="section-head">
+          <h2 id="popular-title">Most popular 💛</h2>
+          <p>Pets who brought the most friends into the family. Share your pet's invite link: every friend who joins through it counts!</p>
+        </div>
+        <div class="board" id="popular-board"></div>
+      </section>
+
       <section aria-labelledby="join-title" id="join">
         <div class="join">
           <h2 id="join-title">Light up your city</h2>
@@ -742,7 +754,7 @@
             Comment <strong>MAP</strong> under any <strong>@charlie.and.luna.tv</strong> video, follow us and upload your dog&rsquo;s or
             cat&rsquo;s <strong>photo, name &amp; where you live</strong>
             and light up your home — golden for dogs, turquoise for cats.
-            <strong>One dog light and one cat light per account.</strong>
+            <strong>Got more than one pet? Add them all!</strong>
           </p>
           <div class="steps">
             <div class="step">
@@ -758,14 +770,14 @@
             <div class="step">
               <div class="n" aria-hidden="true">3</div>
               <h3>Upload your pet</h3>
-              <p>Add a photo of your dog or cat, its name and your city or state. That&rsquo;s it: within about an hour it lights up the map and appears in our Stories with you tagged. First in your place? Your pet is the ambassador. One dog light and one cat light per account — sending the same pet again just updates its photo, it never adds another light.</p>
+              <p>Add a photo of your dog or cat, its name and your city or state. That&rsquo;s it: within about an hour it lights up the map and appears in our Stories with you tagged. First in your place? Your pet is the ambassador. Got more pets? Add each one: every pet gets its own light (sending the same pet again just updates its photo).</p>
             </div>
           </div>
           <a class="cta" href="https://www.instagram.com/charlie.and.luna.tv/" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.2c3.2 0 3.6 0 4.9.1 3.3.1 4.8 1.7 4.9 4.9.1 1.3.1 1.6.1 4.8s0 3.6-.1 4.8c-.1 3.2-1.7 4.8-4.9 4.9-1.3.1-1.6.1-4.9.1-3.2 0-3.6 0-4.8-.1-3.3-.1-4.8-1.7-4.9-4.9-.1-1.3-.1-1.6-.1-4.8s0-3.6.1-4.8C2.4 4 4 2.4 7.2 2.3 8.4 2.2 8.8 2.2 12 2.2Zm0 3.6a6.2 6.2 0 1 0 0 12.4 6.2 6.2 0 0 0 0-12.4Zm0 10.2a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm6.4-11.8a1.4 1.4 0 1 0 0 2.9 1.4 1.4 0 0 0 0-2.9Z"/></svg>
             Follow @charlie.and.luna.tv
           </a>
-          <p class="only-followers">Only followers get featured. One dog light and one cat light per account.</p>
+          <p class="only-followers">Only followers get featured. Add as many pets as you like.</p>
         </div>
       </section>
 
@@ -813,7 +825,7 @@
 
       <footer>
         <p><a href="https://www.instagram.com/charlie.and.luna.tv/" target="_blank" rel="noopener">@charlie.and.luna.tv</a></p>
-        <p>Every dog and cat lights up the world — one tiny light per featured pet, golden for dogs and turquoise for cats. One dog light and one cat light per account. Be the ambassador who switches yours on.</p>
+        <p>Every dog and cat lights up the world — one tiny light per featured pet, golden for dogs and turquoise for cats. Add all your pets. Be the ambassador who switches yours on.</p>
       </footer>
     </div>
 
@@ -1306,6 +1318,54 @@
         });
       }
 
+      /* ---------- Friends (inviti diretti, un solo livello) ---------- */
+      function petSlug(pet) {
+        return String(pet.name || "").toLowerCase().normalize("NFD").replace(/[^a-z0-9]/g, "");
+      }
+      var SLUGS = {};
+      (function () {
+        var seen = {};
+        DOGS.forEach(function (d) { var b = petSlug(d); seen[b] = (seen[b] || 0) + 1; });
+        DOGS.forEach(function (d) {
+          var b = petSlug(d);
+          d._slug = seen[b] > 1 ? b + "-" + String(d.state || d.country || "").toLowerCase().replace(/[^a-z0-9]/g, "") : b;
+          SLUGS[d._slug] = d;
+        });
+      })();
+      function inviterOf(pet) {
+        if (!pet.invitedBy) return null;
+        var k = String(pet.invitedBy).toLowerCase();
+        return SLUGS[k] || DOGS.filter(function (d) { return d !== pet && petSlug(d) === k.replace(/[^a-z0-9]/g, ""); })[0] || null;
+      }
+      function inviteLink(pet) { return "https://charlieandlunatv.github.io/?friend=" + encodeURIComponent(pet._slug); }
+      function copyInvite(btn, slug) {
+        var link = "https://charlieandlunatv.github.io/?friend=" + slug;
+        function ok() { btn.textContent = "Link copied ✓"; }
+        if (navigator.clipboard && window.isSecureContext) navigator.clipboard.writeText(link).then(ok, function () { prompt("Copy your invite link:", link); });
+        else prompt("Copy your invite link:", link);
+      }
+      (function renderPopular() {
+        var el = document.getElementById("popular-board");
+        if (!el) return;
+        var counts = {};
+        DOGS.forEach(function (d) { var inv = inviterOf(d); if (inv) counts[inv._slug] = (counts[inv._slug] || 0) + 1; });
+        var ranked = Object.keys(counts).map(function (k) { return SLUGS[k]; })
+          .sort(function (a, b) { return counts[b._slug] - counts[a._slug] || (a._seq || 0) - (b._seq || 0); });
+        if (!ranked.length) {
+          el.innerHTML = '<div class="board-empty"><span class="big">No invites yet 💛</span>' +
+            "The first pet to bring a friend into the family takes the #1 spot. Could it be yours?</div>";
+          return;
+        }
+        var top = counts[ranked[0]._slug], medals = ["🥇", "🥈", "🥉"];
+        el.innerHTML = "<ol>" + ranked.slice(0, 10).map(function (d, i) {
+          var n = counts[d._slug];
+          return "<li><span class=\"rank\">" + (medals[i] || i + 1) + "</span>" +
+            '<span class="sname">' + esc(d.name) + "</span>" +
+            '<span class="bar" aria-hidden="true"><i style="width:' + Math.max(6, Math.round(n / top * 100)) + '%"></i></span>' +
+            '<span class="scount">' + n + (n === 1 ? " friend" : " friends") + "</span></li>";
+        }).join("") + "</ol>";
+      })();
+
       /* ---------- Leaderboard ---------- */
       (function renderBoard() {
         var board = document.getElementById("board");
@@ -1359,6 +1419,8 @@
         if (typeof dog._seq === "number" && dog._seq < 10) {
           b.push('<span class="title-badge original">🌟 Original Ten #' + (dog._seq + 1) + "</span>");
         }
+        var inv = typeof inviterOf === "function" ? inviterOf(dog) : null;
+        if (inv) b.push('<span class="title-badge friend">💛 Friend of ' + esc(inv.name) + "</span>");
         return b.length ? '<div class="badge-stack">' + b.join("") + "</div>" : "";
       }
 
@@ -1389,6 +1451,7 @@
                 encodeURIComponent(handle) + '/" target="_blank" rel="noopener">' +
                 IG_SVG + "@" + esc(handle) + "</a>"
               : "") +
+            '<button type="button" class="invite-btn" onclick="copyInvite(this, \'' + esc(dog._slug) + '\')">🔗 Copy ' + esc(dog.name) + "'s invite link</button>" +
           "</div></article>";
       }
 
