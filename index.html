@@ -250,7 +250,8 @@
     function fail(msg) { err.textContent = msg || 'Something went wrong, please try again.'; btn.disabled = false; btn.textContent = 'Light it up \u2728'; }
     // chi ha invitato viaggia nel campo place (l'Apps Script salva solo i campi noti): " | invited by: <slug o nome>"
     var typed = document.getElementById('friend').value.trim();
-    var inv = (window.FRIEND_SLUG && typed === window.FRIEND_NICE) ? window.FRIEND_SLUG : typed;
+    // chi arriva dal link di un amico: l'invito resta anche se il campo viene cancellato o cambiato
+    var inv = window.FRIEND_SLUG || typed;
     if (inv) data.place += ' | invited by: ' + inv.slice(0, 40);
     fetch(ENDPOINT, { method: 'POST', headers: { 'Content-Type': 'text/plain;charset=utf-8' }, body: JSON.stringify(data) })
       .then(function (r) { return r.json(); })
