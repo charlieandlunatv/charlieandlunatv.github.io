@@ -55,6 +55,101 @@
   </form>
 </div>
 <script src="map/animali.js"></script>
+<!-- Intro dell'invito: la foto dell'animale che ha invitato diventa una luce sulla mappa, poi il modulo -->
+<style>
+  #intro { position: fixed; inset: 0; z-index: 9000; background: radial-gradient(ellipse at 50% 40%, #121a33 0%, #05070f 75%);
+    display: flex; flex-direction: column; align-items: center; justify-content: center; overflow: hidden; transition: opacity .7s ease; }
+  #intro svg { position: absolute; inset: 0; width: 100%; height: 100%; opacity: 0; transition: opacity 1.2s ease; }
+  #intro .land { fill: #1a2442; stroke: #2c3a66; stroke-width: .4; }
+  #intro .other { fill: #ffb454; opacity: .35; }
+  #intro .other.cat { fill: #3ee0d0; }
+  #intro-pic { position: absolute; width: 190px; height: 190px; border-radius: 50%; object-fit: cover; border: 4px solid #ffb454;
+    box-shadow: 0 0 40px rgba(255, 180, 84, .55); transition: all 1.3s cubic-bezier(.6, 0, .3, 1); opacity: 0; transform: scale(.7); }
+  #intro-pic.cat { border-color: #3ee0d0; box-shadow: 0 0 40px rgba(62, 224, 208, .55); }
+  #intro-txt { position: absolute; bottom: 14%; left: 0; right: 0; text-align: center; color: #fff; font: 800 26px/1.3 system-ui, sans-serif;
+    padding: 0 24px; opacity: 0; transition: opacity .6s ease; text-shadow: 0 2px 12px rgba(0, 0, 0, .7); }
+  #intro-txt small { display: block; font-weight: 600; font-size: 17px; color: #c9d0e6; margin-top: 6px; }
+  #intro-skip { position: absolute; top: 16px; right: 16px; background: rgba(255, 255, 255, .1); color: #c9d0e6; border: 0; border-radius: 999px;
+    padding: 8px 14px; font: 600 14px system-ui, sans-serif; width: auto; margin: 0; cursor: pointer; }
+  .intro-glow { animation: introGlow 1.4s ease-in-out infinite; }
+  @keyframes introGlow { 0%, 100% { opacity: .45; } 50% { opacity: 1; } }
+</style>
+<script>
+(function () {
+  var f = (location.search.match(/[?&]friend=([^&]+)/) || [])[1];
+  if (!f) return;
+  f = decodeURIComponent(f).toLowerCase();
+  var sl = function (n) { return String(n || '').toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, ''); };
+  var pet = (window.ANIMALI || []).filter(function (a) { return sl(a.name) === f.split('-')[0]; })[0];
+  if (!pet || !pet.photo) return;
+  var cat = pet.species === 'cat';
+  var box = document.createElement('div'); box.id = 'intro';
+  box.innerHTML = '<svg aria-hidden="true"></svg><img id="intro-pic" alt=""><div id="intro-txt"></div><button id="intro-skip" type="button">Skip ›</button>';
+  document.body.appendChild(box);
+  document.documentElement.style.overflow = 'hidden';
+  var pic = document.getElementById('intro-pic'), txt = document.getElementById('intro-txt');
+  pic.src = 'map/' + pet.photo; if (cat) pic.classList.add('cat');
+  var ended = false;
+  function end() {
+    if (ended) return; ended = true;
+    box.style.opacity = '0'; document.documentElement.style.overflow = '';
+    setTimeout(function () { box.remove(); }, 750);
+  }
+  document.getElementById('intro-skip').onclick = end;
+  function say(html) { txt.style.opacity = 0; setTimeout(function () { txt.innerHTML = html; txt.style.opacity = 1; }, 300); }
+  function load(src) { return new Promise(function (ok, ko) { var s = document.createElement('script'); s.src = src; s.onload = ok; s.onerror = ko; document.head.appendChild(s); }); }
+  var name = String(pet.name).replace(/[<>&]/g, '');
+  // 1. la foto dell'animale
+  setTimeout(function () { pic.style.opacity = 1; pic.style.transform = 'scale(1)'; say(name + ' invited you 💛<small>to the Charlie &amp; Luna world map</small>'); }, 200);
+  Promise.all([load('map/vendor/d3.min.js').then(function () { return load('map/vendor/topojson-client.min.js'); }),
+               fetch('map/geo/mappa.json').then(function (r) { return r.json(); })])
+    .then(function (res) {
+      var topo = res[1], W = innerWidth, H = innerHeight;
+      var countries = topojson.feature(topo, topo.objects.countries).features;
+      var admin1 = topojson.feature(topo, topo.objects.admin1).features;
+      function featureOf(p) {
+        return admin1.filter(function (a) { return a.properties.iso === (p.country === 'Canada' ? 'CA' : p.country === 'Mexico' ? 'MX' : 'US') + '-' + p.state && p.country && /United States|Canada|Mexico/.test(p.country); })[0] ||
+          countries.filter(function (c) { return c.properties.nm === p.country || c.properties.iso2 === p.state; })[0];
+      }
+      var proj = d3.geoNaturalEarth1().fitExtent([[10, 10], [W - 10, H - 10]], { type: 'Sphere' });
+      var path = d3.geoPath(proj), svg = d3.select(box.querySelector('svg'));
+      var g = svg.append('g');
+      g.selectAll('path').data(countries).join('path').attr('class', 'land').attr('d', path);
+      (window.ANIMALI || []).forEach(function (a) {
+        if (a === pet) return; var ft = featureOf(a); if (!ft) return;
+        var xy = proj(d3.geoCentroid(ft)); if (!xy) return;
+        g.append('circle').attr('class', 'other' + (a.species === 'cat' ? ' cat' : '')).attr('r', 2.2)
+          .attr('cx', xy[0] + (Math.random() - .5) * 8).attr('cy', xy[1] + (Math.random() - .5) * 8);
+      });
+      var ft = featureOf(pet), xy = ft ? proj(d3.geoCentroid(ft)) : [W / 2, H / 2];
+      // zoom sulla zona dell'animale
+      var k = 2.6, tx = W / 2 - xy[0] * k, ty = H * .42 - xy[1] * k;
+      g.attr('transform', 'translate(' + tx + ',' + ty + ') scale(' + k + ')');
+      g.selectAll('.land').attr('stroke-width', .4 / k);
+      var sx = xy[0] * k + tx, sy = xy[1] * k + ty, col = cat ? '#3ee0d0' : '#ffb454';
+      // 2. la mappa compare, la foto vola sul suo posto e diventa un puntino
+      setTimeout(function () {
+        if (ended) return;
+        box.querySelector('svg').style.opacity = 1;
+        pic.style.left = (sx - 95) + 'px'; pic.style.top = (sy - 95) + 'px';
+        pic.style.transform = 'scale(.06)'; pic.style.opacity = 0;
+      }, 2300);
+      // 3. il puntino si accende
+      setTimeout(function () {
+        if (ended) return;
+        var dot = svg.append('g').attr('transform', 'translate(' + sx + ',' + sy + ')');
+        dot.append('circle').attr('r', 26).attr('fill', col).attr('opacity', .18).attr('class', 'intro-glow');
+        dot.append('circle').attr('r', 12).attr('fill', col).attr('opacity', .45).attr('class', 'intro-glow');
+        dot.append('circle').attr('r', 5).attr('fill', '#fff');
+        var where = pet.city || (ft && ft.properties.nm) || pet.country;
+        say(name + ' lights up ' + String(where).replace(/[<>&]/g, '') + ' ✨<small>Now it\'s your turn: add your pet!</small>');
+      }, 3500);
+      // 4. il modulo
+      setTimeout(end, 6600);
+    })
+    .catch(function () { setTimeout(end, 2500); });
+})();
+</script>
 <script>
   var ENDPOINT = "https://script.google.com/macros/s/AKfycbztIJ8PhMvOo8ut8ixW7R8aKZmnHq8RQ7Zx2meDkEifA50JAYRX-uaCCmUQkSv0ghEzWA/exec";
   var imageData = null;
