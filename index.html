@@ -268,7 +268,7 @@
           '1. Tap <b>Copy</b><br>2. Go to any of our videos<br>3. <b>Paste</b> the code as a comment<br><br>' +
           'It\'s how we know it\'s really you, so we never tag the wrong person \ud83d\udc3e<br>' +
           '<small>Screenshot this page so you don\'t lose your code.</small></div>' +
-          '<div class="step"><b>Invite your friends \ud83d\udc9b</b><br>Share ' + String(r.pet).replace(/[<>&]/g, '') + '\'s link: every friend who joins counts for our <b>Most popular</b> ranking!' +
+          '<div class="step"><b>Invite your friends \ud83d\udc9b</b><br>Share ' + String(r.pet).replace(/[<>&]/g, '') + '\'s link: every friend who joins counts for our <b>Most popular</b> ranking!<br>\ud83c\udfac Every 5 friends = a shout-out in one of our videos!' +
           '<button type="button" style="margin-top:12px" onclick="shareInvite(\'' + String(r.pet).toLowerCase().normalize('NFD').replace(/[^a-z0-9]/g, '') + '\', \'' + String(r.pet).replace(/[<>&'"\\]/g, '') + '\')">\ud83d\udce4 Share the invite link</button></div></div>';
       })
       .catch(function () { fail('Connection problem, please try again. If it keeps failing, open this page in your browser (tap \u22ef then Open in browser).'); });

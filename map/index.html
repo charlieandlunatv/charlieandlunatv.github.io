@@ -470,6 +470,8 @@
       .board .bar i { display: block; height: 100%; border-radius: 999px; background: linear-gradient(90deg, var(--amber-2), var(--amber)); }
       .board .scount { color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
       #popular { margin-bottom: 28px; }
+      #popular .shout { flex-basis: 100%; color: #ffd9a0; }
+      #popular .togo { display: block; font-size: .75rem; color: #ff9ccb; text-align: right; }
       .title-badge.friend { background: rgba(232, 74, 139, .16); color: #ff9ccb; border: 1px solid rgba(232, 74, 139, .6); }
       .invite-btn { margin-top: 8px; align-self: flex-start; background: none; border: 1px dashed rgba(255, 200, 110, .6);
         color: #ffd9a0; border-radius: 999px; padding: 5px 12px; font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; }
@@ -743,6 +745,7 @@
         <div class="section-head">
           <h2 id="popular-title">Most popular 💛</h2>
           <p>Pets who brought the most friends into the family. Share your pet's invite link: every friend who joins through it counts!</p>
+          <p class="shout">🎬 <strong>Every 5 friends = a shout-out in one of our videos!</strong></p>
         </div>
         <div class="board" id="popular-board"></div>
       </section>
@@ -1348,7 +1351,7 @@
           .sort(function (a, b) { return counts[b._slug] - counts[a._slug] || (a._seq || 0) - (b._seq || 0); });
         if (!ranked.length) {
           el.innerHTML = '<div class="board-empty"><span class="big">No invites yet 💛</span>' +
-            "The first pet to bring a friend into the family takes the #1 spot. Could it be yours?</div>";
+            "The first pet to bring a friend into the family takes the #1 spot. Every 5 friends earns a shout-out in our videos 🎬</div>";
           return;
         }
         var top = counts[ranked[0]._slug], medals = ["🥇", "🥈", "🥉"];
@@ -1357,7 +1360,8 @@
           return "<li><span class=\"rank\">" + (medals[i] || i + 1) + "</span>" +
             '<span class="sname">' + esc(d.name) + "</span>" +
             '<span class="bar" aria-hidden="true"><i style="width:' + Math.max(6, Math.round(n / top * 100)) + '%"></i></span>' +
-            '<span class="scount">' + n + (n === 1 ? " friend" : " friends") + "</span></li>";
+            '<span class="scount">' + n + (n === 1 ? " friend" : " friends") +
+              '<small class="togo">' + (n % 5 === 0 ? "🎬 shout-out earned!" : (5 - n % 5) + " to a shout-out") + "</small></span></li>";
         }).join("") + "</ol>";
       })();
 
