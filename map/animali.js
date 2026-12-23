@@ -193,5 +193,17 @@ window.ANIMALI = [
     "permission_to_repost": true,
     "invito": "maria-z9c8",
     "invitedBy": "snow-hw2t"
+  },
+  {
+    "owner": "imshaiii_m",
+    "species": "cat",
+    "name": "Nabi",
+    "city": "Taguig",
+    "state": "",
+    "country": "Philippines",
+    "photo": "assets/pets/nabi-9tm6-cat-nabi.jpg",
+    "timestamp": "2026-12-23T16:08:10Z",
+    "permission_to_repost": true,
+    "invito": "nabi-9tm6"
   }
 ];
