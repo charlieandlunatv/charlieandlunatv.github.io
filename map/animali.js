@@ -9,7 +9,8 @@ window.ANIMALI = [
     "photo": "assets/pets/caterinainsorrento-cat.jpg",
     "timestamp": "2026-12-19T22:12:52Z",
     "permission_to_repost": true,
-    "invito": "macchia-vkxl"
+    "invito": "macchia-vkxl",
+    "linkCon": "snow-hw2t"
   },
   {
     "owner": "_.2star.ry",

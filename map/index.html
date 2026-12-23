@@ -1384,13 +1384,17 @@
         var hit = SLUGS[k] || SLUGS[k.replace(/[^a-z0-9-]/g, "")] || SLUGS[k.replace(/[^a-z0-9]/g, "")] || null;
         return hit === pet ? null : hit;
       }
-      function inviteLink(pet) { return "https://charlieandlunatv.github.io/?friend=" + encodeURIComponent(pet._slug); }
+      // stessa famiglia, un solo link: "linkCon" = invito dell'animale principale (es. Macchia -> Snow); gli amici si sommano lì
+      function teamOf(pet) { return (pet && pet.linkCon && SLUGS[pet.linkCon]) || pet; }
+      function teamName(pet) { return [pet].concat(DOGS.filter(function (d) { return d !== pet && teamOf(d) === pet; })).map(function (d) { return d.name; }).join(" & "); }
+      function teamInviter(d) { var i = teamOf(inviterOf(d)); return i && i !== teamOf(d) ? i : null; }
+      function inviteLink(pet) { return "https://charlieandlunatv.github.io/?friend=" + encodeURIComponent(teamOf(pet)._slug); }
       function copyInvite(btn, slug, name) { shareInvite(slug, name || ""); }
       (function renderPopular() {
         var el = document.getElementById("popular-board");
         if (!el) return;
         var counts = {};
-        DOGS.forEach(function (d) { var inv = inviterOf(d); if (inv) counts[inv._slug] = (counts[inv._slug] || 0) + 1; });
+        DOGS.forEach(function (d) { var inv = teamInviter(d); if (inv) counts[inv._slug] = (counts[inv._slug] || 0) + 1; });
         var ranked = Object.keys(counts).map(function (k) { return SLUGS[k]; })
           .sort(function (a, b) { return counts[b._slug] - counts[a._slug] || (a._seq || 0) - (b._seq || 0); });
         function friendsTxt(n) { return n + (n === 1 ? " friend" : " friends"); }
@@ -1402,7 +1406,7 @@
           var d = ranked[i], n = d ? counts[d._slug] : 0;
           return '<li class="p' + (i + 1) + '"><div class="pic">' + (d ? pic(d) : '<span class="none" aria-hidden="true">🐾</span>') +
             '<span class="medal" aria-hidden="true">' + m + "</span></div>" +
-            '<span class="pname">' + (d ? esc(d.name) : "Your pet?") + "</span>" +
+            '<span class="pname">' + (d ? esc(teamName(d)) : "Your pet?") + "</span>" +
             '<span class="pcount">' + (d ? friendsTxt(n) : "Spot still free") + "</span>" + (d ? togo(n) : "") +
             '<div class="step-block">' + places[i] + "</div></li>";
         }).join("") + "</ol>";
@@ -1412,7 +1416,7 @@
           html += '<ol class="rest" start="4">' + rest.map(function (d, i) {
             var n = counts[d._slug];
             return '<li><span class="rank">' + (i + 4) + "</span>" + (d.photo ? pic(d) : "") +
-              '<span class="sname">' + esc(d.name) + "</span>" +
+              '<span class="sname">' + esc(teamName(d)) + "</span>" +
               '<span class="bar" aria-hidden="true"><i style="width:' + Math.max(6, Math.round(n / top * 100)) + '%"></i></span>' +
               '<span class="scount">' + friendsTxt(n) + togo(n) + "</span></li>";
           }).join("") + "</ol>";
@@ -1421,13 +1425,13 @@
       })();
 
       /* ---------- Il mio animale (barra fissa) + Find my pet ---------- */
-      function friendsOf(pet) { return DOGS.filter(function (d) { var i = inviterOf(d); return i === pet; }).length; }
+      function friendsOf(pet) { var t = teamOf(pet); return DOGS.filter(function (d) { return teamInviter(d) === t; }).length; }
       function mineHtml(d, extra) {
         var n = friendsOf(d), left = 5 - n % 5;
         return (d.photo ? '<img src="' + esc(d.photo) + '" alt="">' : "") +
           '<div class="grow"><b>' + esc(d.name) + "</b>" + (extra || "") +
           "<small>" + n + (n === 1 ? " friend" : " friends") + " · " + left + " more for a shout-out in our videos 🎬</small></div>" +
-          '<button type="button" onclick="copyInvite(this, \'' + esc(d._slug) + '\', \'' + esc(d.name).replace(/'/g, "") + '\')">📤 Share</button>';
+          '<button type="button" onclick="copyInvite(this, \'' + esc(teamOf(d)._slug) + '\', \'' + esc(d.name).replace(/'/g, "") + '\')">📤 Share</button>';
       }
       (function () {
         var bar = document.getElementById("mybar"), mine = null;
@@ -1541,7 +1545,7 @@
                 encodeURIComponent(handle) + '/" target="_blank" rel="noopener">' +
                 IG_SVG + "@" + esc(handle) + "</a>"
               : "") +
-            '<button type="button" class="invite-btn" onclick="copyInvite(this, \'' + esc(dog._slug) + '\', \'' + esc(dog.name).replace(/'/g, "") + '\')">📤 Share ' + esc(dog.name) + "'s invite link</button>" +
+            '<button type="button" class="invite-btn" onclick="copyInvite(this, \'' + esc(teamOf(dog)._slug) + '\', \'' + esc(dog.name).replace(/'/g, "") + '\')">📤 Share ' + esc(dog.name) + "'s invite link</button>" +
           "</div></article>";
       }
 
