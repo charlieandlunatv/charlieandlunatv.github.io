@@ -230,5 +230,17 @@ window.ANIMALI = [
     "timestamp": "2026-12-23T16:55:13Z",
     "permission_to_repost": true,
     "invito": "pluto-x3e6"
+  },
+  {
+    "owner": "hanji5031",
+    "species": "dog",
+    "name": "Panda",
+    "city": "",
+    "state": "",
+    "country": "India",
+    "photo": "assets/pets/panda-svwr-dog-panda.jpg",
+    "timestamp": "2026-12-23T20:59:19Z",
+    "permission_to_repost": true,
+    "invito": "panda-svwr"
   }
 ];
