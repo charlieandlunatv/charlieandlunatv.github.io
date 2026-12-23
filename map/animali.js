@@ -179,5 +179,18 @@ window.ANIMALI = [
     "timestamp": "2026-12-23T12:26:52Z",
     "permission_to_repost": true,
     "invito": "moshimoshi-amaz"
+  },
+  {
+    "owner": "",
+    "species": "cat",
+    "name": "Maria",
+    "city": "Manila",
+    "state": "",
+    "country": "Philippines",
+    "photo": "assets/pets/maria-z9c8-cat-maria.jpg",
+    "timestamp": "2026-12-23T12:47:09Z",
+    "permission_to_repost": true,
+    "invito": "maria-z9c8",
+    "invitedBy": "snow-hw2t"
   }
 ];
