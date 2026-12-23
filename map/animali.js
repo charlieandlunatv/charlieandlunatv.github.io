@@ -178,7 +178,8 @@ window.ANIMALI = [
     "photo": "assets/pets/moshimos-amaz-cat-moshimoshi.jpg",
     "timestamp": "2026-12-23T12:26:52Z",
     "permission_to_repost": true,
-    "invito": "moshimoshi-amaz"
+    "invito": "moshimoshi-amaz",
+    "invitedBy": "macchia-vkxl"
   },
   {
     "owner": "",
