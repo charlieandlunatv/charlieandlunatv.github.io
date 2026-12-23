@@ -245,3 +245,4 @@ window.ANIMALI = [
     "invito": "panda-svwr"
   }
 ];
+window.MENZIONI = [];
