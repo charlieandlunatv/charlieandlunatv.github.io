@@ -207,7 +207,7 @@ window.ANIMALI = [
     "invito": "nabi-9tm6"
   },
   {
-    "owner": "",
+    "owner": "joshuaaustria_",
     "species": "cat",
     "name": "Maple",
     "city": "Manila",
