@@ -182,7 +182,7 @@ window.ANIMALI = [
     "invitedBy": "macchia-vkxl"
   },
   {
-    "owner": "",
+    "owner": "lavieestbelle_sixteen",
     "species": "cat",
     "name": "Maria",
     "city": "Manila",
