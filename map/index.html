@@ -485,6 +485,26 @@
       .fp-row { display: flex; align-items: center; gap: 10px; padding: 8px 4px; border-bottom: 1px solid var(--line); }
       .fp-row img { width: 38px; height: 38px; border-radius: 50%; object-fit: cover; }
       .fp-row .grow { flex: 1; } .fp-row small { display: block; color: var(--muted); }
+      .podium { display: grid; grid-template-columns: 1fr 1.2fr 1fr; align-items: end; gap: 10px; margin: 0; padding: 20px 0 0; list-style: none; }
+      .podium li { display: flex; flex-direction: column; align-items: center; min-width: 0; padding: 0; border: 0; text-align: center; gap: 0; }
+      .podium .p1 { order: 2; } .podium .p2 { order: 1; } .podium .p3 { order: 3; }
+      .podium .pic { position: relative; width: 84px; height: 84px; margin-bottom: 22px; }
+      .podium .p1 .pic { width: 118px; height: 118px; }
+      .podium .pic img, .podium .pic .none { width: 100%; height: 100%; border-radius: 50%; object-fit: cover; display: block; border: 3px solid var(--medal); }
+      .podium .pic .none { display: grid; place-items: center; border-style: dashed; background: var(--panel-2); font-size: 1.8rem; opacity: .75; }
+      .podium .p1 .pic img { box-shadow: 0 0 28px rgba(255, 196, 72, .45); }
+      .podium .medal { position: absolute; left: 50%; bottom: -20px; transform: translateX(-50%); font-size: 1.6rem; line-height: 1; }
+      .podium .p1 { --medal: #ffc448; } .podium .p2 { --medal: #cfd8e3; } .podium .p3 { --medal: #d08b52; }
+      .podium .pname { font-weight: 700; max-width: 100%; overflow-wrap: anywhere; line-height: 1.2;
+        display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+      .podium .p1 .pname { font-size: 1.15rem; }
+      .podium .pcount { color: var(--muted); font-size: .88rem; }
+      #popular .podium .togo { text-align: center; }
+      .podium .step-block { width: 100%; margin-top: 10px; padding-top: 8px; border-radius: 12px 12px 0 0; border-top: 3px solid var(--medal); background: var(--panel-2);
+        font-family: "DM Serif Display", Georgia, serif; font-size: 1.3rem; color: var(--medal); height: 44px; }
+      .podium .p1 .step-block { height: 108px; font-size: 1.7rem; } .podium .p2 .step-block { height: 62px; }
+      #popular .board { padding-bottom: 0; } #popular .board .rest { border-top: 1px solid var(--line); }
+      #popular .rest img { width: 40px; height: 40px; border-radius: 50%; object-fit: cover; flex: none; }
       #popular .shout { flex-basis: 100%; color: #ffd9a0; }
       #popular .togo { display: block; font-size: .75rem; color: #ff9ccb; text-align: right; }
       .title-badge.friend { background: rgba(232, 74, 139, .16); color: #ff9ccb; border: 1px solid rgba(232, 74, 139, .6); }
@@ -1373,20 +1393,31 @@
         DOGS.forEach(function (d) { var inv = inviterOf(d); if (inv) counts[inv._slug] = (counts[inv._slug] || 0) + 1; });
         var ranked = Object.keys(counts).map(function (k) { return SLUGS[k]; })
           .sort(function (a, b) { return counts[b._slug] - counts[a._slug] || (a._seq || 0) - (b._seq || 0); });
-        if (!ranked.length) {
-          el.innerHTML = '<div class="board-empty"><span class="big">No invites yet 💛</span>' +
-            "The first pet to bring a friend into the family takes the #1 spot. Every 5 friends earns a shout-out in our videos 🎬</div>";
-          return;
-        }
-        var top = counts[ranked[0]._slug], medals = ["🥇", "🥈", "🥉"];
-        el.innerHTML = "<ol>" + ranked.slice(0, 10).map(function (d, i) {
-          var n = counts[d._slug];
-          return "<li><span class=\"rank\">" + (medals[i] || i + 1) + "</span>" +
-            '<span class="sname">' + esc(d.name) + "</span>" +
-            '<span class="bar" aria-hidden="true"><i style="width:' + Math.max(6, Math.round(n / top * 100)) + '%"></i></span>' +
-            '<span class="scount">' + n + (n === 1 ? " friend" : " friends") +
-              '<small class="togo">' + (n % 5 === 0 ? "🎬 shout-out earned!" : (5 - n % 5) + " to a shout-out") + "</small></span></li>";
+        function friendsTxt(n) { return n + (n === 1 ? " friend" : " friends"); }
+        function togo(n) { return '<small class="togo">' + (n % 5 === 0 ? "🎬 shout-out earned!" : (5 - n % 5) + " to a shout-out") + "</small>"; }
+        function pic(d) { return d.photo ? '<img src="' + esc(d.photo) + '" alt="' + esc(d.name) + '" loading="lazy">' : '<span class="none" aria-hidden="true">🐾</span>'; }
+        var medals = ["🥇", "🥈", "🥉"], places = ["1st", "2nd", "3rd"];
+        // podio: sempre 3 gradini; quelli ancora liberi invitano a prendersi il posto
+        var html = '<ol class="podium">' + medals.map(function (m, i) {
+          var d = ranked[i], n = d ? counts[d._slug] : 0;
+          return '<li class="p' + (i + 1) + '"><div class="pic">' + (d ? pic(d) : '<span class="none" aria-hidden="true">🐾</span>') +
+            '<span class="medal" aria-hidden="true">' + m + "</span></div>" +
+            '<span class="pname">' + (d ? esc(d.name) : "Your pet?") + "</span>" +
+            '<span class="pcount">' + (d ? friendsTxt(n) : "Spot still free") + "</span>" + (d ? togo(n) : "") +
+            '<div class="step-block">' + places[i] + "</div></li>";
         }).join("") + "</ol>";
+        var rest = ranked.slice(3, 10);
+        if (rest.length) {
+          var top = counts[ranked[0]._slug];
+          html += '<ol class="rest" start="4">' + rest.map(function (d, i) {
+            var n = counts[d._slug];
+            return '<li><span class="rank">' + (i + 4) + "</span>" + (d.photo ? pic(d) : "") +
+              '<span class="sname">' + esc(d.name) + "</span>" +
+              '<span class="bar" aria-hidden="true"><i style="width:' + Math.max(6, Math.round(n / top * 100)) + '%"></i></span>' +
+              '<span class="scount">' + friendsTxt(n) + togo(n) + "</span></li>";
+          }).join("") + "</ol>";
+        }
+        el.innerHTML = html;
       })();
 
       /* ---------- Il mio animale (barra fissa) + Find my pet ---------- */
