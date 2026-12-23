@@ -243,6 +243,18 @@ window.ANIMALI = [
     "timestamp": "2026-12-23T20:59:19Z",
     "permission_to_repost": true,
     "invito": "panda-svwr"
+  },
+  {
+    "owner": "salehali.sh",
+    "species": "dog",
+    "name": "Otto",
+    "city": "Ras Al Khaimah",
+    "state": "",
+    "country": "United Arab Emirates",
+    "photo": "assets/pets/otto-cfzz-dog-otto.jpg",
+    "timestamp": "2026-12-23T21:51:27Z",
+    "permission_to_repost": true,
+    "invito": "otto-cfzz"
   }
 ];
 window.MENZIONI = [];
