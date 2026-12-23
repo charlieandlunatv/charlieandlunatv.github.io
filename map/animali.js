@@ -204,7 +204,8 @@ window.ANIMALI = [
     "photo": "assets/pets/nabi-9tm6-cat-nabi.jpg",
     "timestamp": "2026-12-23T16:08:10Z",
     "permission_to_repost": true,
-    "invito": "nabi-9tm6"
+    "invito": "nabi-9tm6",
+    "invitedBy": "snow-hw2t"
   },
   {
     "owner": "joshuaaustria_",
