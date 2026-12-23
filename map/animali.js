@@ -205,5 +205,17 @@ window.ANIMALI = [
     "timestamp": "2026-12-23T16:08:10Z",
     "permission_to_repost": true,
     "invito": "nabi-9tm6"
+  },
+  {
+    "owner": "",
+    "species": "cat",
+    "name": "Maple",
+    "city": "Manila",
+    "state": "",
+    "country": "Philippines",
+    "photo": "assets/pets/maple-6tsu-cat-maple.jpg",
+    "timestamp": "2026-12-23T16:23:23Z",
+    "permission_to_repost": true,
+    "invito": "maple-6tsu"
   }
 ];
