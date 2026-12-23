@@ -154,5 +154,30 @@ window.ANIMALI = [
     "timestamp": "2026-12-21T22:02:43Z",
     "permission_to_repost": true,
     "invito": "astro-z7mj"
+  },
+  {
+    "owner": "",
+    "species": "cat",
+    "name": "Moshi",
+    "city": "Manila",
+    "state": "",
+    "country": "Philippines",
+    "photo": "assets/pets/moshi-st59-cat-moshi.jpg",
+    "timestamp": "2026-12-23T12:23:58Z",
+    "permission_to_repost": true,
+    "invito": "moshi-st59",
+    "invitedBy": "snow-hw2t"
+  },
+  {
+    "owner": "argenrivas",
+    "species": "cat",
+    "name": "Moshi moshi",
+    "city": "Manila",
+    "state": "",
+    "country": "Philippines",
+    "photo": "assets/pets/moshimos-amaz-cat-moshimoshi.jpg",
+    "timestamp": "2026-12-23T12:26:52Z",
+    "permission_to_repost": true,
+    "invito": "moshimoshi-amaz"
   }
 ];
