@@ -217,5 +217,17 @@ window.ANIMALI = [
     "timestamp": "2026-12-23T16:23:23Z",
     "permission_to_repost": true,
     "invito": "maple-6tsu"
+  },
+  {
+    "owner": "",
+    "species": "cat",
+    "name": "Pluto",
+    "city": "Sorrento",
+    "state": "",
+    "country": "Italy",
+    "photo": "assets/pets/pluto-x3e6-cat-pluto.jpg",
+    "timestamp": "2026-12-23T16:55:13Z",
+    "permission_to_repost": true,
+    "invito": "pluto-x3e6"
   }
 ];
