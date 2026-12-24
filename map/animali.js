@@ -255,6 +255,18 @@ window.ANIMALI = [
     "timestamp": "2026-12-23T21:51:27Z",
     "permission_to_repost": true,
     "invito": "otto-cfzz"
+  },
+  {
+    "owner": "yomum5832",
+    "species": "dog",
+    "name": "Miss",
+    "city": "Papakura",
+    "state": "NZ",
+    "country": "New Zealand",
+    "photo": "assets/pets/miss-mybc-dog-miss.jpg",
+    "timestamp": "2026-12-24T00:14:24Z",
+    "permission_to_repost": true,
+    "invito": "miss-mybc"
   }
 ];
 window.MENZIONI = [];
