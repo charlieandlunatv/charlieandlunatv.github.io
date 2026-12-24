@@ -36,6 +36,12 @@
     <label>Photo of your dog or cat</label>
     <div class="photo" id="drop" onclick="document.getElementById('file').click()">Tap to choose a photo</div>
     <input type="file" id="file" accept="image/*" hidden onchange="pick(this.files[0])">
+    <!-- Solo Android: dentro Instagram il menu di scelta lo decide l'app e spesso manca la Galleria -->
+    <div id="noGallery" hidden style="margin-top:10px;font-size:14px;color:#b8c4d4;text-align:center">
+      <b style="color:#ffcf8a">Don't see your Gallery?</b>
+      <a id="openChrome" style="display:none;margin:8px 0;padding:12px;border-radius:999px;border:1px solid #ffb454;color:#ffb454;font-weight:700;text-decoration:none">Open this page in Chrome</a>
+      <div>Or choose <b>Files</b>, tap <b>&#9776;</b> at the top, then <b>Images</b> or <b>Gallery</b>.</div>
+    </div>
     <label for="pet">Pet's name</label>
     <input type="text" id="pet" maxlength="40" placeholder="e.g. Luna" required>
     <label for="country">Country</label>
@@ -175,6 +181,20 @@
     b.textContent = '\ud83d\udc9b ' + nice + ' invited you to the family! Add your pet below \ud83d\udc3e';
     window.FRIEND_SLUG = f;
   })();
+  (function () {
+    var ua = navigator.userAgent;
+    if (!/Android/i.test(ua)) return;
+    document.getElementById('noGallery').hidden = false;
+    if (!/Instagram|FBAN|FBAV|FB_IAB|; wv\)/i.test(ua)) return;
+    // invito e ?web=1 vanno nel link: Chrome non vede i dati salvati dentro Instagram
+    var q = [];
+    if (window.FRIEND_SLUG) q.push('friend=' + encodeURIComponent(window.FRIEND_SLUG));
+    if (WEB) q.push('web=1');
+    var page = location.host + location.pathname + (q.length ? '?' + q.join('&') : '');
+    var a = document.getElementById('openChrome');
+    a.href = 'intent://' + page + '#Intent;scheme=https;package=com.android.chrome;S.browser_fallback_url=' + encodeURIComponent('https://' + page) + ';end';
+    a.style.display = 'block';
+  })();
   function pick(file) {
     if (!file) return;
     var img = new Image(), url = URL.createObjectURL(file);
@@ -186,6 +206,7 @@
       imageData = c.toDataURL('image/jpeg', 0.85);
       document.getElementById('drop').innerHTML = '<img src="' + imageData + '" alt="">';
       URL.revokeObjectURL(url);
+      document.getElementById('noGallery').hidden = true;
     };
     img.onerror = function () {
       // alcuni browser (es. dentro Instagram su Android) non leggono le foto HEIC: riprova con createImageBitmap
