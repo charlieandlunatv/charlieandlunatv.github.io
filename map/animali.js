@@ -292,6 +292,19 @@ window.ANIMALI = [
     "timestamp": "2026-12-25T20:44:38Z",
     "permission_to_repost": true,
     "invito": "athena-3swc"
+  },
+  {
+    "owner": "weedchso",
+    "species": "cat",
+    "name": "Miso",
+    "city": "",
+    "state": "TX",
+    "country": "United States",
+    "photo": "assets/pets/miso-59ve-cat-miso.jpg",
+    "timestamp": "2026-12-25T22:39:04Z",
+    "permission_to_repost": true,
+    "invito": "miso-59ve",
+    "invitedBy": "athena-3swc"
   }
 ];
 window.MENZIONI = [{"invito": null, "amici": 5, "video": null}];
