@@ -282,7 +282,7 @@ window.ANIMALI = [
     "invitedBy": "macchia-vkxl"
   },
   {
-    "owner": "",
+    "owner": "bunni.stxr",
     "species": "dog",
     "name": "Athena",
     "city": "",
