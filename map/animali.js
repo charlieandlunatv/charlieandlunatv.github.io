@@ -267,6 +267,19 @@ window.ANIMALI = [
     "timestamp": "2026-12-24T00:14:24Z",
     "permission_to_repost": true,
     "invito": "miss-mybc"
+  },
+  {
+    "owner": "",
+    "species": "cat",
+    "name": "Wawa Grie",
+    "city": "",
+    "state": "",
+    "country": "Philippines",
+    "photo": "assets/pets/wawagrie-kl65-cat-wawagrie.jpg",
+    "timestamp": "2026-12-25T14:18:02Z",
+    "permission_to_repost": true,
+    "invito": "wawagrie-kl65",
+    "invitedBy": "macchia-vkxl"
   }
 ];
-window.MENZIONI = [];
+window.MENZIONI = [{"invito": null, "amici": 5, "video": null}];
