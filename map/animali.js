@@ -280,6 +280,18 @@ window.ANIMALI = [
     "permission_to_repost": true,
     "invito": "wawagrie-kl65",
     "invitedBy": "macchia-vkxl"
+  },
+  {
+    "owner": "",
+    "species": "dog",
+    "name": "Athena",
+    "city": "",
+    "state": "TX",
+    "country": "United States",
+    "photo": "assets/pets/athena-3swc-dog-athena.jpg",
+    "timestamp": "2026-12-25T20:44:38Z",
+    "permission_to_repost": true,
+    "invito": "athena-3swc"
   }
 ];
 window.MENZIONI = [{"invito": null, "amici": 5, "video": null}];
