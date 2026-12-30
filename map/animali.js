@@ -341,7 +341,8 @@ window.ANIMALI = [
     "photo": "assets/pets/milkyboy-jza6-cat-milkyboy.jpg",
     "timestamp": "2026-12-30T00:52:48Z",
     "permission_to_repost": true,
-    "invito": "milkyboy-jza6"
+    "invito": "milkyboy-jza6",
+    "invitedBy": "macchia-vkxl"
   }
 ];
 window.MENZIONI = [{"invito": null, "amici": 5, "video": null}];
