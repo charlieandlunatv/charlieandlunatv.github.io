@@ -343,6 +343,19 @@ window.ANIMALI = [
     "permission_to_repost": true,
     "invito": "milkyboy-jza6",
     "invitedBy": "macchia-vkxl"
+  },
+  {
+    "owner": "",
+    "species": "cat",
+    "name": "Lala",
+    "city": "San Fernando",
+    "state": "",
+    "country": "Philippines",
+    "photo": "assets/pets/lala-jetp-cat-lala.jpg",
+    "timestamp": "2026-12-30T02:46:59Z",
+    "permission_to_repost": true,
+    "invito": "lala-jetp",
+    "invitedBy": "macchia-vkxl"
   }
 ];
 window.MENZIONI = [{"invito": null, "amici": 5, "video": null}];
