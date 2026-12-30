@@ -330,6 +330,18 @@ window.ANIMALI = [
     "permission_to_repost": true,
     "invito": "menchi-dx5y",
     "invitedBy": "macchia-vkxl"
+  },
+  {
+    "owner": "",
+    "species": "cat",
+    "name": "Milky Boy",
+    "city": "San Fernando",
+    "state": "",
+    "country": "Philippines",
+    "photo": "assets/pets/milkyboy-jza6-cat-milkyboy.jpg",
+    "timestamp": "2026-12-30T00:52:48Z",
+    "permission_to_repost": true,
+    "invito": "milkyboy-jza6"
   }
 ];
 window.MENZIONI = [{"invito": null, "amici": 5, "video": null}];
