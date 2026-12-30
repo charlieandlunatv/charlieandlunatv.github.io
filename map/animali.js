@@ -305,6 +305,31 @@ window.ANIMALI = [
     "permission_to_repost": true,
     "invito": "miso-59ve",
     "invitedBy": "athena-3swc"
+  },
+  {
+    "owner": "",
+    "species": "cat",
+    "name": "Mr. Snuffles",
+    "city": "Great Falls",
+    "state": "MT",
+    "country": "United States",
+    "photo": "assets/pets/mrsnuffles-dpxt-cat-mrsnuffles.jpg",
+    "timestamp": "2026-12-29T23:48:12Z",
+    "permission_to_repost": true,
+    "invito": "mrsnuffles-dpxt"
+  },
+  {
+    "owner": "",
+    "species": "cat",
+    "name": "Menchi",
+    "city": "Tacloban City",
+    "state": "",
+    "country": "Philippines",
+    "photo": "assets/pets/menchi-dx5y-cat-menchi.jpg",
+    "timestamp": "2026-12-30T00:01:07Z",
+    "permission_to_repost": true,
+    "invito": "menchi-dx5y",
+    "invitedBy": "macchia-vkxl"
   }
 ];
 window.MENZIONI = [{"invito": null, "amici": 5, "video": null}];
