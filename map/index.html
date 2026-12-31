@@ -519,6 +519,8 @@
         display: grid; place-items: center; background: rgba(10, 14, 28, .72); color: #fff; font-size: 1.05rem; padding-left: 3px; box-sizing: border-box; }
       .shouts .soon .cov { border-style: dashed; } .shouts .soon .cov img { opacity: .55; }
       .shouts .tagline { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 4px 6px; border-radius: 8px; background: rgba(10, 14, 28, .82); color: #ffd9a0; font-size: .74rem; font-weight: 700; text-align: center; }
+      .shouts .tagline.date { background: #ffc448; color: #2a1a00; line-height: 1.2; } .shouts .tagline.date small { display: block; color: #2a1a00; font-size: .72rem; } .shouts .tagline.date strong { display: block; font-size: 1.15rem; }
+      #popular .togo.out { color: #ffc448; font-weight: 700; }
       .shouts .card b { display: block; margin-top: 8px; line-height: 1.2; overflow-wrap: anywhere; } .shouts .card small { color: var(--muted); }
       .shouts .steps { display: flex; gap: 5px; margin-top: 6px; } .shouts .steps i { flex: 1; height: 6px; border-radius: 3px; background: var(--line); } .shouts .steps i.on { background: #ffc448; }
       .shouts button.card { width: 100%; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
@@ -1424,6 +1426,12 @@
         var ranked = Object.keys(counts).map(function (k) { return SLUGS[k]; })
           .sort(function (a, b) { return counts[b._slug] - counts[a._slug] || (a._seq || 0) - (b._seq || 0); });
         function friendsTxt(n) { return n + (n === 1 ? " friend" : " friends"); }
+        function dayOf(iso) { return new Date(iso).toLocaleDateString("en-US", { month: "short", day: "numeric" }); }
+        // Data del video regalo anche sul podio (Silvio, 31/12/2026)
+        function outOn(d) {
+          var m = (window.MENZIONI || []).filter(function (x) { return x.invito === d._slug && x.video && Date.parse(x.video.esce) > Date.now(); })[0];
+          return m ? '<small class="togo out">🎬 Video out ' + esc(dayOf(m.video.esce)) + "</small>" : "";
+        }
         function togo(n) { return '<small class="togo">' + (n % 5 === 0 ? "🎬 shout-out earned!" : (5 - n % 5) + " to a shout-out") + "</small>"; }
         function pic(d) { return d.photo ? '<img src="' + esc(d.photo) + '" alt="' + esc(d.name) + '" loading="lazy">' : '<span class="none" aria-hidden="true">🐾</span>'; }
         var medals = ["🥇", "🥈", "🥉"], places = ["1st", "2nd", "3rd"];
@@ -1433,7 +1441,7 @@
           return '<li class="p' + (i + 1) + '"><div class="pic">' + (d ? pic(d) : '<span class="none" aria-hidden="true">🐾</span>') +
             '<span class="medal" aria-hidden="true">' + m + "</span></div>" +
             '<span class="pname">' + (d ? esc(teamName(d)) : "Your pet?") + "</span>" + (d ? goldPaw(d) : "") +
-            '<span class="pcount">' + (d ? friendsTxt(n) : "Spot still free") + "</span>" + (d ? togo(n) : "") +
+            '<span class="pcount">' + (d ? friendsTxt(n) : "Spot still free") + "</span>" + (d ? (n % 5 || !outOn(d) ? togo(n) : "") + outOn(d) : "") +
             '<div class="step-block">' + places[i] + "</div></li>";
         }).join("") + "</ol>";
         var rest = ranked.slice(3, 10);
@@ -1444,7 +1452,7 @@
             return '<li><span class="rank">' + (i + 4) + "</span>" + (d.photo ? pic(d) : "") +
               '<span class="sname">' + esc(teamName(d)) + "</span>" +
               '<span class="bar" aria-hidden="true"><i style="width:' + Math.max(6, Math.round(n / top * 100)) + '%"></i></span>' +
-              '<span class="scount">' + friendsTxt(n) + togo(n) + "</span></li>";
+              '<span class="scount">' + friendsTxt(n) + (n % 5 || !outOn(d) ? togo(n) : "") + outOn(d) + "</span></li>";
           }).join("") + "</ol>";
         }
         el.innerHTML = html;
@@ -1454,7 +1462,10 @@
         // video: { file, cover, titolo, url } = già uscito, si guarda qui dentro; { esce: ISO } = non ancora uscito
         var done = "", MEN = window.MENZIONI || [];
         function crew(m) { return DOGS.filter(function (x) { var t = teamInviter(x); return t && t === teamOf(SLUGS[m.invito]); }).map(function (x) { return x.name; }); }
-        var cards = MEN.map(function (m, i) {
+        var cards = MEN.map(function (m, i) { return [m, i]; }).sort(function (a, b) {
+          function t(x) { return Date.parse((x[0].video || {}).esce) || Infinity; } var x = t(a), y = t(b); return x === y ? a[1] - b[1] : x - y;
+        }).map(function (z) {
+          var m = z[0], i = z[1];
           var d = SLUGS[m.invito]; if (!d) return "";
           var v = m.video || {}, link = /^https:\/\/www\.instagram\.com\//.test(v.url || ""), im = v.cover || d.photo;
           var cov = '<div class="cov">' + (im ? '<img src="' + esc(im) + '" alt="" loading="lazy">' : ""), tail = "<b>" + esc(teamName(d)) + "</b><small>" + friendsTxt(m.amici) + " on the map</small>";
@@ -1463,8 +1474,8 @@
             done += "<li>" + open + cov + '<span class="play" aria-hidden="true">▶</span></div>' + tail + (v.file ? "</button>" : "</a>") + "</li>";
             return "";
           }
-          var when = v.esce && !isNaN(Date.parse(v.esce)) ? "Premieres " + new Date(v.esce).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "Video coming soon";
-          return '<li class="soon"><div class="card">' + cov + '<span class="tagline">' + when + "</span></div>" + tail + "</div></li>";
+          var when = v.esce && !isNaN(Date.parse(v.esce)) ? (Date.parse(v.esce) > Date.now() ? "<small>Video out</small><strong>" + esc(dayOf(v.esce)) + "</strong><small>" + esc(new Date(v.esce).toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" })) + " your time</small>" : "<strong>Out today!</strong>") : "Video coming soon";
+          return '<li class="soon"><div class="card">' + cov + '<span class="tagline' + (v.esce ? " date" : "") + '">' + when + "</span></div>" + tail + "</div></li>";
         }).join("");
         box.onclick = function (ev) {
           var b = ev.target.closest("[data-shout]"); if (b) return openShout(MEN[+b.getAttribute("data-shout")], b);
