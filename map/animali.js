@@ -405,6 +405,45 @@ window.ANIMALI = [
     "permission_to_repost": true,
     "invito": "bear-fg6w",
     "invitedBy": "trouble-9ues"
+  },
+  {
+    "owner": "",
+    "species": "dog",
+    "name": "Honeybear",
+    "city": "Bay Shore",
+    "state": "NY",
+    "country": "United States",
+    "photo": "assets/pets/honeybea-slrt-dog-honeybear.jpg",
+    "timestamp": "2026-12-31T03:55:00Z",
+    "permission_to_repost": true,
+    "invito": "honeybear-slrt",
+    "invitedBy": "trouble-9ues"
+  },
+  {
+    "owner": "",
+    "species": "dog",
+    "name": "Teddybear",
+    "city": "Bay Shore",
+    "state": "NY",
+    "country": "United States",
+    "photo": "assets/pets/teddybea-wjeq-dog-teddybear.jpg",
+    "timestamp": "2026-12-31T03:56:42Z",
+    "permission_to_repost": true,
+    "invito": "teddybear-wjeq",
+    "invitedBy": "trouble-9ues"
+  },
+  {
+    "owner": "",
+    "species": "cat",
+    "name": "Aiko",
+    "city": "Copiague",
+    "state": "NY",
+    "country": "United States",
+    "photo": "assets/pets/aiko-xqee-cat-aiko.jpg",
+    "timestamp": "2026-12-31T04:24:17Z",
+    "permission_to_repost": true,
+    "invito": "aiko-xqee",
+    "invitedBy": "trouble-9ues"
   }
 ];
 window.MENZIONI = [{"invito": null, "amici": 5, "video": null}];
