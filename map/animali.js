@@ -446,7 +446,7 @@ window.ANIMALI = [
     "invitedBy": "trouble-9ues"
   },
   {
-    "owner": "",
+    "owner": "koriandr27",
     "species": "cat",
     "name": "Ms Depot",
     "city": "Fayetteville",
@@ -471,4 +471,4 @@ window.ANIMALI = [
     "invito": "girl-t25y"
   }
 ];
-window.MENZIONI = [{"invito": null, "amici": 5, "video": null}];
+window.MENZIONI = [{"invito": null, "amici": 5, "video": null}, {"invito": null, "amici": 5, "video": null}];
