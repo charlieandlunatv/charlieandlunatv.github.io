@@ -444,6 +444,31 @@ window.ANIMALI = [
     "permission_to_repost": true,
     "invito": "aiko-xqee",
     "invitedBy": "trouble-9ues"
+  },
+  {
+    "owner": "",
+    "species": "cat",
+    "name": "Ms Depot",
+    "city": "Fayetteville",
+    "state": "NC",
+    "country": "United States",
+    "photo": "assets/pets/msdepot-6jqm-cat-msdepot.jpg",
+    "timestamp": "2026-12-31T07:41:51Z",
+    "permission_to_repost": true,
+    "invito": "msdepot-6jqm",
+    "invitedBy": "trouble-9ues"
+  },
+  {
+    "owner": "yomum5832",
+    "species": "dog",
+    "name": "Girl",
+    "city": "Papakura",
+    "state": "NZ",
+    "country": "New Zealand",
+    "photo": "assets/pets/girl-t25y-dog-girl.jpg",
+    "timestamp": "2026-12-31T08:15:50Z",
+    "permission_to_repost": true,
+    "invito": "girl-t25y"
   }
 ];
 window.MENZIONI = [{"invito": null, "amici": 5, "video": null}];
