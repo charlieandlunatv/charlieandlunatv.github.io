@@ -392,6 +392,19 @@ window.ANIMALI = [
     "timestamp": "2026-12-31T02:26:09Z",
     "permission_to_repost": true,
     "invito": "icecube-6mad"
+  },
+  {
+    "owner": "firefly_2.0",
+    "species": "dog",
+    "name": "Bear",
+    "city": "Bay Shore",
+    "state": "NY",
+    "country": "United States",
+    "photo": "assets/pets/bear-fg6w-dog-bear.jpg",
+    "timestamp": "2026-12-31T03:27:48Z",
+    "permission_to_repost": true,
+    "invito": "bear-fg6w",
+    "invitedBy": "trouble-9ues"
   }
 ];
 window.MENZIONI = [{"invito": null, "amici": 5, "video": null}];
