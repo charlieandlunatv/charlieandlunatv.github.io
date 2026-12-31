@@ -356,6 +356,42 @@ window.ANIMALI = [
     "permission_to_repost": true,
     "invito": "lala-jetp",
     "invitedBy": "macchia-vkxl"
+  },
+  {
+    "owner": "",
+    "species": "cat",
+    "name": "Trouble",
+    "city": "",
+    "state": "NY",
+    "country": "United States",
+    "photo": "assets/pets/trouble-9ues-cat-trouble.jpg",
+    "timestamp": "2026-12-31T02:24:26Z",
+    "permission_to_repost": true,
+    "invito": "trouble-9ues"
+  },
+  {
+    "owner": "",
+    "species": "cat",
+    "name": "Hercules",
+    "city": "",
+    "state": "NY",
+    "country": "United States",
+    "photo": "assets/pets/hercules-ht57-cat-hercules.jpg",
+    "timestamp": "2026-12-31T02:25:25Z",
+    "permission_to_repost": true,
+    "invito": "hercules-ht57"
+  },
+  {
+    "owner": "",
+    "species": "cat",
+    "name": "Icecube",
+    "city": "",
+    "state": "NY",
+    "country": "United States",
+    "photo": "assets/pets/icecube-6mad-cat-icecube.jpg",
+    "timestamp": "2026-12-31T02:26:09Z",
+    "permission_to_repost": true,
+    "invito": "icecube-6mad"
   }
 ];
 window.MENZIONI = [{"invito": null, "amici": 5, "video": null}];
