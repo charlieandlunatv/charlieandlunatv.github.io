@@ -521,6 +521,15 @@
       .shouts .tagline { position: absolute; left: 8px; right: 8px; bottom: 8px; padding: 4px 6px; border-radius: 8px; background: rgba(10, 14, 28, .82); color: #ffd9a0; font-size: .74rem; font-weight: 700; text-align: center; }
       .shouts .card b { display: block; margin-top: 8px; line-height: 1.2; overflow-wrap: anywhere; } .shouts .card small { color: var(--muted); }
       .shouts .steps { display: flex; gap: 5px; margin-top: 6px; } .shouts .steps i { flex: 1; height: 6px; border-radius: 3px; background: var(--line); } .shouts .steps i.on { background: #ffc448; }
+      .shouts button.card { width: 100%; padding: 0; border: 0; background: none; font: inherit; text-align: left; cursor: pointer; }
+      .shouts .card:focus-visible { outline: 3px solid #ffc448; outline-offset: 3px; border-radius: 14px; }
+      .shouts h4 { margin: 14px 0 10px; font-size: 1rem; color: #ffd9a0; } .shouts .big li { flex-basis: 176px; } .shouts .big .cov { height: 312px; } .shouts .big .play { width: 60px; height: 60px; font-size: 1.4rem; }
+      .shouts .crew { margin-top: 4px; font-size: .8rem; color: var(--muted); }
+      .shouts .go, .vid-box .go { margin-top: 16px; min-height: 48px; padding: 10px 20px; border: 0; border-radius: 999px; background: #ffc448; color: #2a1a00; font: inherit; font-weight: 800; cursor: pointer; }
+      .gpaw { display: inline-block; margin-left: 6px; padding: 2px 8px; border-radius: 999px; background: #ffc448; color: #2a1a00; font: 800 .7rem/1.4 Inter, system-ui, sans-serif; white-space: nowrap; vertical-align: middle; }
+      .vid-bg { position: fixed; inset: 0; z-index: 4000; display: grid; place-items: center; padding: 14px; background: rgba(4, 6, 16, .88); overflow: auto; }
+      .vid-box { position: relative; width: min(400px, 100%); text-align: center; color: #fff; } .vid-box video { display: block; width: 100%; max-height: 72vh; border-radius: 18px; background: #000; }
+      .vid-box p { margin: 12px 0 0; line-height: 1.4; } .vid-box .x { position: absolute; right: 8px; top: 8px; z-index: 1; width: 44px; height: 44px; border: 0; border-radius: 50%; background: rgba(10, 14, 28, .8); color: #fff; font-size: 1.2rem; cursor: pointer; }
       .title-badge.friend { background: rgba(232, 74, 139, .16); color: #ff9ccb; border: 1px solid rgba(232, 74, 139, .6); }
       .invite-btn { margin-top: 8px; align-self: flex-start; background: none; border: 1px dashed rgba(255, 200, 110, .6);
         color: #ffd9a0; border-radius: 999px; padding: 5px 12px; font: inherit; font-size: .78rem; font-weight: 700; cursor: pointer; }
@@ -1402,6 +1411,8 @@
       // stessa famiglia, un solo link: "linkCon" = invito dell'animale principale (es. Macchia -> Snow); gli amici si sommano lì
       function teamOf(pet) { return (pet && pet.linkCon && SLUGS[pet.linkCon]) || pet; }
       function teamName(pet) { return [pet].concat(DOGS.filter(function (d) { return d !== pet && teamOf(d) === pet; })).map(function (d) { return d.name; }).join(" & "); }
+      // Golden Paw (Silvio, 31/12/2026): chi ha portato almeno 5 amici ha la zampa d'oro accanto al nome
+      function goldPaw(d) { var t = teamOf(d), n = 0; if (!t) return ""; DOGS.forEach(function (x) { if (teamInviter(x) === t) n++; }); return n >= 5 ? ' <span class="gpaw" title="Golden Paw: brought 5 friends to the map">🐾 Golden Paw</span>' : ""; }
       function teamInviter(d) { var i = teamOf(inviterOf(d)); return i && i !== teamOf(d) ? i : null; }
       function inviteLink(pet) { return "https://charlieandlunatv.github.io/?friend=" + encodeURIComponent(teamOf(pet)._slug); }
       function copyInvite(btn, slug, name) { shareInvite(slug, name || ""); }
@@ -1421,7 +1432,7 @@
           var d = ranked[i], n = d ? counts[d._slug] : 0;
           return '<li class="p' + (i + 1) + '"><div class="pic">' + (d ? pic(d) : '<span class="none" aria-hidden="true">🐾</span>') +
             '<span class="medal" aria-hidden="true">' + m + "</span></div>" +
-            '<span class="pname">' + (d ? esc(teamName(d)) : "Your pet?") + "</span>" +
+            '<span class="pname">' + (d ? esc(teamName(d)) : "Your pet?") + "</span>" + (d ? goldPaw(d) : "") +
             '<span class="pcount">' + (d ? friendsTxt(n) : "Spot still free") + "</span>" + (d ? togo(n) : "") +
             '<div class="step-block">' + places[i] + "</div></li>";
         }).join("") + "</ol>";
@@ -1440,14 +1451,41 @@
         // sotto la classifica: i reel con chi ha portato 5 amici (window.MENZIONI), poi chi è più vicino al traguardo
         var box = document.getElementById("shoutouts");
         if (!box) return;
-        var cards = (window.MENZIONI || []).map(function (m) {
+        // video: { file, cover, titolo, url } = già uscito, si guarda qui dentro; { esce: ISO } = non ancora uscito
+        var done = "", MEN = window.MENZIONI || [];
+        function crew(m) { return DOGS.filter(function (x) { var t = teamInviter(x); return t && t === teamOf(SLUGS[m.invito]); }).map(function (x) { return x.name; }); }
+        var cards = MEN.map(function (m, i) {
           var d = SLUGS[m.invito]; if (!d) return "";
-          var v = m.video, ok = v && /^https:\/\/www\.instagram\.com\//.test(v.url), im = (ok && v.cover) || d.photo;
-          return '<li class="' + (ok ? "" : "soon") + '">' + (ok ? '<a class="card" target="_blank" rel="noopener" href="' + esc(v.url) + '" aria-label="Watch the video with ' + esc(teamName(d)) + '">' : '<div class="card">') +
-            '<div class="cov">' + (im ? '<img src="' + esc(im) + '" alt="" loading="lazy">' : "") +
-            (ok ? '<span class="play" aria-hidden="true">▶</span>' : '<span class="tagline">Video coming soon</span>') + "</div>" +
-            "<b>" + esc(teamName(d)) + "</b><small>" + friendsTxt(m.amici) + "</small>" + (ok ? "</a>" : "</div>") + "</li>";
+          var v = m.video || {}, link = /^https:\/\/www\.instagram\.com\//.test(v.url || ""), im = v.cover || d.photo;
+          var cov = '<div class="cov">' + (im ? '<img src="' + esc(im) + '" alt="" loading="lazy">' : ""), tail = "<b>" + esc(teamName(d)) + "</b><small>" + friendsTxt(m.amici) + " on the map</small>";
+          if (v.file || link) {
+            var open = v.file ? '<button type="button" class="card" data-shout="' + i + '" aria-label="Watch the shout-out video of ' + esc(teamName(d)) + '">' : '<a class="card" target="_blank" rel="noopener" href="' + esc(v.url) + '" aria-label="Watch the video with ' + esc(teamName(d)) + '">';
+            done += "<li>" + open + cov + '<span class="play" aria-hidden="true">▶</span></div>' + tail + (v.file ? "</button>" : "</a>") + "</li>";
+            return "";
+          }
+          var when = v.esce && !isNaN(Date.parse(v.esce)) ? "Premieres " + new Date(v.esce).toLocaleDateString("en-US", { month: "short", day: "numeric" }) : "Video coming soon";
+          return '<li class="soon"><div class="card">' + cov + '<span class="tagline">' + when + "</span></div>" + tail + "</div></li>";
         }).join("");
+        box.onclick = function (ev) {
+          var b = ev.target.closest("[data-shout]"); if (b) return openShout(MEN[+b.getAttribute("data-shout")], b);
+          if (ev.target.closest(".go")) inviteMine();
+        };
+        function inviteMine() {
+          var mine = null; try { mine = JSON.parse(localStorage.getItem("cl_mine") || "null"); } catch (e) {}
+          var d = mine && SLUGS[mine.slug];
+          if (d) shareInvite(teamOf(d)._slug, d.name); else document.getElementById("join").scrollIntoView({ behavior: "smooth" });
+        }
+        function openShout(m, from) {
+          var d = SLUGS[m.invito], bg = document.createElement("div"), names = crew(m); bg.className = "vid-bg";
+          bg.innerHTML = '<div class="vid-box" role="dialog" aria-modal="true" aria-label="Shout-out video"><button type="button" class="x" aria-label="Close">✕</button>' +
+            '<video controls autoplay playsinline preload="metadata" src="' + esc(m.video.file) + '"' + (m.video.cover ? ' poster="' + esc(m.video.cover) + '"' : "") + "></video>" +
+            "<p><b>" + esc(teamName(d)) + "</b> brought " + esc(names.join(", ")) + " to the map.<br>Bring 5 friends and your pet gets a shout-out too.</p>" +
+            '<button type="button" class="go">Invite your friends</button></div>';
+          function shut() { document.removeEventListener("keydown", esck); bg.remove(); if (from) from.focus(); }
+          function esck(e) { if (e.key === "Escape") shut(); }
+          bg.onclick = function (e) { if (e.target === bg || e.target.closest(".x")) shut(); else if (e.target.closest(".go")) { shut(); inviteMine(); } };
+          document.addEventListener("keydown", esck); document.body.appendChild(bg); bg.querySelector(".x").focus();
+        }
         var next = ranked.slice().sort(function (a, b) { return counts[b._slug] % 5 - counts[a._slug] % 5; })[0];
         if (next && counts[next._slug] % 5) {
           var k = counts[next._slug] % 5, bars = "";
@@ -1455,7 +1493,11 @@
           cards += '<li class="soon"><div class="card"><div class="cov">' + (next.photo ? '<img src="' + esc(next.photo) + '" alt="" loading="lazy">' : "") +
             '<span class="tagline">Next up?</span></div><b>' + esc(teamName(next)) + "</b><small>" + (5 - k) + (k === 4 ? " friend" : " friends") + ' to go</small><div class="steps" aria-hidden="true">' + bars + "</div></div></li>";
         }
-        if (cards) { box.innerHTML = "<h3>Shout-out videos 🎬</h3><p>Bring 5 friends to the map and your pet gets a shout-out in one of our videos.</p><ul>" + cards + "</ul>"; box.hidden = false; }
+        if (cards || done) {
+          box.innerHTML = "<h3>Shout-out videos 🎬</h3><p>Bring 5 friends to the map: your pet gets a shout-out in one of our videos and wins the Golden Paw 🐾</p>" +
+            (done ? '<h4>Completed shout-outs</h4><ul class="big">' + done + "</ul>" : "") + (cards ? "<h4>Coming up</h4><ul>" + cards + "</ul>" : "") + '<button type="button" class="go">Invite your friends</button>';
+          box.hidden = false;
+        }
       })();
 
       /* ---------- Il mio animale (barra fissa) + Find my pet ---------- */
@@ -1568,7 +1610,7 @@
           '<div class="dog-photo">' + photo +
           "</div>" +
           '<div class="dog-body">' +
-            "<h4>" + esc(dog.name) + "</h4>" +
+            "<h4>" + esc(dog.name) + goldPaw(dog) + "</h4>" +
             badgeStack(dog, state, rank, species) +
             '<span class="species-pill is-' + species + '"><i aria-hidden="true"></i>' +
               (species === "cat" ? "Cat · turquoise light" : "Dog · golden light") + "</span>" +

@@ -471,4 +471,4 @@ window.ANIMALI = [
     "invito": "girl-t25y"
   }
 ];
-window.MENZIONI = [{"invito": null, "amici": 5, "video": null}, {"invito": null, "amici": 5, "video": null}];
+window.MENZIONI = [{"invito": "snow-hw2t", "amici": 5, "video": null}, {"invito": "trouble-9ues", "amici": 5, "video": {"esce": "2027-01-03T20:00:00Z"}}];
