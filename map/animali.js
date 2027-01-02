@@ -358,7 +358,7 @@ window.ANIMALI = [
     "invitedBy": "macchia-vkxl"
   },
   {
-    "owner": "",
+    "owner": "shego9.0",
     "species": "cat",
     "name": "Trouble",
     "city": "",
